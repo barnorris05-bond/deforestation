@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #030605;
+  --bg-canopy-shadow: #060a08;
+  --hud-glass: rgba(8, 14, 12, 0.66);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --hud-accent-border: rgba(255, 42, 60, 0.55);
+  --color-bio-canopy: #00ff88;
+  --color-canopy-loss: #ff2a3c;
+  --color-calibration-amber: #ffb020;
+  --color-commission-magenta: #ff1e56;
+  --text-primary: #f5f5f7;
+  --text-muted: #8a938e;
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 136, 0.25) #030605;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030605;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 42, 60, 0.55);
+}
+
+.hud-glass {
+  background: var(--hud-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hud-border);
+}
+
+.scanlines-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(255, 255, 255, 0.85) 3px,
+    rgba(255, 255, 255, 0.85) 4px
+  );
+  opacity: 0.025;
+}
+
+.display-heading {
+  font-family: var(--font-display), sans-serif;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+}
+
+.telemetry-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@keyframes scrollLinePulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLinePulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

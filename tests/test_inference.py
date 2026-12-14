@@ -17,8 +17,9 @@ from src.geospatial.inference import (  # noqa: E402
     prepare_patches,
     read_raster,
     run_bi_temporal_inference,
+    scene_band_bounds,
 )
-from src.geospatial.radiometry import reflectance_to_uint8  # noqa: E402
+from src.geospatial.radiometry import reflectance_to_uint8, stretch_uint8  # noqa: E402
 from src.geospatial.tiling import patch_grid  # noqa: E402
 
 
@@ -48,6 +49,21 @@ def test_hansen_tile_fractions_window():
     baseline, loss = hansen_tile_fractions(treecover, lossyear, 2017, 2024)
     assert baseline == pytest.approx(1.0)
     assert loss == pytest.approx(0.5)
+
+
+def test_scene_band_bounds_common_scale_uses_one_span(sentinel_pair):
+    """RGB input uses one shared P2-P98 span so the colours stay intact."""
+    lo, hi = scene_band_bounds(sentinel_pair["t1"], common_scale=True)
+    assert lo.shape == (1,) and hi.shape == (1,)
+    assert hi[0] > lo[0]
+
+
+def test_stretch_uint8_shared_span_is_linear():
+    image = np.array([[[100.0, 200.0, 300.0]]], dtype=np.float32)
+    out = stretch_uint8(image, np.array([0.0]), np.array([1000.0]))
+    assert out[0, 0, 0] == 26  # 100/1000*255 rounds to 26
+    assert out[0, 0, 1] == 51  # 200/1000*255 = 51
+    assert out[0, 0, 2] == 76  # 300/1000*255 = 76.5, numpy rounds to 76
 
 
 @pytest.mark.slow

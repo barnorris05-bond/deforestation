@@ -113,6 +113,15 @@ def band_bounds(
 
     Used by the windowed reader: bounds come from a decimated overview once, then
     every raster window is stretched with the same constants.
+
+    For 3-band RGB input, prefer :func:`common_band_bounds`. Per-band stretching
+    changes the ratio between bands and therefore the colour, which a model
+    trained on RGB photos does not expect.
+    """
+    """Per-band (P2, P98) of the valid pixels, shaped (B,) each.
+
+    Used by the windowed reader: bounds come from a decimated overview once, then
+    every raster window is stretched with the same constants.
     """
     image = np.asarray(image)
     if image.ndim != 3:
@@ -129,9 +138,36 @@ def band_bounds(
     return lower, upper
 
 
+def common_band_bounds(
+    image: np.ndarray, p_low: float = 2.0, p_high: float = 98.0, nodata: int = 0
+) -> tuple[np.ndarray, np.ndarray]:
+    """One (P2, P98) shared by every band, shaped (1,) each.
+
+    Use this for 3-band RGB input: a single scale keeps the band ratios, so the
+    colours stay like the photos the model was trained on. Per-band bounds
+    brighten and darken bands independently and flatten the colour.
+    """
+    image = np.asarray(image)
+    if image.ndim != 3:
+        raise ValueError("image must be (H, W, B)")
+    valid = image[image != nodata]
+    if valid.size == 0:
+        return np.array([0.0]), np.array([1.0])
+    lo, hi = np.percentile(valid.astype(np.float64), [p_low, p_high])
+    if hi - lo < 1e-9:
+        return np.array([float(lo)]), np.array([float(lo) + 1.0])
+    return np.array([float(lo)]), np.array([float(hi)])
+
+
 def stretch_uint8(
     image: np.ndarray, lower: np.ndarray, upper: np.ndarray, nodata: int = 0
 ) -> np.ndarray:
+    """Linear stretch to uint8 using pre-computed (P2, P98) bounds.
+
+    ``lower``/``upper`` may hold one value per band or a single shared value.
+    With a single shared value the same scale is applied to every band, which
+    keeps RGB colours intact.
+    """
     """Linear per-band stretch to uint8 using pre-computed (P2, P98) bounds."""
     image = np.asarray(image, dtype=np.float64)
     lo = np.asarray(lower, dtype=np.float64)

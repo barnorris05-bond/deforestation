@@ -1,0 +1,314 @@
+{
+  "generated_at": "2026-12-14T12:32:40.000465+00:00",
+  "aoi": {
+    "region": "Rond\u00f4nia, Brazil",
+    "crs": "EPSG:32720",
+    "t1_year": 2017,
+    "t2_year": 2024
+  },
+  "n_tiles": 225,
+  "tile_area_ha": 40.96,
+  "quadrant_counts": {
+    "Q1": 0,
+    "Q2": 3,
+    "Q3": 0,
+    "Q4": 222
+  },
+  "quadrant_area_ha": {
+    "Q1": 0.0,
+    "Q2": 122.88,
+    "Q3": 0.0,
+    "Q4": 9093.12
+  },
+  "quadrant_descriptions": {
+    "Q1": "Confirmed loss: model and GFW both flag conversion (driver attribution adds value).",
+    "Q2": "Omission gap: GFW flags loss the model misses (sub-patch or under-canopy clearing).",
+    "Q3": "Commission / early-detection gap: model flags loss GFW misses (small-scale or infrastructure).",
+    "Q4": "Intact landscape: neither source flags loss."
+  },
+  "metrics": {
+    "iou": 0.0,
+    "dice": 0.0,
+    "omission_discrepancy_rate": 1.0,
+    "commission_discrepancy_rate": 0.0,
+    "agreement_rate": 0.9866666666666667,
+    "q1_share_of_loss": 0.0
+  },
+  "mcnemar": {
+    "statistic": 1.3333333333333333,
+    "p_value": 0.24821307898992026,
+    "dof": 1,
+    "b": 0,
+    "c": 3,
+    "n_discordant": 3
+  },
+  "morans_i": {
+    "I": -0.012698042870456661,
+    "p_value": 0.484,
+    "permutations": 999
+  },
+  "bootstrap_area_ha": {
+    "estimate": 0.0,
+    "lower": 0.0,
+    "upper": 0.0,
+    "n_samples": 0
+  },
+  "driver_attribution_Q1": {},
+  "change_score_auc": 0.3183183183183183,
+  "transition_classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "transition_matrix_counts": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      5,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      24,
+      17,
+      6,
+      0,
+      31,
+      0,
+      0,
+      0,
+      1,
+      65
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      5,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      27
+    ]
+  ],
+  "transition_matrix_area_ha": [
+    [
+      81.92,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      81.92
+    ],
+    [
+      40.96,
+      204.8,
+      81.92,
+      0.0,
+      40.96,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      327.68
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      983.04,
+      696.32,
+      245.76,
+      0.0,
+      1269.76,
+      0.0,
+      0.0,
+      0.0,
+      40.96,
+      2662.4
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      40.96
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      368.64,
+      368.64,
+      204.8,
+      0.0,
+      368.64,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1105.92
+    ]
+  ]
+}

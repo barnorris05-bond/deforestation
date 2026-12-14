@@ -5,7 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.geospatial.radiometry import band_bounds, match_bounds, stretch_uint8
+from src.geospatial.radiometry import (
+    band_bounds,
+    common_band_bounds,
+    match_bounds,
+    stretch_uint8,
+)
 
 
 def test_band_bounds_matches_percentile_stretch():
@@ -44,6 +49,42 @@ def test_match_bounds_aligns_distributions():
     assert out_lo == pytest.approx(ref_lo, abs=1e-3)
     assert out_hi == pytest.approx(ref_hi, abs=1e-3)
     assert matched.min() >= 0.0
+
+
+def test_common_band_bounds_uses_one_scale_for_all_bands():
+    """RGB keeps one scale so band ratios (colour) survive the stretch."""
+    rng = np.random.default_rng(2)
+    # Bands sit on very different absolute levels.
+    image = np.stack(
+        [
+            rng.integers(1_000, 3_000, size=(20, 20)).astype(np.float32),
+            rng.integers(5_000, 7_000, size=(20, 20)).astype(np.float32),
+            rng.integers(9_000, 10_000, size=(20, 20)).astype(np.float32),
+        ],
+        axis=-1,
+    )
+    lower, upper = common_band_bounds(image)
+    assert lower.shape == (1,) and upper.shape == (1,)
+    # A single shared span covers the whole image.
+    assert lower[0] == pytest.approx(np.percentile(image, 2))
+    assert upper[0] == pytest.approx(np.percentile(image, 98))
+
+
+def test_common_scale_preserves_colour_ratio():
+    """Per-band stretching flattens colour; a shared scale keeps it."""
+    # A blue-ish pixel: strong blue, weak red.
+    pixel = np.array([[[1000.0, 3000.0, 5000.0]]], dtype=np.float32)
+    image = np.concatenate([pixel, pixel], axis=0)  # two identical pixels
+
+    per_band_lo, per_band_hi = band_bounds(image)
+    per_band = stretch_uint8(image, per_band_lo, per_band_hi)
+    common_lo, common_hi = common_band_bounds(image)
+    common = stretch_uint8(image, common_lo, common_hi)
+
+    # With a shared scale the blue stays dominant over red.
+    assert common[0, 0, 2] > common[0, 0, 0]
+    # Per-band stretching can invert the ratio; the shared scale cannot.
+    assert common[0, 0, 2] - common[0, 0, 0] >= per_band[0, 0, 2] - per_band[0, 0, 0]
 
 
 def test_stretch_uint8_zero_span_band_collapses_to_zero():

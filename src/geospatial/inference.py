@@ -22,7 +22,12 @@ import pandas as pd
 
 from src.data.split import EUROSAT_CLASSES, FOREST_IDX
 from src.data.transforms import IMAGENET_MEAN, IMAGENET_STD
-from src.geospatial.radiometry import band_bounds, match_bounds, stretch_uint8
+from src.geospatial.radiometry import (
+    band_bounds,
+    common_band_bounds,
+    match_bounds,
+    stretch_uint8,
+)
 from src.geospatial.tiling import (
     batched,
     filter_valid_tiles,
@@ -122,7 +127,8 @@ def scene_band_bounds(
     bands: Sequence[int] = (1, 2, 3),
     p_low: float = 2.0,
     p_high: float = 98.0,
-    max_size: int = 1024,
+        max_size: int = 1024,
+    common_scale: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Per-band (P2, P98) from a decimated overview, without reading the scene."""
     import rasterio
@@ -131,6 +137,13 @@ def scene_band_bounds(
         scale = max(1, int(max(src.height, src.width) // max_size))
         out_shape = (len(bands), max(1, src.height // scale), max(1, src.width // scale))
         overview = np.transpose(src.read(list(bands), out_shape=out_shape), (1, 2, 0))
+    if common_scale:
+        return common_band_bounds(np.asarray(overview, dtype=np.float32), p_low, p_high)
+    if common_scale:
+        return common_band_bounds(np.asarray(overview, dtype=np.float32), p_low, p_high)
+    return band_bounds(np.asarray(overview, dtype=np.float32), p_low, p_high)
+    if common_scale:
+        return common_band_bounds(np.asarray(overview, dtype=np.float32), p_low, p_high)
     return band_bounds(np.asarray(overview, dtype=np.float32), p_low, p_high)
 
 
@@ -381,8 +394,15 @@ def run_from_files(
             raise ValueError("T1 and T2 rasters must share a CRS")
         height, width = s1.height, s1.width
         num_bands = min(3, s1.count, s2.count)
-        t1_lo, t1_hi = scene_band_bounds(t1_tif, tuple(range(1, num_bands + 1)))
-        t2_lo, t2_hi = scene_band_bounds(t2_tif, tuple(range(1, num_bands + 1)))
+        # RGB input keeps one shared scale so the colours stay intact.
+        common_scale = num_bands == 3
+        t1_lo, t1_hi = scene_band_bounds(
+            t1_tif, tuple(range(1, num_bands + 1)), common_scale=common_scale
+        )
+
+        t2_lo, t2_hi = scene_band_bounds(
+            t2_tif, tuple(range(1, num_bands + 1)), common_scale=common_scale
+        )
 
         coords = patch_grid(height, width, patch, stride)
         if max_tiles is not None:

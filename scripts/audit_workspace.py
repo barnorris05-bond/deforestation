@@ -238,8 +238,8 @@ def audit_calibration_and_window(cfg, temperature: float) -> None:
 
     # Full-array path with the same stretch bounds and temperature.
     s1, s2 = read_raster(tmp / "t1.tif"), read_raster(tmp / "t2.tif")
-    t1_lo, t1_hi = scene_band_bounds(tmp / "t1.tif")
-    t2_lo, t2_hi = scene_band_bounds(tmp / "t2.tif")
+    t1_lo, t1_hi = scene_band_bounds(tmp / "t1.tif", common_scale=True)
+    t2_lo, t2_hi = scene_band_bounds(tmp / "t2.tif", common_scale=True)
     t1_rgb = stretch_uint8(s1["array"], t1_lo, t1_hi)
     t2_rgb = stretch_uint8(match_bounds(s2["array"], t2_lo, t2_hi, t1_lo, t1_hi), t1_lo, t1_hi)
     tc = align_raster(tmp / "hansen.tif", s1["transform"], s1["crs"], (height, width), band=1)

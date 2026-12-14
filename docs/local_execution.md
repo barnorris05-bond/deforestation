@@ -78,6 +78,34 @@ augmentation policy and the checkpoint selection are unchanged.
     --split test --checkpoint outputs/real_eurosat/checkpoints/best_resnet50_eurosat.pt
 ```
 
+## Live Google Earth Engine export
+
+Not run: this host has no registered Google Cloud project, so there is no
+project ID to pass to `--project`. The Earth Engine sign-in itself works.
+
+1. Create and register a free noncommercial project at
+   [console.cloud.google.com/earth-engine](https://console.cloud.google.com/earth-engine).
+   Note the **Project ID** it shows (lowercase letters, digits and hyphens,
+   e.g. `my-ee-project-123456`). This is not a `<...>` placeholder.
+2. Export the three datasets (Sentinel-2 T1 2017, T2 2024, Hansen GFW):
+
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/gee_export.py --project your-actual-project-id
+   ```
+
+3. Import the three GeoTIFFs into `data/sentinel2_aoi/` and
+   `data/gfw_benchmarks/`, then run the gap analysis:
+
+   ```powershell
+   .\.venv\Scripts\python.exe scripts/gap_analysis.py --config configs/local_ultra5_config.yaml
+   ```
+   
+   The script uses `best_resnet50_eurosat.pt` and
+   `outputs/real_eurosat/calibration.json` (T = 0.5794).
+
+`--dry-run` prints the plan and writes `outputs/real_eurosat/gee_plan.json`
+without calling Earth Engine.
+
 ## Dataset source
 
 `https://madm.dfki.de/files/sentinel/EuroSAT.zip` did not answer from this
