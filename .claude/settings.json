@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -m ruff check src tests --quiet || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "case \"$CLAUDE_TOOL_INPUT\" in *\"data/splits/test.csv\"*|*\"rm -rf data\"*) echo 'Blocked: test manifest is read-only and data deletion is forbidden.' >&2; exit 2;; esac",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": ["Bash(rm -rf data/*)", "Bash(git push --force*)"]
+  }
+}

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data and model artifacts (never commit imagery, checkpoints or exports)
+data/raw/
+data/splits/*.csv
+data/sentinel2_aoi/*.tif
+data/gfw_benchmarks/*.tif
+data/synthetic/
+data/splits_synthetic/
+outputs/**
+!outputs/**/.gitkeep
+
+# Credentials
+.env
+*.pem
+*service-account*.json
+*gee-key*.json
+credentials.json
+
+# OS
+.DS_Store
+Thumbs.db

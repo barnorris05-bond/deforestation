@@ -1,0 +1,36 @@
+# Verified environment for this project (Python 3.12, CPU-only torch build).
+# These are the exact versions the test suite (170 tests) and the smoke pipeline passed with.
+# For CUDA, replace the torch/torchvision lines with the matching wheel index, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Core deterministic scientific stack
+numpy==2.5.4
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+PyYAML==6.0.4
+pillow==13.0.0
+
+# Deep learning
+torch==2.15.0
+torchvision==0.29.2
+
+# Geospatial
+rasterio==1.5.2
+geopandas==1.2.1
+earthengine-api==1.7.56
+libpysal==4.15.1
+esda==2.10.0
+
+# Figures
+matplotlib==3.11.2
+
+# Quality gates
+pytest==9.2.0
+ruff==0.17.7
+mypy==2.4.1
+
+# Optional extras named in the methodology, install if you want that exact stack:
+#   timm            (alternative ImageNet backbones)
+#   albumentations  (this implementation uses torchvision + PIL instead; see docs)

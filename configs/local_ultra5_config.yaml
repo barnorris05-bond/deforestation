@@ -1,0 +1,95 @@
+# Local execution profile: Windows 11, Intel Core Ultra 5 225H (Arc 130T iGPU),
+# 16 GB shared RAM, no CUDA. It keeps the methodology's two-phase curriculum and
+# all tested code paths, and only changes the schedule to fit a single CPU/iGPU host.
+#
+# Measured on this machine (2026-12-14): torch 2.15.0+cpu reports
+# torch.xpu.is_available() == False, so the run falls back to CPU with 8 threads.
+project:
+  name: deforestation-real-eurosat
+  output_root: outputs/real_eurosat
+  seed: 42
+
+data:
+  eurosat_root: data/raw/EuroSAT_RGB
+  splits_dir: data/splits
+  # EuroSAT RGB patches are natively 64x64. 128 px keeps the re-sampling modest and
+  # is ~3x cheaper than 224 px per image on a CPU-only host.
+  image_size: 128
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  batch_size: 32
+  num_workers: 0          # no Windows "spawn" workers: avoids RAM duplication
+  augmentation:
+    color_jitter: 0.15
+    hue_jitter: 0.03
+    erasing_p: 0.25
+    dihedral_p: 0.5
+
+model:
+  arch: resnet50
+  num_classes: 10
+  dropout: 0.4
+  pretrained: true
+
+training:
+  phase1:
+    epochs: 1             # head warm-up (trunk frozen)
+    lr_head: 1.0e-3
+    weight_decay: 0.01
+  phase2:
+    epochs: 1             # differential-LR fine-tune; see docs/local_execution.md
+    lr_early: 1.0e-5
+    lr_late: 1.0e-4
+    lr_head: 3.0e-4
+    weight_decay: 0.01
+    eta_min: 1.0e-6
+    early_stop_patience: 1
+  loss:
+    label_smoothing: 0.1
+  grad_clip_norm: 1.0
+  amp: false              # no CUDA: AMP off, CPU fp32
+  checkpoint_dir: outputs/real_eurosat/checkpoints
+
+evaluation:
+  num_bins: 15
+  ece_threshold: 0.03
+  batch_size: 32
+  figures_dir: outputs/real_eurosat/eval
+  tables_dir: outputs/real_eurosat/eval
+
+geospatial:
+  aoi:
+    name: rondonia_brazil
+    bbox: [-63.50, -10.80, -62.50, -9.80]
+    utm_crs: EPSG:32720
+  season:
+    start: "07-01"
+    end: "09-30"
+  years:
+    t1: 2017
+    t2: 2024
+  sentinel2:
+    collection: COPERNICUS/S2_SR_HARMONIZED
+    cloud_probability_collection: COPERNICUS/S2_CLOUD_PROBABILITY
+    max_cloud_percent: 25
+    cloud_prob_threshold: 20
+    gsd: 10
+  hansen:
+    dataset: UMD/hansen/global_forest_change_2024_v1_12
+    gsd: 30
+    treecover_threshold: 30
+    loss_fraction_threshold: 0.20
+  inference:
+    patch_size: 64
+    stride: 64
+    conf_threshold: 0.70
+    batch_size: 32          # tiles per forward pass; keeps peak RAM < 10 GB
+    block_rows: 1024        # raster windows are streamed in blocks of this height
+  drive_folder: Deforestation_ML_Research
+
+analysis:
+  n_bootstrap: 10000
+  bootstrap_confidence: 0.95
+  alpha: 0.05
+  moran_permutations: 999

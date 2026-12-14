@@ -1,0 +1,31 @@
+# Fast smoke configuration: runs the whole pipeline on synthetic data in a few minutes.
+# It is a *verification* config, not the manuscript config. Use experiment_config.yaml
+# for the real EuroSAT / Sentinel-2 run.
+project:
+  name: deforestation-smoke
+  output_root: outputs/smoke
+  seed: 42
+
+data:
+  eurosat_root: data/synthetic/EuroSAT_RGB
+  splits_dir: data/splits_synthetic
+  image_size: 96
+  batch_size: 8
+  num_workers: 0
+
+training:
+  phase1:
+    epochs: 1
+  phase2:
+    epochs: 1
+  amp: false
+  checkpoint_dir: outputs/smoke/checkpoints
+
+evaluation:
+  batch_size: 8
+  figures_dir: outputs/smoke/figures
+  tables_dir: outputs/smoke/tables
+
+analysis:
+  n_bootstrap: 500
+  moran_permutations: 199
