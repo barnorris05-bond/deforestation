@@ -1,3 +1,5 @@
+> **Live Orbital Portal:** [https://deforestation-showcase.vercel.app](https://deforestation-showcase.vercel.app)
+
 # Multi-temporal deforestation detection and GFW gap analysis (ResNet50 + Sentinel-2)
 
 This repository implements the full methodology in
