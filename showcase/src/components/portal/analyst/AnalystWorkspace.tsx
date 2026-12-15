@@ -834,7 +834,7 @@ export default function AnalystWorkspace({
         resultDetail: fallback
           ? `Fallback flag: ${detected ? "deforestation detected" : "no deforestation flag"} · transition ${bitemporalPrediction.transition_label}. This is not model inference and cannot support a real clearing claim.`
           : `${bitemporalPrediction.transition_label} · change score ${bitemporalPrediction.deforestation_change_score.toFixed(3)} · category ${bitemporalPrediction.change_category}.`,
-        resultColor: fallback ? "#FFB020" : detected ? "#FF2A3C" : "#00FF88",
+        resultColor: fallback ? "#F59E0B" : detected ? "#F43F5E" : "#10B981",
         caveat: fallback
           ? "Fallback distribution only: the endpoint had no FastAPI upstream and generated placeholder probabilities from file bytes. It is not model evidence."
           : "The prediction API returns class transitions and a forest-probability delta, but no absolute P(Forest) values, NDVI delta or Hansen lossyear. A single RGB classification alone does not prove deforestation.",
@@ -875,7 +875,7 @@ export default function AnalystWorkspace({
           ? "STABLE CANOPY"
           : "NON-FOREST TRANSITION",
       resultDetail: `${t1Class} → ${t2Class} · target sample confidence ${(scenarioT2.calibrated_confidence * 100).toFixed(2)}% · demo scenario only.`,
-      resultColor: detected ? "#FF2A3C" : stable ? "#00FF88" : "#FFB020",
+      resultColor: detected ? "#F43F5E" : stable ? "#10B981" : "#F59E0B",
       caveat:
         "Synthetic demonstration scenario composed from two independent EuroSAT test patches. The images are not a co-registered T1/T2 pair. NDVI delta and Hansen lossyear are unavailable, and this scenario is not evidence of real clearing.",
       transitionScore: null,
@@ -1101,9 +1101,9 @@ export default function AnalystWorkspace({
                         onClick={() => selectSample(sample)}
                         aria-pressed={active}
                         disabled={predicting}
-                        className={`flex w-full items-start gap-2.5 border p-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] disabled:cursor-not-allowed disabled:opacity-50 ${
+                        className={`flex w-full items-start gap-2.5 border p-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] disabled:cursor-not-allowed disabled:opacity-50 ${
                           active
-                            ? "border-[#00FF88]/55 bg-[#00FF88]/[0.06]"
+                            ? "border-[#10B981]/55 bg-[#10B981]/[0.06]"
                             : "border-white/[0.08] bg-black/20 hover:border-white/25"
                         }`}
                       >
@@ -1115,22 +1115,22 @@ export default function AnalystWorkspace({
                         />
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center justify-between gap-1">
-                            <span className="break-all font-mono text-[10px] font-bold text-[#F5F5F7]">
+                            <span className="break-all font-mono text-[10px] font-bold text-[#F0FDF4]">
                               {sample.id}
                             </span>
                             <span
                               className={`font-mono text-[8px] font-bold uppercase tracking-[0.08em] ${
-                                hasCam ? "text-[#7BFFC0]" : "text-[#FFD37A]"
+                                hasCam ? "text-[#6EE7B7]" : "text-[#FCD34D]"
                               }`}
                             >
                               {hasCam ? "Grad-CAM" : "No Grad-CAM"}
                             </span>
                           </span>
-                          <span className="mt-1 block break-words font-mono text-[9px] text-[#A7B1AC]">
+                          <span className="mt-1 block break-words font-mono text-[9px] text-[#A7F3D0]">
                             pred {sample.predicted_class} ·{" "}
                             {(sample.calibrated_confidence * 100).toFixed(2)}%
                           </span>
-                          <span className="mt-0.5 block font-mono text-[8px] text-[#737D78]">
+                          <span className="mt-0.5 block font-mono text-[8px] text-[#64748B]">
                             true {sample.true_class} · {sample.filename}
                           </span>
                         </span>
@@ -1163,29 +1163,29 @@ export default function AnalystWorkspace({
                     onClick={() => selectScenario(scenario)}
                     aria-pressed={active}
                     disabled={!available || predicting}
-                    className={`w-full border p-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] disabled:cursor-not-allowed disabled:opacity-45 ${
+                    className={`w-full border p-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] disabled:cursor-not-allowed disabled:opacity-45 ${
                       active
-                        ? "border-[#FFB020]/60 bg-[#FFB020]/[0.07]"
+                        ? "border-[#F59E0B]/60 bg-[#F59E0B]/[0.07]"
                         : "border-white/[0.08] bg-black/20 hover:border-white/25"
                     }`}
                   >
                     <span className="flex flex-wrap items-center justify-between gap-1">
-                      <span className="font-mono text-[10px] font-bold text-[#F5F5F7]">
+                      <span className="font-mono text-[10px] font-bold text-[#F0FDF4]">
                         {scenario.title}
                       </span>
                       <StatusBadge tone="demo">Demo</StatusBadge>
                     </span>
-                    <span className="mt-1 block font-mono text-[9px] font-bold text-[#FFD37A]">
+                    <span className="mt-1 block font-mono text-[9px] font-bold text-[#FCD34D]">
                       {scenario.transition}
                     </span>
-                    <span className="mt-1 block font-mono text-[8px] leading-relaxed text-[#8A938E]">
+                    <span className="mt-1 block font-mono text-[8px] leading-relaxed text-[#64748B]">
                       {scenario.description}
                     </span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#737D78]">
+            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#64748B]">
               Scenarios reuse the real sample images and calibrated sample
               confidences. They do not add forest probabilities, NDVI or Hansen
               lossyear fields.
@@ -1212,7 +1212,7 @@ export default function AnalystWorkspace({
               role="status"
               className={`mt-3 flex items-start justify-between gap-2 border px-3 py-2 font-mono text-[9px] leading-relaxed ${
                 viewerNotice.tone === "warn"
-                  ? "border-[#FFB020]/35 bg-[#FFB020]/[0.05] text-[#FFD37A]"
+                  ? "border-[#F59E0B]/35 bg-[#F59E0B]/[0.05] text-[#FCD34D]"
                   : "border-[#38BDF8]/30 bg-[#38BDF8]/[0.05] text-[#A8DDF8]"
               }`}
             >
@@ -1221,7 +1221,7 @@ export default function AnalystWorkspace({
                 type="button"
                 onClick={() => setViewerNotice(null)}
                 aria-label="Dismiss viewer notice"
-                className="shrink-0 text-[#8A938E] hover:text-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -1229,8 +1229,8 @@ export default function AnalystWorkspace({
           )}
 
           {mode === "scenario" && selectedScenario && (
-            <div className="mt-3 border-l-2 border-[#FFB020]/65 bg-[#FFB020]/[0.045] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#C9C2B4]">
-              <span className="font-bold text-[#FFD37A]">
+            <div className="mt-3 border-l-2 border-[#F59E0B]/65 bg-[#F59E0B]/[0.045] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#C9C2B4]">
+              <span className="font-bold text-[#FCD34D]">
                 DEMO PRESET · {selectedScenario.title}
               </span>{" "}
               · {selectedScenario.transition}. The viewer shows the T2 target
@@ -1276,14 +1276,14 @@ export default function AnalystWorkspace({
 
                 <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 border border-white/[0.08] bg-black/20 p-3 font-mono text-[9px] sm:grid-cols-4">
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       {mode === "sample" || mode === "scenario"
                         ? "Sample tile"
                         : mode === "upload"
                           ? "Uploaded file"
                           : "T1 / T2 files"}
                     </dt>
-                    <dd className="mt-0.5 break-all text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-all text-[#D1FAE5]">
                       {mode === "sample" && activeSampleForViewer
                         ? activeSampleForViewer.id
                         : mode === "scenario" && selectedScenario
@@ -1294,10 +1294,10 @@ export default function AnalystWorkspace({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Prediction
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-words text-[#D1FAE5]">
                       {singlePrediction && mode === "upload"
                         ? singlePrediction.predicted_class
                         : bitemporalPrediction && mode === "bitemporal-upload"
@@ -1308,20 +1308,20 @@ export default function AnalystWorkspace({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Confidence
                     </dt>
-                    <dd className="mt-0.5 text-[#DCE3DF]">
+                    <dd className="mt-0.5 text-[#D1FAE5]">
                       {topConfidence !== null
                         ? `${(topConfidence * 100).toFixed(2)}%`
                         : "Not available"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Evidence source
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-words text-[#D1FAE5]">
                       {mode === "sample" || mode === "scenario"
                         ? "Static sample artifact"
                         : mode === "upload"
@@ -1361,10 +1361,10 @@ export default function AnalystWorkspace({
                 type="button"
                 onClick={() => setTemperatureMode("calibrated")}
                 aria-pressed={temperatureMode === "calibrated"}
-                className={`border px-2.5 py-2 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+                className={`border px-2.5 py-2 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                   temperatureMode === "calibrated"
-                    ? "border-[#00FF88]/55 bg-[#00FF88]/[0.08] text-[#8CFFC8]"
-                    : "border-white/10 text-[#8A938E] hover:border-white/25"
+                    ? "border-[#10B981]/55 bg-[#10B981]/[0.08] text-[#6EE7B7]"
+                    : "border-white/10 text-[#64748B] hover:border-white/25"
                 }`}
               >
                 <span className="block font-bold uppercase tracking-[0.08em]">
@@ -1378,10 +1378,10 @@ export default function AnalystWorkspace({
                 type="button"
                 onClick={() => setTemperatureMode("raw")}
                 aria-pressed={temperatureMode === "raw"}
-                className={`border px-2.5 py-2 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+                className={`border px-2.5 py-2 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                   temperatureMode === "raw"
-                    ? "border-[#FFB020]/55 bg-[#FFB020]/[0.08] text-[#FFD37A]"
-                    : "border-white/10 text-[#8A938E] hover:border-white/25"
+                    ? "border-[#F59E0B]/55 bg-[#F59E0B]/[0.08] text-[#FCD34D]"
+                    : "border-white/10 text-[#64748B] hover:border-white/25"
                 }`}
               >
                 <span className="block font-bold uppercase tracking-[0.08em]">
@@ -1396,7 +1396,7 @@ export default function AnalystWorkspace({
             {rawModeRequested && (
               <div
                 role="status"
-                className="mt-3 border border-[#FFB020]/35 bg-[#FFB020]/[0.05] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#FFD37A]"
+                className="mt-3 border border-[#F59E0B]/35 bg-[#F59E0B]/[0.05] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#FCD34D]"
               >
                 Raw mode requested. The API payloads in this workspace contain
                 no raw logits, so raw probabilities cannot be reconstructed.
@@ -1407,28 +1407,28 @@ export default function AnalystWorkspace({
 
             <dl className="mt-3 space-y-2 border-t border-white/[0.07] pt-3 font-mono text-[10px]">
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                   Selected temperature
                 </dt>
-                <dd className="text-right font-bold text-[#F5F5F7]">
+                <dd className="text-right font-bold text-[#F0FDF4]">
                   {rawModeRequested
                     ? "T = 1.0000 (unavailable)"
                     : `T = ${calibratedTemperature.toFixed(4)} (calibrated)`}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                   Top predicted class
                 </dt>
-                <dd className="break-all text-right font-bold text-[#F5F5F7]">
+                <dd className="break-all text-right font-bold text-[#F0FDF4]">
                   {topClass ?? "No prediction"}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                   Confidence
                 </dt>
-                <dd className="text-right font-bold text-[#F5F5F7]">
+                <dd className="text-right font-bold text-[#F0FDF4]">
                   {rawModeRequested
                     ? "Not available (no raw logits)"
                     : topConfidence !== null
@@ -1437,16 +1437,16 @@ export default function AnalystWorkspace({
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                   Confidence delta
                 </dt>
-                <dd className="text-right text-[#FFD37A]">
+                <dd className="text-right text-[#FCD34D]">
                   Not computable (no raw logits)
                 </dd>
               </div>
             </dl>
 
-            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[9px] leading-relaxed text-[#8A938E]">
+            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[9px] leading-relaxed text-[#64748B]">
               {metrics
                 ? `Dataset test ECE ${metrics.ece_before.toFixed(4)} → ${metrics.ece_after.toFixed(4)} at T = ${metrics.temperature.toFixed(4)} (n = ${metrics.n_samples.toLocaleString("en-US")}). This is a dataset evaluation result, not recalculated from one image.`
                 : samplesLoading
@@ -1515,10 +1515,10 @@ export default function AnalystWorkspace({
                 onClick={() => switchUploadKind(item.id)}
                 aria-pressed={uploadKind === item.id}
                 disabled={predicting}
-                className={`px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] disabled:cursor-not-allowed disabled:opacity-50 ${
                   uploadKind === item.id
-                    ? "bg-[#00FF88]/[0.1] text-[#8CFFC8]"
-                    : "text-[#8A938E] hover:text-[#F5F5F7]"
+                    ? "bg-[#10B981]/[0.1] text-[#6EE7B7]"
+                    : "text-[#64748B] hover:text-[#F0FDF4]"
                 }`}
               >
                 {item.label}
@@ -1535,21 +1535,21 @@ export default function AnalystWorkspace({
             onDrop={handleDrop}
             className={`mt-3 border border-dashed p-4 transition-colors ${
               dragActive
-                ? "border-[#00FF88]/65 bg-[#00FF88]/[0.055]"
+                ? "border-[#10B981]/65 bg-[#10B981]/[0.055]"
                 : "border-white/15 bg-black/20"
             }`}
           >
             <div className="flex flex-col items-center gap-1.5 text-center">
               <FileImage
-                className="h-5 w-5 text-[#8A938E]"
+                className="h-5 w-5 text-[#64748B]"
                 aria-hidden="true"
               />
-              <p className="font-mono text-[10px] font-bold text-[#DCE3DF]">
+              <p className="font-mono text-[10px] font-bold text-[#D1FAE5]">
                 {uploadKind === "single"
                   ? "Drag and drop one PNG/JPG patch here"
                   : "Drag and drop a T1 + T2 pair here"}
               </p>
-              <p className="max-w-md font-mono text-[9px] leading-relaxed text-[#8A938E]">
+              <p className="max-w-md font-mono text-[9px] leading-relaxed text-[#64748B]">
                 {uploadKind === "single"
                   ? "Or choose a file. The request uses FormData field 'file'."
                   : "Or choose both files. The request uses FormData fields 't1_file' and 't2_file'."}{" "}
@@ -1561,7 +1561,7 @@ export default function AnalystWorkspace({
               {uploadKind === "single" ? (
                 <label
                   htmlFor="analyst-single-file"
-                  className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#00FF88]"
+                  className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#10B981]"
                 >
                   Choose patch
                   <input
@@ -1577,7 +1577,7 @@ export default function AnalystWorkspace({
                 <>
                   <label
                     htmlFor="analyst-t1-file"
-                    className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#00FF88]"
+                    className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#10B981]"
                   >
                     Choose T1 baseline
                     <input
@@ -1591,7 +1591,7 @@ export default function AnalystWorkspace({
                   </label>
                   <label
                     htmlFor="analyst-t2-file"
-                    className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#00FF88]"
+                    className="portal-btn-secondary cursor-pointer text-[9px] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#10B981]"
                   >
                     Choose T2 target
                     <input
@@ -1610,7 +1610,7 @@ export default function AnalystWorkspace({
             {(singleFile || pairT1 || pairT2) && (
               <ul className="mt-3 space-y-1.5">
                 {singleFile && (
-                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#C9D1CC]">
+                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#D1FAE5]">
                     <span className="flex min-w-0 items-center gap-2">
                       {singlePreview && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -1630,14 +1630,14 @@ export default function AnalystWorkspace({
                       onClick={clearSingleFile}
                       disabled={predicting}
                       aria-label={`Remove ${singleFile.name}`}
-                      className="shrink-0 border border-white/10 p-1 text-[#8A938E] hover:border-[#FF2A3C]/50 hover:text-[#FF8A95] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                      className="shrink-0 border border-white/10 p-1 text-[#64748B] hover:border-[#F43F5E]/50 hover:text-[#FDA4AF] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                     >
                       <X className="h-3 w-3" />
                     </button>
                   </li>
                 )}
                 {pairT1 && (
-                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#C9D1CC]">
+                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#D1FAE5]">
                     <span className="flex min-w-0 items-center gap-2">
                       {t1Preview && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -1657,14 +1657,14 @@ export default function AnalystWorkspace({
                       onClick={() => clearPairSlot("t1")}
                       disabled={predicting}
                       aria-label={`Remove T1 file ${pairT1.name}`}
-                      className="shrink-0 border border-white/10 p-1 text-[#8A938E] hover:border-[#FF2A3C]/50 hover:text-[#FF8A95] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                      className="shrink-0 border border-white/10 p-1 text-[#64748B] hover:border-[#F43F5E]/50 hover:text-[#FDA4AF] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                     >
                       <X className="h-3 w-3" />
                     </button>
                   </li>
                 )}
                 {pairT2 && (
-                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#C9D1CC]">
+                  <li className="flex items-center justify-between gap-2 border border-white/[0.08] bg-black/30 px-2.5 py-2 font-mono text-[9px] text-[#D1FAE5]">
                     <span className="flex min-w-0 items-center gap-2">
                       {t2Preview && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -1684,7 +1684,7 @@ export default function AnalystWorkspace({
                       onClick={() => clearPairSlot("t2")}
                       disabled={predicting}
                       aria-label={`Remove T2 file ${pairT2.name}`}
-                      className="shrink-0 border border-white/10 p-1 text-[#8A938E] hover:border-[#FF2A3C]/50 hover:text-[#FF8A95] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                      className="shrink-0 border border-white/10 p-1 text-[#64748B] hover:border-[#F43F5E]/50 hover:text-[#FDA4AF] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -1697,7 +1697,7 @@ export default function AnalystWorkspace({
           {uploadError && (
             <div
               role="alert"
-              className="mt-3 border border-[#FF2A3C]/40 bg-[#FF2A3C]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
+              className="mt-3 border border-[#F43F5E]/40 bg-[#F43F5E]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
             >
               {uploadError}
             </div>
@@ -1719,7 +1719,7 @@ export default function AnalystWorkspace({
                 <button
                   type="button"
                   onClick={cancelPrediction}
-                  className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.08em] text-[#DCE3DF] hover:border-[#FF2A3C]/50 hover:text-[#FF8A95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                  className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.08em] text-[#D1FAE5] hover:border-[#F43F5E]/50 hover:text-[#FDA4AF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   Cancel request
                 </button>
@@ -1727,7 +1727,7 @@ export default function AnalystWorkspace({
               <div className="mt-2 h-1 w-full overflow-hidden bg-white/10">
                 <div className="h-full w-1/3 animate-pulse bg-[#38BDF8] motion-reduce:animate-none" />
               </div>
-              <p className="mt-2 text-[8px] leading-relaxed text-[#8A938E]">
+              <p className="mt-2 text-[8px] leading-relaxed text-[#64748B]">
                 Fetch does not expose upload progress events. The request stays
                 in flight until the API response, cancellation or timeout
                 arrives.
@@ -1738,7 +1738,7 @@ export default function AnalystWorkspace({
           {uploadNotice && (
             <p
               role="status"
-              className="mt-3 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] leading-relaxed text-[#A7B1AC]"
+              className="mt-3 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] leading-relaxed text-[#A7F3D0]"
             >
               {uploadNotice}
             </p>
@@ -1749,7 +1749,7 @@ export default function AnalystWorkspace({
               type="button"
               onClick={() => void handlePredict()}
               disabled={!canPredict || predicting}
-              className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+              className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             >
               <Upload className="h-3.5 w-3.5" />
               {predicting
@@ -1759,7 +1759,7 @@ export default function AnalystWorkspace({
                   : "Run T1/T2 prediction"}
             </button>
             {!canPredict && (
-              <span className="font-mono text-[8px] text-[#737D78]">
+              <span className="font-mono text-[8px] text-[#64748B]">
                 {uploadKind === "single"
                   ? "Choose a PNG/JPG patch to enable prediction."
                   : "Choose both T1 and T2 to enable prediction."}
@@ -1772,9 +1772,9 @@ export default function AnalystWorkspace({
               {singleFallback ? (
                 <div
                   role="alert"
-                  className="mb-3 flex items-start gap-2 border border-[#FFB020]/45 bg-[#FFB020]/[0.07] p-3 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
+                  className="mb-3 flex items-start gap-2 border border-[#F59E0B]/45 bg-[#F59E0B]/[0.07] p-3 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
                 >
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB020]" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
                   <div>
                     <p className="font-bold uppercase tracking-[0.08em]">
                       Demo fallback distribution — not model inference
@@ -1799,34 +1799,34 @@ export default function AnalystWorkspace({
 
               <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 font-mono text-[10px] sm:grid-cols-4">
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Predicted class
                   </dt>
-                  <dd className="mt-0.5 break-words font-bold text-[#F5F5F7]">
+                  <dd className="mt-0.5 break-words font-bold text-[#F0FDF4]">
                     {singlePrediction.predicted_class}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Calibrated confidence
                   </dt>
-                  <dd className="mt-0.5 font-bold text-[#F5F5F7]">
+                  <dd className="mt-0.5 font-bold text-[#F0FDF4]">
                     {formatPercent(singlePrediction.calibrated_confidence)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     P(Forest)
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {formatPercent(singlePrediction.forest_probability)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     P(Anthropogenic)
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {formatPercent(singlePrediction.anthropogenic_probability)}
                   </dd>
                 </div>
@@ -1835,16 +1835,16 @@ export default function AnalystWorkspace({
                 {singlePrediction.top3.map((item) => (
                   <span
                     key={item.class_name}
-                    className="border border-white/10 bg-black/25 px-2 py-1 font-mono text-[8px] text-[#C9D1CC]"
+                    className="border border-white/10 bg-black/25 px-2 py-1 font-mono text-[8px] text-[#D1FAE5]"
                   >
                     {item.class_name}{" "}
-                    <span className="font-bold text-[#F5F5F7]">
+                    <span className="font-bold text-[#F0FDF4]">
                       {(item.probability * 100).toFixed(2)}%
                     </span>
                   </span>
                 ))}
               </div>
-              <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#737D78]">
+              <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#64748B]">
                 Temperature {singlePrediction.temperature.toFixed(4)} · backend{" "}
                 {singlePrediction.runtime_backend}
                 {singlePrediction.is_demo_fallback ? " · demo fallback flag set" : ""}
@@ -1857,9 +1857,9 @@ export default function AnalystWorkspace({
               {bitemporalFallback ? (
                 <div
                   role="alert"
-                  className="mb-3 flex items-start gap-2 border border-[#FFB020]/45 bg-[#FFB020]/[0.07] p-3 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
+                  className="mb-3 flex items-start gap-2 border border-[#F59E0B]/45 bg-[#F59E0B]/[0.07] p-3 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
                 >
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB020]" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
                   <div>
                     <p className="font-bold uppercase tracking-[0.08em]">
                       Demo fallback distribution — not model inference
@@ -1883,18 +1883,18 @@ export default function AnalystWorkspace({
 
               <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 font-mono text-[10px] sm:grid-cols-3">
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Transition
                   </dt>
-                  <dd className="mt-0.5 break-words font-bold text-[#F5F5F7]">
+                  <dd className="mt-0.5 break-words font-bold text-[#F0FDF4]">
                     {bitemporalPrediction.transition_label}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     {bitemporalFallback ? "Fallback flag" : "Deforestation flag"}
                   </dt>
-                  <dd className="mt-0.5 break-words font-bold text-[#F5F5F7]">
+                  <dd className="mt-0.5 break-words font-bold text-[#F0FDF4]">
                     {bitemporalFallback
                       ? bitemporalPrediction.deforestation_detected
                         ? "Flagged (demo only)"
@@ -1905,41 +1905,41 @@ export default function AnalystWorkspace({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Change score
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {bitemporalPrediction.deforestation_change_score.toFixed(4)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Forest probability delta
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {bitemporalPrediction.forest_prob_delta >= 0 ? "+" : ""}
                     {bitemporalPrediction.forest_prob_delta.toFixed(4)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Confidence delta
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {bitemporalPrediction.confidence_delta >= 0 ? "+" : ""}
                     {bitemporalPrediction.confidence_delta.toFixed(4)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                  <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                     Spectral L1 delta
                   </dt>
-                  <dd className="mt-0.5 text-[#DCE3DF]">
+                  <dd className="mt-0.5 text-[#D1FAE5]">
                     {bitemporalPrediction.spectral_l1_delta.toFixed(4)}
                   </dd>
                 </div>
               </dl>
-              <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#737D78]">
+              <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#64748B]">
                 Category {bitemporalPrediction.change_category} · temperature{" "}
                 {bitemporalPrediction.temperature.toFixed(4)} · backend{" "}
                 {bitemporalPrediction.runtime_backend}
@@ -1996,71 +1996,71 @@ export default function AnalystWorkspace({
           <div className="min-w-0">
             {evidence ? (
               <div className="h-full border border-white/[0.08] bg-black/20 p-3">
-                <p className="telemetry-kicker mb-2 text-[#8A938E]">
+                <p className="telemetry-kicker mb-2 text-[#64748B]">
                   SELECTED EVIDENCE
                 </p>
                 <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 font-mono text-[10px]">
                   <div className="col-span-2">
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Tile / evidence key
                     </dt>
-                    <dd className="mt-0.5 break-all text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-all text-[#D1FAE5]">
                       {evidence.tileId}
                     </dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Source
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-words text-[#D1FAE5]">
                       {evidence.sourceLabel}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       T1 class
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#F5F5F7]">
+                    <dd className="mt-0.5 break-words text-[#F0FDF4]">
                       {evidence.t1Class}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       T2 class
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#F5F5F7]">
+                    <dd className="mt-0.5 break-words text-[#F0FDF4]">
                       {evidence.t2Class}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Confidence
                     </dt>
-                    <dd className="mt-0.5 text-[#F5F5F7]">
+                    <dd className="mt-0.5 text-[#F0FDF4]">
                       {evidence.confidence !== null
                         ? `${(evidence.confidence * 100).toFixed(2)}%`
                         : "Not available"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       NDVI delta
                     </dt>
-                    <dd className="mt-0.5 text-[#FFD37A]">Not supplied</dd>
+                    <dd className="mt-0.5 text-[#FCD34D]">Not supplied</dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Hansen GFC status
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#FFD37A]">
+                    <dd className="mt-0.5 break-words text-[#FCD34D]">
                       {evidence.hansenStatus}
                     </dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#737D78]">
+                    <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
                       Stable alert ID
                     </dt>
-                    <dd className="mt-0.5 break-all text-[#DCE3DF]">
+                    <dd className="mt-0.5 break-all text-[#D1FAE5]">
                       {prospectiveAlertId ??
                         "Select a verdict below to preview the stable ID."}
                     </dd>
@@ -2105,7 +2105,7 @@ export default function AnalystWorkspace({
                               setVerdict(option.code);
                               setDispatchError(null);
                             }}
-                            className="mt-0.5 accent-[#00FF88]"
+                            className="mt-0.5 accent-[#10B981]"
                           />
                           <span className="min-w-0">
                             <span
@@ -2114,7 +2114,7 @@ export default function AnalystWorkspace({
                             >
                               {option.title}
                             </span>
-                            <span className="mt-0.5 block font-mono text-[9px] leading-relaxed text-[#8A938E]">
+                            <span className="mt-0.5 block font-mono text-[9px] leading-relaxed text-[#64748B]">
                               {option.description}
                             </span>
                           </span>
@@ -2160,7 +2160,7 @@ export default function AnalystWorkspace({
                 {existingAlert && (
                   <div
                     role="status"
-                    className="border border-[#00FF88]/35 bg-[#00FF88]/[0.05] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#B9FFDC]"
+                    className="border border-[#10B981]/35 bg-[#10B981]/[0.05] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#B9FFDC]"
                   >
                     This verdict is already dispatched as{" "}
                     <span className="break-all font-bold">
@@ -2176,22 +2176,22 @@ export default function AnalystWorkspace({
                   type="button"
                   onClick={openReview}
                   disabled={!verdict || Boolean(existingAlert)}
-                  className="portal-btn-primary w-full text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                  className="portal-btn-primary w-full text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   Review verdict &amp; dispatch
                 </button>
-                <p className="font-mono text-[8px] leading-relaxed text-[#737D78]">
+                <p className="font-mono text-[8px] leading-relaxed text-[#64748B]">
                   Dispatch creates a browser-local alert only. It is not a
                   server record and does not create a real field assignment.
                 </p>
               </div>
             ) : (
               <div className="flex h-full min-h-[160px] flex-col items-center justify-center gap-2 border border-dashed border-white/12 bg-black/20 p-5 text-center">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#8A938E]">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#64748B]">
                   Verdict form unavailable
                 </p>
-                <p className="max-w-sm font-mono text-[9px] leading-relaxed text-[#737D78]">
+                <p className="max-w-sm font-mono text-[9px] leading-relaxed text-[#64748B]">
                   {evidenceBlockReason ??
                     "Load evidence to choose a verdict and dispatch it."}
                 </p>
@@ -2210,21 +2210,21 @@ export default function AnalystWorkspace({
         footer={
           pendingDispatch ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[8px] leading-relaxed text-[#8A938E]">
+              <p className="font-mono text-[8px] leading-relaxed text-[#64748B]">
                 Shared browser state only. Duplicate IDs are blocked.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={closeReview}
-                  className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                  className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={confirmVerdictDispatch}
-                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   Confirm dispatch
                   <Send className="h-3 w-3" />
@@ -2238,7 +2238,7 @@ export default function AnalystWorkspace({
           <div className="space-y-3">
             <div className="border border-white/[0.08] bg-black/25 p-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="break-all font-mono text-[11px] font-bold text-[#F5F5F7]">
+                <span className="break-all font-mono text-[11px] font-bold text-[#F0FDF4]">
                   {pendingDispatch.alertId}
                 </span>
                 <StatusBadge
@@ -2249,7 +2249,7 @@ export default function AnalystWorkspace({
                 </StatusBadge>
                 <StatusBadge tone="demo">Browser-local demo state</StatusBadge>
               </div>
-              <p className="mt-2 font-mono text-[10px] leading-relaxed text-[#A7B1AC]">
+              <p className="mt-2 font-mono text-[10px] leading-relaxed text-[#A7F3D0]">
                 {pendingDispatch.evidence.t1Class} →{" "}
                 {pendingDispatch.evidence.t2Class} ·{" "}
                 {
@@ -2261,67 +2261,67 @@ export default function AnalystWorkspace({
 
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 font-mono text-[10px] sm:grid-cols-3">
               <div className="col-span-2 sm:col-span-3">
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Evidence / tile key
                 </dt>
-                <dd className="mt-0.5 break-all text-[#F5F5F7]">
+                <dd className="mt-0.5 break-all text-[#F0FDF4]">
                   {pendingDispatch.evidence.tileId}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Verdict
                 </dt>
-                <dd className="mt-0.5 text-[#F5F5F7]">
+                <dd className="mt-0.5 text-[#F0FDF4]">
                   {pendingDispatch.verdict} ·{" "}
                   {QUADRANT_META[pendingDispatch.verdict].shortLabel}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Confidence
                 </dt>
-                <dd className="mt-0.5 text-[#F5F5F7]">
+                <dd className="mt-0.5 text-[#F0FDF4]">
                   {pendingDispatch.evidence.confidence !== null
                     ? `${(pendingDispatch.evidence.confidence * 100).toFixed(2)}%`
                     : "Not available"}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Assigned officer
                 </dt>
-                <dd className="mt-0.5 text-[#F5F5F7]">
+                <dd className="mt-0.5 text-[#F0FDF4]">
                   {pendingDispatch.officer}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   NDVI delta
                 </dt>
-                <dd className="mt-0.5 text-[#FFD37A]">Not supplied</dd>
+                <dd className="mt-0.5 text-[#FCD34D]">Not supplied</dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Hansen GFC status
                 </dt>
-                <dd className="mt-0.5 break-words text-[#FFD37A]">
+                <dd className="mt-0.5 break-words text-[#FCD34D]">
                   {pendingDispatch.evidence.hansenStatus}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Coordinates
                 </dt>
-                <dd className="mt-0.5 text-[#FFD37A]">
+                <dd className="mt-0.5 text-[#FCD34D]">
                   Not supplied by Analyst Lab
                 </dd>
               </div>
               <div className="col-span-2 sm:col-span-3">
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Technical notes
                 </dt>
-                <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#A7B1AC]">
+                <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#A7F3D0]">
                   {pendingDispatch.notes || "No technical notes."}
                 </dd>
               </div>
@@ -2330,7 +2330,7 @@ export default function AnalystWorkspace({
             {dispatchError && (
               <div
                 role="alert"
-                className="border border-[#FF2A3C]/40 bg-[#FF2A3C]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
+                className="border border-[#F43F5E]/40 bg-[#F43F5E]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
               >
                 {dispatchError}
               </div>
@@ -2343,15 +2343,15 @@ export default function AnalystWorkspace({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border border-[#00FF88]/45 bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] text-[#B9FFDC] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0"
+          className="fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border border-[#10B981]/45 bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] text-[#B9FFDC] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00FF88]" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
           <span className="flex-1">{feedback}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
             aria-label="Dismiss confirmation"
-            className="shrink-0 text-[#8A938E] hover:text-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

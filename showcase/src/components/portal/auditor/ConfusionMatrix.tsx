@@ -62,17 +62,17 @@ export default function ConfusionMatrix({
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-        <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#8A938E]">
+        <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#64748B]">
           ROWS = TRUE CLASS · COLUMNS = PREDICTED CLASS · n ={" "}
           {cells.reduce((acc, cell) => acc + (cell.col === 0 ? cell.count : 0), 0)}
         </p>
-        <div className="flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.08em] text-[#8A938E]">
+        <div className="flex items-center gap-3 font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 border border-[#00FF88]/50 bg-[#00FF88]/25" />
+            <span className="h-2 w-2 border border-[#10B981]/50 bg-[#10B981]/25" />
             Correct diagonal
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 border border-[#FF2A3C]/50 bg-[#FF2A3C]/25" />
+            <span className="h-2 w-2 border border-[#F43F5E]/50 bg-[#F43F5E]/25" />
             Misclassification
           </span>
         </div>
@@ -89,7 +89,7 @@ export default function ConfusionMatrix({
             <tr>
               <th
                 scope="col"
-                className="w-[128px] border-b border-r border-white/[0.08] p-2 text-left align-bottom font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#8A938E]"
+                className="w-[128px] border-b border-r border-white/[0.08] p-2 text-left align-bottom font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#64748B]"
               >
                 True ↓ / Pred →
               </th>
@@ -97,7 +97,7 @@ export default function ConfusionMatrix({
                 <th
                   key={className}
                   scope="col"
-                  className="h-[104px] border-b border-white/[0.06] px-1 pb-2 align-bottom font-mono text-[8px] font-bold tracking-[0.02em] text-[#C9D1CC]"
+                  className="h-[104px] border-b border-white/[0.06] px-1 pb-2 align-bottom font-mono text-[8px] font-bold tracking-[0.02em] text-[#D1FAE5]"
                 >
                   <span
                     className="inline-block whitespace-nowrap"
@@ -117,7 +117,7 @@ export default function ConfusionMatrix({
               <tr key={trueClass}>
                 <th
                   scope="row"
-                  className="border-b border-r border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left font-mono text-[9px] font-bold text-[#DCE3DF]"
+                  className="border-b border-r border-white/[0.06] bg-white/[0.02] px-2 py-1.5 text-left font-mono text-[9px] font-bold text-[#D1FAE5]"
                 >
                   {trueClass}
                 </th>
@@ -142,10 +142,10 @@ export default function ConfusionMatrix({
                   let background = "rgba(255,255,255,0.015)";
                   let color = "#6B7470";
                   if (cell.isDiagonal) {
-                    background = `rgba(0, 255, 136, ${0.05 + intensity * 0.46})`;
+                    background = `rgba(16, 185, 129, ${0.05 + intensity * 0.46})`;
                     color = cell.count > 0 ? "#E8FFF4" : "#6B7470";
                   } else if (cell.count > 0) {
-                    background = `rgba(255, 42, 60, ${0.05 + intensity * 0.42})`;
+                    background = `rgba(244, 63, 94, ${0.05 + intensity * 0.42})`;
                     color = "#FFE3E6";
                   }
                   return (
@@ -163,9 +163,9 @@ export default function ConfusionMatrix({
                         aria-pressed={isSelected}
                         aria-label={`True ${cell.trueClass}, predicted ${cell.predictedClass}: ${cell.count} samples, ${(cell.rowShare * 100).toFixed(2)} percent of the true-class row${cell.isDiagonal ? ", correct" : ", misclassified"}`}
                         title={`${cell.trueClass} → ${cell.predictedClass}: ${cell.count}`}
-                        className={`flex h-9 w-full min-w-[48px] items-center justify-center font-mono text-[10px] font-bold tabular-nums transition-[filter,box-shadow] duration-100 hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#F5F5F7] ${
+                        className={`flex h-9 w-full min-w-[48px] items-center justify-center font-mono text-[10px] font-bold tabular-nums transition-[filter,box-shadow] duration-100 hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#F0FDF4] ${
                           isSelected
-                            ? "shadow-[inset_0_0_0_1px_#F5F5F7]"
+                            ? "shadow-[inset_0_0_0_1px_#F0FDF4]"
                             : isHovered
                               ? "shadow-[inset_0_0_0_1px_rgba(245,245,247,0.55)]"
                               : ""
@@ -191,21 +191,21 @@ export default function ConfusionMatrix({
           <div className="grid gap-3 sm:grid-cols-[1.2fr_1fr]">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-mono text-[11px] font-bold text-[#F5F5F7]">
+                <p className="font-mono text-[11px] font-bold text-[#F0FDF4]">
                   {activeCell.trueClass}{" "}
-                  <span className="text-[#8A938E]">→</span>{" "}
+                  <span className="text-[#64748B]">→</span>{" "}
                   {activeCell.predictedClass}
                 </p>
                 <StatusBadge tone={activeCell.isDiagonal ? "ok" : "error"}>
                   {activeCell.isDiagonal ? "Correct" : "Misclassified"}
                 </StatusBadge>
                 {selectedKey === cellKey(activeCell.row, activeCell.col) && (
-                  <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                     Pinned
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 font-mono text-[9px] leading-relaxed text-[#8A938E]">
+              <p className="mt-1.5 font-mono text-[9px] leading-relaxed text-[#64748B]">
                 {activeCell.isDiagonal
                   ? `${activeCell.count} of ${activeCell.rowTotal} ${activeCell.trueClass} tiles were classified correctly.`
                   : `${activeCell.count} of ${activeCell.rowTotal} ${activeCell.trueClass} tiles were misclassified as ${activeCell.predictedClass}.`}{" "}
@@ -214,41 +214,41 @@ export default function ConfusionMatrix({
             </div>
             <dl className="grid grid-cols-2 gap-x-3 gap-y-2 font-mono text-[10px] sm:grid-cols-4">
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Samples
                 </dt>
-                <dd className="mt-0.5 font-bold text-[#F5F5F7]">
+                <dd className="mt-0.5 font-bold text-[#F0FDF4]">
                   {activeCell.count}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Row total
                 </dt>
-                <dd className="mt-0.5 font-bold text-[#F5F5F7]">
+                <dd className="mt-0.5 font-bold text-[#F0FDF4]">
                   {activeCell.rowTotal}
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Row share
                 </dt>
-                <dd className="mt-0.5 font-bold text-[#F5F5F7]">
+                <dd className="mt-0.5 font-bold text-[#F0FDF4]">
                   {(activeCell.rowShare * 100).toFixed(2)}%
                 </dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                   Row error rate
                 </dt>
-                <dd className="mt-0.5 font-bold text-[#FFB020]">
+                <dd className="mt-0.5 font-bold text-[#F59E0B]">
                   {(activeCell.rowMisclassificationRate * 100).toFixed(2)}%
                 </dd>
               </div>
             </dl>
           </div>
         ) : (
-          <p className="font-mono text-[10px] leading-relaxed text-[#8A938E]">
+          <p className="font-mono text-[10px] leading-relaxed text-[#64748B]">
             Hover or select any cell to inspect the true class, predicted class,
             sample count, row share and row-wise misclassification rate. The
             matrix contains all{" "}

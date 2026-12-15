@@ -60,22 +60,22 @@ export default function PortalHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#030605]/92 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#040807]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-3 py-2.5 sm:px-5">
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+          className="group flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           aria-label="CANOPY GFW operational intelligence cloud. Back to overview."
         >
           <CanopyEmblem
             size={28}
-            className="text-[#00FF88] transition-transform duration-500 group-hover:rotate-45"
+            className="text-[#10B981] transition-transform duration-500 group-hover:rotate-45"
           />
           <span className="leading-none">
-            <span className="block font-mono text-[11px] font-bold tracking-[0.16em] text-[#F5F5F7]">
-              CANOPY <span className="text-[#00FF88]">//</span> GFW
+            <span className="block font-mono text-[11px] font-bold tracking-[0.16em] text-[#F0FDF4]">
+              CANOPY <span className="text-[#10B981]">//</span> GFW
             </span>
-            <span className="mt-1 hidden font-mono text-[8px] font-medium tracking-[0.14em] text-[#8A938E] lg:block">
+            <span className="mt-1 hidden font-mono text-[8px] font-medium tracking-[0.14em] text-[#64748B] lg:block">
               OPERATIONAL INTELLIGENCE CLOUD
             </span>
           </span>
@@ -92,10 +92,10 @@ export default function PortalHeader({
                 key={workspace.id}
                 href={workspace.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+                className={`whitespace-nowrap border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                   active
-                    ? "border-[#00FF88]/45 bg-[#00FF88]/[0.09] text-[#8CFFC8]"
-                    : "border-transparent text-[#8A938E] hover:border-white/12 hover:text-[#F5F5F7]"
+                    ? "border-[#10B981]/45 bg-[#10B981]/[0.09] text-[#6EE7B7]"
+                    : "border-transparent text-[#64748B] hover:border-white/12 hover:text-[#F0FDF4]"
                 }`}
               >
                 {workspace.tabLabel}
@@ -113,7 +113,7 @@ export default function PortalHeader({
                 ? `${healthError} Click to retry.`
                 : "Refresh API health status"
             }
-            className="group inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="group inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             aria-label="Refresh API health status"
           >
             <StatusBadge tone={healthTone} dot>
@@ -121,7 +121,7 @@ export default function PortalHeader({
               <span className="sm:hidden">{health?.status === "ok" ? "LIVE" : "API"}</span>
             </StatusBadge>
             <RefreshCw
-              className={`h-3 w-3 text-[#8A938E] transition-colors group-hover:text-[#F5F5F7] ${
+              className={`h-3 w-3 text-[#64748B] transition-colors group-hover:text-[#F0FDF4] ${
                 healthLoading ? "animate-spin motion-reduce:animate-none" : ""
               }`}
             />
@@ -147,10 +147,10 @@ export default function PortalHeader({
               {initials(session.user)}
             </span>
             <span className="hidden leading-tight md:block">
-              <span className="block font-mono text-[10px] font-bold text-[#F5F5F7]">
+              <span className="block font-mono text-[10px] font-bold text-[#F0FDF4]">
                 {session.user}
               </span>
-              <span className="block font-mono text-[8px] uppercase tracking-[0.1em] text-[#8A938E]">
+              <span className="block font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                 {role.shortName}
               </span>
             </span>
@@ -158,7 +158,7 @@ export default function PortalHeader({
 
           <Link
             href="/"
-            className="hidden h-8 items-center gap-1 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#B7C1BC] transition-colors hover:border-[#00FF88]/40 hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] sm:inline-flex"
+            className="hidden h-8 items-center gap-1 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#B7C1BC] transition-colors hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] sm:inline-flex"
           >
             Overview
             <ArrowUpRight className="h-3 w-3" />
@@ -167,7 +167,7 @@ export default function PortalHeader({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#B7C1BC] transition-colors hover:border-[#FF2A3C]/50 hover:text-[#FF8A95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#B7C1BC] transition-colors hover:border-[#F43F5E]/50 hover:text-[#FDA4AF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             aria-label={`Sign out ${session.user}`}
           >
             <LogOut className="h-3 w-3" />
@@ -189,8 +189,8 @@ export default function PortalHeader({
               aria-current={active ? "page" : undefined}
               className={`whitespace-nowrap border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] ${
                 active
-                  ? "border-[#00FF88]/45 bg-[#00FF88]/[0.09] text-[#8CFFC8]"
-                  : "border-transparent text-[#8A938E]"
+                  ? "border-[#10B981]/45 bg-[#10B981]/[0.09] text-[#6EE7B7]"
+                  : "border-transparent text-[#64748B]"
               }`}
             >
               {workspace.tabLabel}

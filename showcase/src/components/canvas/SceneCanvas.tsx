@@ -4,9 +4,9 @@ import { Suspense, useEffect, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { sceneStore } from "@/state/sceneStore";
 import PostEffects from "@/components/canvas/PostEffects";
-import CanopyGlobeVoxels from "@/components/canvas/CanopyGlobeVoxels";
-import TemporalSensorGrid from "@/components/canvas/TemporalSensorGrid";
-import GapMonolithMatrix from "@/components/canvas/GapMonolithMatrix";
+import OrbitalEarthHorizon from "@/components/canvas/OrbitalEarthHorizon";
+import CanopyTerrainMorph from "@/components/canvas/CanopyTerrainMorph";
+import GapAuditOverlook from "@/components/canvas/GapAuditOverlook";
 import SceneDirector from "@/components/canvas/SceneDirector";
 
 function ShaderWarmup() {
@@ -41,49 +41,49 @@ export default function SceneCanvas() {
           alpha: false,
         }}
         camera={{
-          position: [0, 0.2, 13.5],
+          position: [0, 1.4, 7.5],
           fov: 42,
           near: 0.1,
-          far: 130,
+          far: 140,
         }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = 1.05;
         }}
       >
-        <color attach="background" args={["#030605"]} />
-        <fogExp2 attach="fog" args={["#050807", 0.03]} />
+        <color attach="background" args={["#040807"]} />
+        <fogExp2 attach="fog" args={["#040807", 0.026]} />
 
-        {/* Multi-Spectral Atmospheric Lighting */}
-        <ambientLight intensity={0.18} color="#0d1f18" />
-        <pointLight
-          position={[0, 0, 2]}
-          intensity={8.5}
-          distance={26}
-          color="#FF2A3C"
-        />
-        <pointLight
-          position={[-6, 4, -18]}
-          intensity={6.0}
-          distance={30}
-          color="#00FF88"
-        />
-        <pointLight
-          position={[5, -2, -52]}
-          intensity={5.0}
-          distance={36}
-          color="#FFB020"
-        />
+        {/* Orbital Earth Observation Multi-Spectral Lighting */}
+        <ambientLight intensity={0.24} color="#0c261f" />
         <directionalLight
-          position={[10, 15, 10]}
-          intensity={0.65}
-          color="#64748b"
+          position={[8, 16, 12]}
+          intensity={1.15}
+          color="#38BDF8"
+        />
+        <pointLight
+          position={[-8, 6, -20]}
+          intensity={6.5}
+          distance={34}
+          color="#10B981"
+        />
+        <pointLight
+          position={[4, 3, -24]}
+          intensity={4.2}
+          distance={26}
+          color="#F59E0B"
+        />
+        <pointLight
+          position={[0, 5, -52]}
+          intensity={5.5}
+          distance={36}
+          color="#38BDF8"
         />
 
         <Suspense fallback={null}>
           <SceneDirector />
-          <CanopyGlobeVoxels isLowPower={isLowPower} />
-          <TemporalSensorGrid isLowPower={isLowPower} />
-          <GapMonolithMatrix isLowPower={isLowPower} />
+          <OrbitalEarthHorizon />
+          <CanopyTerrainMorph isLowPower={isLowPower} />
+          <GapAuditOverlook isLowPower={isLowPower} />
           <PostEffects isLowPower={isLowPower} />
           <ShaderWarmup />
         </Suspense>

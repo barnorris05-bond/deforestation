@@ -12,7 +12,7 @@ const SceneCanvas = dynamic(() => import("@/components/canvas/SceneCanvas"), {
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-[#030605] text-[#F5F5F7]">
+    <main className="relative min-h-screen bg-[#040807] text-[#F0FDF4]">
       <Preloader />
       <SmoothScroll />
       <SceneCanvas />

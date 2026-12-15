@@ -22,10 +22,10 @@ interface Stage {
 }
 
 const SOURCE_CLASSES: Record<Stage["source"], string> = {
-  "LIVE API": "text-[#7BFFC0]",
+  "LIVE API": "text-[#6EE7B7]",
   "STATIC SNAPSHOT": "text-[#7DD3FC]",
-  UNAVAILABLE: "text-[#8A938E]",
-  LOADING: "text-[#8A938E]",
+  UNAVAILABLE: "text-[#64748B]",
+  LOADING: "text-[#64748B]",
 };
 
 export default function SixStagePipeline({
@@ -126,11 +126,11 @@ export default function SixStagePipeline({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p
           id="landing-pipeline-heading"
-          className="telemetry-kicker text-[10px] text-[#00FF88]"
+          className="telemetry-kicker text-[10px] text-[#10B981]"
         >
           SIX-STAGE PIPELINE
         </p>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
           {loading
             ? "Loading live artifacts..."
             : "LIVE API + STATIC INTEGRITY SNAPSHOT"}
@@ -144,10 +144,10 @@ export default function SixStagePipeline({
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00FF88]/50 to-transparent"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#10B981]/50 to-transparent"
             />
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[8px] font-bold text-[#5F6964]">
+              <span className="font-mono text-[8px] font-bold text-[#64748B]">
                 {stage.id}
               </span>
               {index < stages.length - 1 && (
@@ -159,13 +159,13 @@ export default function SixStagePipeline({
                 </span>
               )}
             </div>
-            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#F5F5F7]">
+            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#F0FDF4]">
               {stage.title}
             </h3>
-            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#C9D1CC]">
+            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#D1FAE5]">
               {stage.result}
             </p>
-            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#737D78]">
+            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#64748B]">
               {stage.detail}
             </p>
             <span

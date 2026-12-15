@@ -45,14 +45,14 @@ export default function TransitionBarChart({
       shortLabel: "Hansen GFC",
       fullLabel: "Hansen GFC baseline loss",
       value: hansenLoss,
-      color: "#FFB020",
+      color: "#F59E0B",
     },
     {
       key: "q2",
       shortLabel: "Q2 gap",
       fullLabel: "Verified unreported gap (Q2)",
       value: unreportedGap,
-      color: "#FF2A3C",
+      color: "#F43F5E",
     },
   ];
 
@@ -79,7 +79,7 @@ export default function TransitionBarChart({
   return (
     <div className="min-w-0">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#8A938E]">
+        <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#64748B]">
           OBSERVATION WINDOW · T1 {t1Year} → T2 {t2Year}
         </p>
         <div
@@ -96,10 +96,10 @@ export default function TransitionBarChart({
                 type="button"
                 onClick={() => setYearSelection(year)}
                 aria-pressed={active}
-                className={`whitespace-nowrap border px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+                className={`whitespace-nowrap border px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                   active
-                    ? "border-[#00FF88]/50 bg-[#00FF88]/10 text-[#8CFFC8]"
-                    : "border-white/10 text-[#8A938E] hover:border-white/25 hover:text-[#F5F5F7]"
+                    ? "border-[#10B981]/50 bg-[#10B981]/10 text-[#6EE7B7]"
+                    : "border-white/10 text-[#64748B] hover:border-white/25 hover:text-[#F0FDF4]"
                 }`}
               >
                 {isPeriod ? periodLabel : year}
@@ -111,10 +111,10 @@ export default function TransitionBarChart({
 
       {yearSelection !== "period" ? (
         <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 border border-dashed border-white/12 bg-black/20 p-5 text-center">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FFB020]">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">
             Annual series unavailable for {yearSelection}
           </p>
-          <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#8A938E]">
+          <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#64748B]">
             The available artifact holds one bi-temporal comparison for{" "}
             {t1Year} → {t2Year}. It has no per-year detection records. Choose{" "}
             {periodLabel} to view the verified counts.
@@ -122,7 +122,7 @@ export default function TransitionBarChart({
           <button
             type="button"
             onClick={() => setYearSelection("period")}
-            className="mt-1 border border-[#00FF88]/40 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#8CFFC8] hover:bg-[#00FF88]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="mt-1 border border-[#10B981]/40 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#6EE7B7] hover:bg-[#10B981]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             Return to {periodLabel}
           </button>
@@ -141,7 +141,7 @@ export default function TransitionBarChart({
               y={plotTop + plotHeight / 2}
               textAnchor="middle"
               transform={`rotate(-90 12 ${plotTop + plotHeight / 2})`}
-              className="fill-[#8A938E] font-mono text-[8px] uppercase tracking-[0.12em]"
+              className="fill-[#64748B] font-mono text-[8px] uppercase tracking-[0.12em]"
             >
               TILES (n)
             </text>
@@ -164,7 +164,7 @@ export default function TransitionBarChart({
                     x={plotLeft - 7}
                     y={y + 2.5}
                     textAnchor="end"
-                    className="fill-[#8A938E] font-mono text-[8px]"
+                    className="fill-[#64748B] font-mono text-[8px]"
                   >
                     {value}
                   </text>
@@ -213,7 +213,7 @@ export default function TransitionBarChart({
                     height={Math.max(0, barHeight)}
                     fill={item.color}
                     fillOpacity={active ? 0.95 : 0.72}
-                    stroke={active ? "#F5F5F7" : item.color}
+                    stroke={active ? "#F0FDF4" : item.color}
                     strokeWidth={active ? 1.2 : 0.6}
                     rx="1"
                   />
@@ -221,7 +221,7 @@ export default function TransitionBarChart({
                     x={centerX}
                     y={Math.max(plotTop - 2, y - 5)}
                     textAnchor="middle"
-                    className="fill-[#F5F5F7] font-mono text-[10px] font-bold"
+                    className="fill-[#F0FDF4] font-mono text-[10px] font-bold"
                   >
                     {item.value}
                   </text>
@@ -229,7 +229,7 @@ export default function TransitionBarChart({
                     x={centerX}
                     y={baselineY + 16}
                     textAnchor="middle"
-                    className="fill-[#C9D1CC] font-mono text-[8px] font-bold uppercase tracking-[0.06em]"
+                    className="fill-[#D1FAE5] font-mono text-[8px] font-bold uppercase tracking-[0.06em]"
                   >
                     {item.shortLabel}
                   </text>
@@ -241,14 +241,14 @@ export default function TransitionBarChart({
               x={plotLeft + plotWidth / 2}
               y={CHART.height - 8}
               textAnchor="middle"
-              className="fill-[#8A938E] font-mono text-[8px] uppercase tracking-[0.12em]"
+              className="fill-[#64748B] font-mono text-[8px] uppercase tracking-[0.12em]"
             >
               DETECTION SOURCE
             </text>
           </svg>
 
           <div
-            className="mt-1 flex min-h-[30px] flex-wrap items-center gap-x-4 gap-y-1 border border-white/[0.06] bg-black/25 px-3 py-1.5 font-mono text-[9px] text-[#A7B1AC]"
+            className="mt-1 flex min-h-[30px] flex-wrap items-center gap-x-4 gap-y-1 border border-white/[0.06] bg-black/25 px-3 py-1.5 font-mono text-[9px] text-[#A7F3D0]"
             aria-live="polite"
           >
             {hovered !== null ? (
@@ -258,7 +258,7 @@ export default function TransitionBarChart({
                   className="inline-block h-2 w-2"
                   style={{ backgroundColor: series[hovered].color }}
                 />
-                <span className="font-bold text-[#F5F5F7]">
+                <span className="font-bold text-[#F0FDF4]">
                   {series[hovered].fullLabel}
                 </span>
                 <span>
@@ -278,7 +278,7 @@ export default function TransitionBarChart({
                     {item.fullLabel}
                   </span>
                 ))}
-                <span className="text-[#737D78]">Hover or focus a bar</span>
+                <span className="text-[#64748B]">Hover or focus a bar</span>
               </>
             )}
           </div>

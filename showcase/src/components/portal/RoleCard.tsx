@@ -34,7 +34,7 @@ export default function RoleCard({
   return (
     <Link
       href={`/login?role=${roleId}`}
-      className={`group relative flex flex-col border border-white/[0.1] bg-[#060B09]/90 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+      className={`group relative flex flex-col border border-white/[0.1] bg-[#060B09]/90 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
         compact ? "p-4" : "p-4 sm:p-5"
       }`}
       style={{ borderTopColor: `${role.accent}66` }}
@@ -56,24 +56,24 @@ export default function RoleCard({
           {ROLE_ICONS[roleId]}
         </div>
         {typeof index === "number" && (
-          <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#8A938E]">
+          <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#64748B]">
             {String(index + 1).padStart(2, "0")}
           </span>
         )}
       </div>
 
-      <h3 className="mt-3 font-display text-base font-bold uppercase tracking-[0.04em] text-[#F5F5F7]">
+      <h3 className="mt-3 font-display text-base font-bold uppercase tracking-[0.04em] text-[#F0FDF4]">
         {previewTitle}
       </h3>
-      <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.13em] text-[#8A938E]">
+      <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.13em] text-[#64748B]">
         {role.loginCardSubtitle}
       </p>
-      <p className="mt-2 flex-1 font-mono text-[10px] leading-relaxed text-[#A7B1AC]">
+      <p className="mt-2 flex-1 font-mono text-[10px] leading-relaxed text-[#A7F3D0]">
         {transitionSummary(roleId)}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3">
-        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#737D78]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#64748B]">
           {role.description}
         </span>
         <span

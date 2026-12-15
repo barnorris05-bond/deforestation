@@ -7,14 +7,14 @@ interface ProbabilityBarsProps {
 }
 
 const CLASS_COLORS: Record<string, string> = {
-  Forest: "#00FF88",
+  Forest: "#10B981",
   HerbaceousVegetation: "#57E6A6",
-  AnnualCrop: "#FFB020",
+  AnnualCrop: "#F59E0B",
   Pasture: "#D9A13A",
   PermanentCrop: "#F0C36A",
   Highway: "#FF7A86",
-  Industrial: "#FF2A3C",
-  Residential: "#FF1E56",
+  Industrial: "#F43F5E",
+  Residential: "#F43F5E",
   River: "#38BDF8",
   SeaLake: "#7DD3FC",
 };
@@ -31,7 +31,7 @@ export default function ProbabilityBars({
         {rows.map((row) => {
           const value = row.probability;
           const pct = value === null ? 0 : Math.max(0, Math.min(1, value)) * 100;
-          const color = CLASS_COLORS[row.className] ?? "#8A938E";
+          const color = CLASS_COLORS[row.className] ?? "#64748B";
           return (
             <li key={row.className}>
               <div className="flex items-baseline justify-between gap-2 font-mono text-[10px]">
@@ -41,13 +41,13 @@ export default function ProbabilityBars({
                     className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="truncate font-medium text-[#DCE3DF]">
+                  <span className="truncate font-medium text-[#D1FAE5]">
                     {row.className}
                   </span>
                 </span>
                 <span
                   className={`shrink-0 font-bold tabular-nums ${
-                    value === null ? "text-[#6B7470]" : "text-[#F5F5F7]"
+                    value === null ? "text-[#6B7470]" : "text-[#F0FDF4]"
                   }`}
                 >
                   {value === null ? "not supplied" : `${pct.toFixed(2)}%`}
@@ -77,7 +77,7 @@ export default function ProbabilityBars({
           );
         })}
       </ul>
-      <p className="mt-3 font-mono text-[9px] leading-relaxed text-[#737D78]">
+      <p className="mt-3 font-mono text-[9px] leading-relaxed text-[#64748B]">
         {normalized
           ? caption ?? "Complete 10-class distribution renormalized to sum to 1.000."
           : hasValues

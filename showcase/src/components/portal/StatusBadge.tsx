@@ -18,25 +18,25 @@ interface StatusBadgeProps {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  live: "border-[#00FF88]/35 bg-[#00FF88]/[0.08] text-[#7BFFC0]",
+  live: "border-[#10B981]/35 bg-[#10B981]/[0.08] text-[#6EE7B7]",
   static: "border-[#38BDF8]/35 bg-[#38BDF8]/[0.08] text-[#7DD3FC]",
-  demo: "border-[#FFB020]/35 bg-[#FFB020]/[0.08] text-[#FFD37A]",
-  ok: "border-[#00FF88]/35 bg-[#00FF88]/[0.08] text-[#7BFFC0]",
-  warn: "border-[#FFB020]/35 bg-[#FFB020]/[0.08] text-[#FFD37A]",
-  error: "border-[#FF2A3C]/40 bg-[#FF2A3C]/[0.09] text-[#FF8A95]",
-  muted: "border-white/12 bg-white/[0.04] text-[#8A938E]",
-  crimson: "border-[#FF1E56]/40 bg-[#FF1E56]/[0.09] text-[#FF9BB5]",
+  demo: "border-[#F59E0B]/35 bg-[#F59E0B]/[0.08] text-[#FCD34D]",
+  ok: "border-[#10B981]/35 bg-[#10B981]/[0.08] text-[#6EE7B7]",
+  warn: "border-[#F59E0B]/35 bg-[#F59E0B]/[0.08] text-[#FCD34D]",
+  error: "border-[#F43F5E]/40 bg-[#F43F5E]/[0.09] text-[#FDA4AF]",
+  muted: "border-white/12 bg-white/[0.04] text-[#64748B]",
+  crimson: "border-[#F43F5E]/40 bg-[#F43F5E]/[0.09] text-[#FDA4AF]",
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
-  live: "bg-[#00FF88] shadow-[0_0_8px_rgba(0,255,136,0.75)]",
+  live: "bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.75)]",
   static: "bg-[#38BDF8]",
-  demo: "bg-[#FFB020]",
-  ok: "bg-[#00FF88] shadow-[0_0_8px_rgba(0,255,136,0.75)]",
-  warn: "bg-[#FFB020]",
-  error: "bg-[#FF2A3C]",
-  muted: "bg-[#8A938E]",
-  crimson: "bg-[#FF1E56]",
+  demo: "bg-[#F59E0B]",
+  ok: "bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.75)]",
+  warn: "bg-[#F59E0B]",
+  error: "bg-[#F43F5E]",
+  muted: "bg-[#64748B]",
+  crimson: "bg-[#F43F5E]",
 };
 
 export default function StatusBadge({
