@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-15T11:57:06+05:30",
+  "verification_scope": "Local verification on the project host (Windows, CPU-only PyTorch). Values are snapshots from executed commands, not live checks.",
+  "workspace_audit": {
+    "checks_passed": 43,
+    "checks_total": 43,
+    "status": "PASS",
+    "command": "python scripts/audit_workspace.py"
+  },
+  "pytest": {
+    "passed": 188,
+    "failed": 0,
+    "command": "python -m pytest -q"
+  },
+  "splits": {
+    "train": 21600,
+    "val": 2700,
+    "test": 2700,
+    "path_overlaps": 0,
+    "md5_overlaps": 0,
+    "stratification_identical": true
+  },
+  "onnx_parity": {
+    "n_parity_samples": 32,
+    "top1_agreement": 1.0,
+    "max_abs_diff": 5.7220458984375e-06,
+    "mean_abs_diff": 5.221442478386962e-08,
+    "tolerance": 1e-05,
+    "model_path": "public/models/resnet50_eurosat_calibrated.onnx",
+    "image_size": 128
+  },
+  "checkpoint": {
+    "filename": "best_resnet50_eurosat.pt",
+    "size_bytes": 98582171,
+    "status": "verified"
+  },
+  "notes": [
+    "The workspace audit checked checkpoint keys, calibration files, per-class CSV support, 300-DPI figures, split leakage, and windowed-vs-full-array parity.",
+    "Pytest ran the full local test suite and reported 188 passed.",
+    "ONNX parity compared 32 test images between the PyTorch wrapper at T=0.5794 and the exported ONNX model.",
+    "These values describe this local verification run. The deployed web app does not rerun them."
+  ]
+}

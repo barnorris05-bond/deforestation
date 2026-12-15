@@ -76,7 +76,7 @@ export default function Preloader() {
     >
       <div className="w-full max-w-md border border-white/15 bg-[#060A08]/90 p-6">
         <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#8A938E]">
-          <span>TERRA // GAP-NET BOOT</span>
+          <span>CANOPY // GFW BOOT</span>
           <span ref={pctRef} className="font-bold text-[#00FF88]">
             00%
           </span>

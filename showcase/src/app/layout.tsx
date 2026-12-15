@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Syne } from "next/font/google";
+import { PortalAuthProvider } from "@/state/portalAuth";
 import "./globals.css";
 
 const syne = Syne({
@@ -17,9 +18,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TERRA // GAP-NET — Multi-Temporal Deforestation & GFW Gap Analysis",
+  title: "CANOPY // GFW — Forest Gap Intelligence Portal",
   description:
-    "Cinematic WebGL research showcase for Sentinel-2 ResNet50 land-cover classification (97.52% accuracy, 0.9743 macro-F1, ECE 0.0961 -> 0.0055) and Q1-Q4 Global Forest Watch spatial gap analysis.",
+    "CANOPY // GFW turns calibrated Sentinel-2 ResNet50 inference, Grad-CAM evidence, Hansen Global Forest Change comparison and Q1–Q4 spatial gap analysis into one operational workspace for command, analysts, field officers and auditors.",
   keywords: [
     "Sentinel-2",
     "EuroSAT",
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
     "Deforestation",
     "Global Forest Watch",
     "Hansen GFC",
-    "WebGL",
-    "Three.js",
+    "Grad-CAM",
+    "Forest monitoring",
   ],
 };
 
@@ -39,8 +40,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-[#030605] text-[#F5F5F7] font-mono antialiased selection:bg-[#00FF88]/30 selection:text-[#00FF88]">
-        {children}
+      <body className="bg-[#030605] font-mono text-[#F5F5F7] antialiased selection:bg-[#00FF88]/30 selection:text-[#00FF88]">
+        <PortalAuthProvider>{children}</PortalAuthProvider>
       </body>
     </html>
   );

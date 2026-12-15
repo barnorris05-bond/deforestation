@@ -171,6 +171,7 @@ export async function POST(request: NextRequest) {
         spectral_l1_delta: 0.142,
         temperature: 0.5794,
         runtime_backend: "vercel-standalone-fallback",
+        is_demo_fallback: true,
         onnx_model_url: "/models/resnet50_eurosat_calibrated.onnx",
         top3_t1: p1.top3,
         top3_t2: p2.top3,
@@ -212,6 +213,7 @@ export async function POST(request: NextRequest) {
       ...summary,
       temperature: 0.5794,
       runtime_backend: "vercel-standalone-fallback",
+      is_demo_fallback: true,
       onnx_model_url: "/models/resnet50_eurosat_calibrated.onnx",
       gradcam_overlay_b64,
     });

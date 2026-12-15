@@ -6,8 +6,18 @@ import {
   RESEARCH_METRICS,
   type QuadrantFilter,
 } from "@/data/researchMetrics";
+import {
+  describeApiError,
+  validateGradcamPayload,
+  validateIntegritySummary,
+  validateMetrics,
+  validatePatchPrediction,
+} from "@/lib/validation";
 import { sceneStore } from "@/state/sceneStore";
 import { soundEngine } from "@/utils/soundEngine";
+import type { MetricsSummary } from "@/types/metrics";
+import type { IntegritySummary } from "@/types/portal";
+import type { GradcamSample, PatchPrediction } from "@/types/prediction";
 
 const SPECTRAL_BAR_COLORS: Record<
   "emerald" | "amber" | "crimson" | "cyan",
@@ -18,47 +28,6 @@ const SPECTRAL_BAR_COLORS: Record<
   crimson: "#FF2A3C",
   cyan: "#38BDF8",
 };
-
-interface GradcamSampleItem {
-  id: string;
-  filename: string;
-  true_class: string;
-  predicted_class: string;
-  calibrated_confidence: number;
-  original_png_b64: string;
-  gradcam_overlay_b64: string;
-}
-
-interface PatchPredictionResult {
-  predicted_class: string;
-  calibrated_confidence: number;
-  forest_probability: number;
-  anthropogenic_probability: number;
-  runtime_backend: string;
-  temperature: number;
-  top3: Array<{ class_name: string; probability: number }>;
-  gradcam_overlay_b64?: string | null;
-}
-
-interface LiveMetricsPayload {
-  accuracy: number;
-  macro_f1: number;
-  cohen_kappa: number;
-  n_samples: number;
-  temperature: number;
-  ece_before: number;
-  ece_after: number;
-  nll_before: number;
-  nll_after: number;
-  per_class: Array<{
-    class_name: string;
-    precision: number;
-    recall: number;
-    f1: number;
-    iou: number;
-    support: number;
-  }>;
-}
 
 interface LiveGapPayload {
   n_tiles: number;
@@ -76,16 +45,18 @@ export default function InteractiveGapModal() {
     "benchmark" | "taxonomy" | "inference"
   >("benchmark");
   const [activeQuadrant, setActiveQuadrant] = useState<QuadrantFilter>("ALL");
-  const [liveMetrics, setLiveMetrics] = useState<LiveMetricsPayload | null>(
-    null
-  );
+  const [liveMetrics, setLiveMetrics] = useState<MetricsSummary | null>(null);
+  const [metricsError, setMetricsError] = useState<string | null>(null);
+  const [metricsAttempt, setMetricsAttempt] = useState(0);
   const [liveGap, setLiveGap] = useState<LiveGapPayload | null>(null);
-  const [gradcamSamples, setGradcamSamples] = useState<GradcamSampleItem[]>([]);
+  const [gradcamSamples, setGradcamSamples] = useState<GradcamSample[]>([]);
+  const [integrity, setIntegrity] = useState<IntegritySummary | null>(null);
   const [runtimeMode, setRuntimeMode] = useState<string>("checking...");
-  const [predicting, setPredicting] = useState(false);
-  const [prediction, setPrediction] = useState<PatchPredictionResult | null>(
+  const [healthTemperature, setHealthTemperature] = useState<number | null>(
     null
   );
+  const [predicting, setPredicting] = useState(false);
+  const [prediction, setPrediction] = useState<PatchPrediction | null>(null);
   const [predictError, setPredictError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -120,14 +91,25 @@ export default function InteractiveGapModal() {
     let cancelled = false;
 
     if (!liveMetrics) {
+      setMetricsError(null);
       fetch("/api/v1/metrics")
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json() as Promise<unknown>;
+        })
         .then((d) => {
-          if (!cancelled && d && typeof d.accuracy === "number") {
-            setLiveMetrics(d as LiveMetricsPayload);
+          if (cancelled) return;
+          const parsed = validateMetrics(d);
+          if (parsed) {
+            setLiveMetrics(parsed);
+            setMetricsError(null);
+          } else {
+            setMetricsError("The metrics payload has an unexpected format.");
           }
         })
-        .catch(() => {});
+        .catch((error: unknown) => {
+          if (!cancelled) setMetricsError(describeApiError(error));
+        });
     }
 
     const qs =
@@ -146,30 +128,67 @@ export default function InteractiveGapModal() {
     return () => {
       cancelled = true;
     };
-  }, [isOpen, activeQuadrant, liveMetrics]);
+  }, [isOpen, activeQuadrant, liveMetrics, metricsAttempt]);
+
+  useEffect(() => {
+    if (!isOpen || integrity) return;
+    let cancelled = false;
+    fetch("/data/api/integrity_summary.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<unknown>;
+      })
+      .then((d) => {
+        if (cancelled) return;
+        const parsed = validateIntegritySummary(d);
+        if (parsed) setIntegrity(parsed);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, integrity]);
 
   useEffect(() => {
     if (!isOpen || activeTab !== "inference") return;
+    let cancelled = false;
     if (gradcamSamples.length === 0) {
       fetch("/data/api/gradcam_samples.json")
-        .then((r) => r.json())
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json() as Promise<unknown>;
+        })
         .then((d) => {
-          if (Array.isArray(d?.samples)) {
-            setGradcamSamples(d.samples);
-          }
+          if (cancelled) return;
+          const parsed = validateGradcamPayload(d);
+          if (parsed) setGradcamSamples(parsed.samples);
         })
         .catch(() => {});
     }
     fetch("/api/health")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.runtime_mode) setRuntimeMode(String(d.runtime_mode));
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<unknown>;
       })
-      .catch(() => setRuntimeMode("offline"));
+      .then((d) => {
+        if (cancelled || !d || typeof d !== "object") return;
+        const record = d as Record<string, unknown>;
+        if (record.runtime_mode) setRuntimeMode(String(record.runtime_mode));
+        if (typeof record.calibration_temperature === "number") {
+          setHealthTemperature(record.calibration_temperature);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRuntimeMode("offline");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen, activeTab, gradcamSamples.length]);
 
   const handlePatchUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setPredicting(true);
     setPredictError(null);
@@ -180,12 +199,23 @@ export default function InteractiveGapModal() {
         method: "POST",
         body: form,
       });
-      const data = await res.json();
+      const data: unknown = await res.json().catch(() => null);
       if (!res.ok) {
-        setPredictError(data?.detail || "Prediction failed");
-      } else {
-        setPrediction(data as PatchPredictionResult);
+        const detail =
+          data && typeof data === "object" && "detail" in data
+            ? String((data as { detail: unknown }).detail)
+            : `HTTP ${res.status}`;
+        setPredictError(`Prediction failed: ${detail}`);
+        return;
       }
+      const parsed = validatePatchPrediction(data);
+      if (!parsed) {
+        setPredictError(
+          "The prediction API returned data in an unexpected format."
+        );
+        return;
+      }
+      setPrediction(parsed);
     } catch {
       setPredictError("Unable to reach /api/v1/predict");
     } finally {
@@ -210,18 +240,23 @@ export default function InteractiveGapModal() {
 
   if (!isOpen) return null;
 
-  const { model, dataset, gapTaxonomy, spatialDiagnostics, verification } =
-    RESEARCH_METRICS;
+  const { model, gapTaxonomy, spatialDiagnostics } = RESEARCH_METRICS;
 
-  const displayAccuracy = liveMetrics?.accuracy ?? model.testAccuracy;
-  const displayMacroF1 = liveMetrics?.macro_f1 ?? model.testMacroF1;
-  const displayKappa = liveMetrics?.cohen_kappa ?? model.cohensKappa;
-  const displayNSamples = liveMetrics?.n_samples ?? dataset.splits.test;
-  const displayTemp = liveMetrics?.temperature ?? model.calibration.optimalTemperature;
-  const displayEceBefore = liveMetrics?.ece_before ?? model.calibration.eceBefore;
-  const displayEceAfter = liveMetrics?.ece_after ?? model.calibration.eceAfter;
-  const displayNllBefore = liveMetrics?.nll_before ?? model.calibration.nllBefore;
-  const displayNllAfter = liveMetrics?.nll_after ?? model.calibration.nllAfter;
+  const displayAccuracy = liveMetrics?.accuracy ?? null;
+  const displayMacroF1 = liveMetrics?.macro_f1 ?? null;
+  const displayKappa = liveMetrics?.cohen_kappa ?? null;
+  const displayNSamples = liveMetrics?.n_samples ?? null;
+  const displayTemp = liveMetrics?.temperature ?? null;
+  const displayEceBefore = liveMetrics?.ece_before ?? null;
+  const displayEceAfter = liveMetrics?.ece_after ?? null;
+  const displayNllBefore = liveMetrics?.nll_before ?? null;
+  const displayNllAfter = liveMetrics?.nll_after ?? null;
+  const displayParams = liveMetrics?.total_parameters ?? null;
+
+  const formatFixed = (value: number | null, digits = 4): string =>
+    value !== null ? value.toFixed(digits) : "—";
+  const formatPct = (value: number | null): string =>
+    value !== null ? `${(value * 100).toFixed(2)}%` : "—";
 
   const metaLookup = new Map(
     model.perClassF1.map((c) => [
@@ -238,16 +273,15 @@ export default function InteractiveGapModal() {
           spectralGroup:
             metaLookup.get(c.class_name)?.spectralGroup ?? ("emerald" as const),
         }))
-    : model.perClassF1.map((c) => ({
-        class_name: c.className,
-        precision: c.precision,
-        recall: c.recall,
-        f1: c.f1,
-        iou: c.iou,
-        support: c.support,
-        category: c.category,
-        spectralGroup: c.spectralGroup,
-      }));
+    : [];
+  const f1Values = displayPerClass.map((c) => c.f1);
+  const f1Range =
+    f1Values.length > 0
+      ? `${Math.min(...f1Values).toFixed(4)} – ${Math.max(...f1Values).toFixed(4)}`
+      : "unavailable";
+  const temperatureForLabel = displayTemp ?? healthTemperature;
+  const isFallbackBackend = (backend: string): boolean =>
+    backend.toLowerCase().includes("fallback");
 
   return (
     <div
@@ -265,7 +299,9 @@ export default function InteractiveGapModal() {
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div>
             <div className="telemetry-kicker text-[10px] text-[#00FF88]">
-              {"// TELEMETRY INSPECTOR • AUDIT " + verification.auditChecksPassed}
+              {integrity
+                ? `// TELEMETRY INSPECTOR • AUDIT ${integrity.workspace_audit.checks_passed}/${integrity.workspace_audit.checks_total}`
+                : "// TELEMETRY INSPECTOR • LOCAL INTEGRITY SNAPSHOT"}
             </div>
             <h2 className="display-heading mt-1 text-xl font-extrabold text-[#F5F5F7]">
               EMPIRICAL BENCHMARK &amp; GAP MATRIX
@@ -334,6 +370,28 @@ export default function InteractiveGapModal() {
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {activeTab === "benchmark" ? (
             <>
+              {metricsError && !liveMetrics && (
+                <div
+                  role="alert"
+                  className="flex flex-wrap items-center justify-between gap-2 border border-[#FFB020]/35 bg-[#FFB020]/[0.05] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFD37A]"
+                >
+                  <span>
+                    Live benchmark metrics unavailable: {metricsError}. Static
+                    research numbers are not substituted.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMetricsError(null);
+                      setMetricsAttempt((attempt) => attempt + 1);
+                    }}
+                    className="border border-[#FFB020]/40 px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#F5F5F7] hover:bg-[#FFB020]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                  >
+                    Retry metrics
+                  </button>
+                </div>
+              )}
+
               {/* Summary Metric Cards */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="hud-glass p-3.5">
@@ -341,10 +399,13 @@ export default function InteractiveGapModal() {
                     TEST ACCURACY
                   </div>
                   <div className="mt-1 font-mono text-xl font-bold text-[#00FF88]">
-                    {(displayAccuracy * 100).toFixed(2)}%
+                    {formatPct(displayAccuracy)}
                   </div>
                   <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
-                    n = {displayNSamples.toLocaleString()}
+                    n ={" "}
+                    {displayNSamples !== null
+                      ? displayNSamples.toLocaleString("en-US")
+                      : "—"}
                   </div>
                 </div>
 
@@ -353,10 +414,12 @@ export default function InteractiveGapModal() {
                     MACRO-F1
                   </div>
                   <div className="mt-1 font-mono text-xl font-bold text-[#F5F5F7]">
-                    {displayMacroF1.toFixed(4)}
+                    {formatFixed(displayMacroF1)}
                   </div>
                   <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
-                    10 classes
+                    {liveMetrics
+                      ? `${liveMetrics.classes.length} classes`
+                      : "10 classes"}
                   </div>
                 </div>
 
@@ -365,26 +428,31 @@ export default function InteractiveGapModal() {
                     COHEN&apos;S κ
                   </div>
                   <div className="mt-1 font-mono text-xl font-bold text-[#F5F5F7]">
-                    {displayKappa.toFixed(4)}
+                    {formatFixed(displayKappa)}
                   </div>
                   <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
-                    24.56M params
+                    {displayParams !== null
+                      ? `${(displayParams / 1e6).toFixed(2)}M params`
+                      : "parameters —"}
                   </div>
                 </div>
 
                 <div className="hud-glass p-3.5">
                   <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
-                    ECE (T = {displayTemp.toFixed(4)})
+                    ECE{" "}
+                    {displayTemp !== null
+                      ? `(T = ${displayTemp.toFixed(4)})`
+                      : "(T —)"}
                   </div>
                   <div className="mt-1 font-mono text-lg font-bold text-[#FFB020]">
-                    {displayEceBefore.toFixed(4)} →{" "}
+                    {formatFixed(displayEceBefore)} →{" "}
                     <span className="text-[#00FF88]">
-                      {displayEceAfter.toFixed(4)}
+                      {formatFixed(displayEceAfter)}
                     </span>
                   </div>
                   <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
-                    NLL {displayNllBefore.toFixed(4)} →{" "}
-                    {displayNllAfter.toFixed(4)}
+                    NLL {formatFixed(displayNllBefore)} →{" "}
+                    {formatFixed(displayNllAfter)}
                   </div>
                 </div>
               </div>
@@ -393,13 +461,19 @@ export default function InteractiveGapModal() {
               <div>
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="telemetry-kicker text-[11px] font-bold text-[#F5F5F7]">
-                    EUROSAT 10-CLASS TEST F1-SCORES (RANGE 0.9487 – 0.9933)
+                    EUROSAT 10-CLASS TEST F1-SCORES (RANGE {f1Range})
                   </h3>
                   <span className="font-mono text-[10px] text-[#8A938E]">
                     64×64px • 10m GSD
                   </span>
                 </div>
 
+                {displayPerClass.length === 0 ? (
+                  <div className="border border-dashed border-white/12 bg-black/25 p-4 text-center font-mono text-[10px] leading-relaxed text-[#8A938E]">
+                    Per-class metrics are unavailable because the live metrics
+                    payload did not load. No fallback values are shown.
+                  </div>
+                ) : (
                 <div className="space-y-2.5">
                   {displayPerClass.map((cls) => {
                     const barColor = SPECTRAL_BAR_COLORS[cls.spectralGroup];
@@ -453,6 +527,7 @@ export default function InteractiveGapModal() {
                     );
                   })}
                 </div>
+                )}
               </div>
             </>
           ) : activeTab === "taxonomy" ? (
@@ -562,7 +637,10 @@ export default function InteractiveGapModal() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="telemetry-kicker text-[10px] text-[#FFB020]">
-                      CALIBRATED PATCH CLASSIFIER (T = 0.5794)
+                      CALIBRATED PATCH CLASSIFIER
+                      {temperatureForLabel !== null
+                        ? ` (T = ${temperatureForLabel.toFixed(4)})`
+                        : ""}
                     </div>
                     <div className="mt-1 font-mono text-[10px] text-[#8A938E]">
                       RUNTIME: <span className="text-[#00FF88]">{runtimeMode}</span>
@@ -573,7 +651,7 @@ export default function InteractiveGapModal() {
                     <span>{predicting ? "RUNNING..." : "UPLOAD PATCH"}</span>
                     <input
                       type="file"
-                      accept=".png,.jpg,.jpeg,.tif,.tiff"
+                      accept=".png,.jpg,.jpeg,image/png,image/jpeg"
                       onChange={handlePatchUpload}
                       className="hidden"
                     />
@@ -588,18 +666,32 @@ export default function InteractiveGapModal() {
 
                 {prediction && (
                   <div className="mt-4 border-t border-white/10 pt-3 font-mono text-xs">
+                    {isFallbackBackend(prediction.runtime_backend) && (
+                      <div
+                        role="alert"
+                        className="mb-3 border border-[#FFB020]/45 bg-[#FFB020]/[0.07] p-2.5 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
+                      >
+                        <span className="font-bold uppercase tracking-[0.08em]">
+                          Demo fallback distribution — not model inference.
+                        </span>{" "}
+                        No FastAPI backend is configured, so the standalone
+                        route generated placeholder probabilities from file
+                        bytes. Use the Analyst Lab for labelled fallback
+                        handling, or set NEXT_PUBLIC_API_URL for live inference.
+                      </div>
+                    )}
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#00FF88]">
                         PREDICTED: {prediction.predicted_class}
                       </span>
                       <span className="text-[#F5F5F7]">
-                        CONF: {(prediction.calibrated_confidence * 100).toFixed(2)}%
+                        CONF: {formatPct(prediction.calibrated_confidence)}
                       </span>
                     </div>
                     <div className="mt-1 text-[10px] text-[#8A938E]">
-                      P(Forest): {(prediction.forest_probability * 100).toFixed(2)}% •
+                      P(Forest): {formatPct(prediction.forest_probability)} •
                       P(Anthropogenic):{" "}
-                      {(prediction.anthropogenic_probability * 100).toFixed(2)}% •
+                      {formatPct(prediction.anthropogenic_probability)} •
                       Backend: {prediction.runtime_backend}
                     </div>
                     <div className="mt-2 grid grid-cols-3 gap-2">
@@ -651,12 +743,18 @@ export default function InteractiveGapModal() {
                           </div>
                         </div>
                         <div>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={sample.gradcam_overlay_b64}
-                            alt={`${sample.true_class} Grad-CAM`}
-                            className="h-24 w-full object-cover border border-white/10"
-                          />
+                          {sample.gradcam_overlay_b64 ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={sample.gradcam_overlay_b64}
+                              alt={`${sample.true_class} Grad-CAM`}
+                              className="h-24 w-full object-cover border border-white/10"
+                            />
+                          ) : (
+                            <div className="flex h-24 w-full items-center justify-center border border-dashed border-white/12 bg-black/35 text-center font-mono text-[8px] leading-relaxed text-[#8A938E]">
+                              No Grad-CAM overlay returned for this sample.
+                            </div>
+                          )}
                           <div className="mt-1 font-mono text-[9px] text-[#FFB020]">
                             GRAD-CAM HEATMAP
                           </div>
@@ -671,15 +769,16 @@ export default function InteractiveGapModal() {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-white/10 px-6 py-3 font-mono text-[10px] text-[#8A938E]">
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 px-6 py-3 font-mono text-[10px] text-[#8A938E]">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#00FF88]" />
             <span>
-              {verification.totalTestsPassed}/{verification.totalTestsPassed}{" "}
-              TESTS PASS • &lt;{verification.peakRamGB} GB STREAMING RAM
+              {integrity
+                ? `${integrity.workspace_audit.checks_passed}/${integrity.workspace_audit.checks_total} AUDIT CHECKS • ${integrity.pytest.passed} PYTEST PASSED • LOCAL SNAPSHOT`
+                : "LOCAL INTEGRITY SNAPSHOT UNAVAILABLE"}
             </span>
           </div>
-          <span>ESC TO CLOSE</span>
+          <span className="shrink-0">ESC TO CLOSE</span>
         </div>
       </div>
     </div>

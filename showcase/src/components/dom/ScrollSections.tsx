@@ -1,15 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Cpu, Database, GitBranch, Layers } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Database,
+  GitBranch,
+  RotateCw,
+} from "lucide-react";
+import LandCoverExplorer from "@/components/landing/LandCoverExplorer";
+import PortalRoleGrid from "@/components/landing/PortalRoleGrid";
+import SixStagePipeline from "@/components/landing/SixStagePipeline";
+import TextScramble from "@/components/dom/TextScramble";
 import {
   RESEARCH_METRICS,
   type QuadrantFilter,
 } from "@/data/researchMetrics";
+import { getJson } from "@/lib/apiClient";
+import {
+  DOCUMENTATION_URL,
+  REPOSITORY_URL,
+  formatNumber,
+  formatPercent,
+} from "@/lib/portalData";
+import {
+  describeApiError,
+  validateGapSummary,
+  validateIntegritySummary,
+  validateMetrics,
+} from "@/lib/validation";
 import { sceneStore } from "@/state/sceneStore";
 import { clamp } from "@/utils/math";
 import { soundEngine } from "@/utils/soundEngine";
-import TextScramble from "@/components/dom/TextScramble";
+import type { GapSummary } from "@/types/gapAnalysis";
+import type { MetricsSummary } from "@/types/metrics";
+import type { IntegritySummary } from "@/types/portal";
 
 const QUADRANT_FILTERS: Array<{
   id: QuadrantFilter;
@@ -56,8 +81,68 @@ function windowOpacity(p: number, start: number, end: number): number {
 
 export default function ScrollSections() {
   const actRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const requestIdRef = useRef(0);
   const [selectedFilter, setSelectedFilter] = useState<QuadrantFilter>("ALL");
   const [activeAct, setActiveAct] = useState<number>(0);
+
+  const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
+  const [gap, setGap] = useState<GapSummary | null>(null);
+  const [integrity, setIntegrity] = useState<IntegritySummary | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [metricsError, setMetricsError] = useState<string | null>(null);
+  const [gapError, setGapError] = useState<string | null>(null);
+  const [integrityError, setIntegrityError] = useState<string | null>(null);
+
+  const loadData = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
+    setLoading(true);
+    setMetricsError(null);
+    setGapError(null);
+    setIntegrityError(null);
+
+    const [metricsResult, gapResult, integrityResult] = await Promise.allSettled([
+      getJson("/api/v1/metrics", {
+        validate: validateMetrics,
+        timeoutMs: 9000,
+      }),
+      getJson("/api/v1/gap-analysis", {
+        validate: validateGapSummary,
+        timeoutMs: 9000,
+      }),
+      getJson("/data/api/integrity_summary.json", {
+        validate: validateIntegritySummary,
+        timeoutMs: 9000,
+      }),
+    ]);
+    if (requestId !== requestIdRef.current) return;
+
+    if (metricsResult.status === "fulfilled") {
+      setMetrics(metricsResult.value);
+    } else {
+      setMetrics(null);
+      setMetricsError(describeApiError(metricsResult.reason));
+    }
+    if (gapResult.status === "fulfilled") {
+      setGap(gapResult.value);
+    } else {
+      setGap(null);
+      setGapError(describeApiError(gapResult.reason));
+    }
+    if (integrityResult.status === "fulfilled") {
+      setIntegrity(integrityResult.value);
+    } else {
+      setIntegrity(null);
+      setIntegrityError(describeApiError(integrityResult.reason));
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void loadData();
+    return () => {
+      requestIdRef.current += 1;
+    };
+  }, [loadData]);
 
   useEffect(() => {
     let rafId = 0;
@@ -121,6 +206,12 @@ export default function ScrollSections() {
       ? null
       : RESEARCH_METRICS.gapTaxonomy.find((g) => g.id === selectedFilter) ?? null;
 
+  const eceReduction =
+    metrics && metrics.ece_before > 0
+      ? Math.max(0, 1 - metrics.ece_after / metrics.ece_before) * 100
+      : null;
+  const anyLandingError = Boolean(metricsError || gapError || integrityError);
+
   return (
     <div
       id="scroll-container"
@@ -135,10 +226,10 @@ export default function ScrollSections() {
           aria-label="Act 01 Orbital Sentinel-2 Acquisition"
           className="absolute inset-0 mx-auto flex max-w-[1480px] flex-col justify-end px-4 pb-20 sm:px-8 sm:pb-24"
         >
-          <div className="max-w-2xl">
+          <div className="pointer-events-auto max-h-[calc(100vh-128px)] max-w-2xl overflow-y-auto pr-1">
             <p className="telemetry-kicker mb-3 text-[#00FF88]">
               <TextScramble
-                text="// 01 [SENTINEL-2 MSI // MULTI-TEMPORAL REMOTE SENSING]"
+                text="// 01 [CANOPY // GFW — SENTINEL-2 ACQUISITION]"
                 trigger={activeAct === 0}
               />
             </p>
@@ -154,8 +245,29 @@ export default function ScrollSections() {
               30m Hansen / Global Forest Watch pixel thresholds.
             </p>
 
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/login"
+                onMouseEnter={() => soundEngine.playTick(1460)}
+                className="relative inline-flex items-center gap-2 border border-[#00FF88]/45 bg-[#00FF88]/10 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#00FF88] transition-colors hover:bg-[#00FF88]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+              >
+                <CornerBrackets />
+                <span>OPEN PORTAL GATEWAY</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => openMetrics("benchmark")}
+                onMouseEnter={() => soundEngine.playTick(1460)}
+                className="relative inline-flex items-center gap-2 border border-white/20 bg-black/30 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#DCE3DF] transition-colors hover:border-white/40 hover:text-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+              >
+                <Database className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>INSPECT BENCHMARK TELEMETRY</span>
+              </button>
+            </div>
+
             {/* 3 Telemetry Stat Badges with Corner L-Brackets */}
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
                 { label: "BENCHMARK CORPUS", value: "27,000 EUROSAT PATCHES" },
                 { label: "ORBITAL RESOLUTION", value: "10m SENTINEL-2 GSD" },
@@ -187,37 +299,65 @@ export default function ScrollSections() {
           className="absolute inset-0 mx-auto flex max-w-[1480px] items-center justify-end px-4 sm:px-8"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <div className="hud-glass relative max-w-xl p-6 sm:p-8 pointer-events-auto">
+          <div className="hud-glass pointer-events-auto relative max-h-[calc(100vh-142px)] w-full max-w-2xl overflow-y-auto p-5 sm:p-6">
             <CornerBrackets />
             <p className="telemetry-kicker mb-3 text-[#FFB020]">
               <TextScramble
-                text="// 02 [RESNET50 // MACRO-F1: 0.9743]"
+                text={
+                  metrics
+                    ? `// 02 [RESNET50 // MACRO-F1: ${metrics.macro_f1.toFixed(4)}]`
+                    : "// 02 [RESNET50 // LIVE BENCHMARK]"
+                }
                 trigger={activeAct === 1}
               />
             </p>
-            <h2 className="display-heading text-3xl font-extrabold text-[#F5F5F7] sm:text-5xl">
+            <h2 className="display-heading text-3xl font-extrabold text-[#F5F5F7] sm:text-4xl">
               <TextScramble
                 text="RESNET50 SPECTRAL INTELLIGENCE."
                 trigger={activeAct === 1}
               />
             </h2>
-            <p className="mt-4 font-mono text-[13px] leading-[1.65] text-[#8A938E]">
-              Two-phase differential transfer learning (24.56M parameters) over
-              27,000 EuroSAT patches with D₄ dihedral symmetry and label-smoothed
-              cross-entropy (ε = 0.1). Post-hoc Temperature Scaling (
-              <span className="text-[#FFB020]">T = 0.5794</span>) compresses
-              Expected Calibration Error from{" "}
-              <span className="text-[#F5F5F7]">0.0961</span> to{" "}
-              <span className="text-[#00FF88]">0.0055</span>.
+            <p className="mt-3 font-mono text-[12px] leading-[1.65] text-[#8A938E]">
+              {metrics ? (
+                <>
+                  Two-phase differential transfer learning (
+                  {formatNumber(metrics.total_parameters)} parameters) over{" "}
+                  {formatNumber(metrics.dataset.total_patches)} EuroSAT patches
+                  with D₄ dihedral symmetry and label-smoothed cross-entropy (ε
+                  = 0.1). Post-hoc Temperature Scaling (
+                  <span className="text-[#FFB020]">
+                    T = {metrics.temperature.toFixed(4)}
+                  </span>
+                  ) compresses Expected Calibration Error from{" "}
+                  <span className="text-[#F5F5F7]">
+                    {metrics.ece_before.toFixed(4)}
+                  </span>{" "}
+                  to{" "}
+                  <span className="text-[#00FF88]">
+                    {metrics.ece_after.toFixed(4)}
+                  </span>
+                  .
+                </>
+              ) : loading ? (
+                <>
+                  Loading live EuroSAT benchmark metrics from{" "}
+                  <code className="text-[#A7B1AC]">/api/v1/metrics</code>...
+                </>
+              ) : (
+                <>
+                  Live benchmark metrics are unavailable. No fallback values are
+                  shown. Use Retry in the class explorer below.
+                </>
+              )}
             </p>
 
-            <div className="mt-5 grid grid-cols-3 gap-2.5 border-y border-white/10 py-3.5">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 border-y border-white/10 py-3">
               <div>
                 <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
                   TEST ACCURACY
                 </div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-[#00FF88]">
-                  97.52%
+                  {metrics ? formatPercent(metrics.accuracy) : "—"}
                 </div>
               </div>
               <div>
@@ -225,28 +365,44 @@ export default function ScrollSections() {
                   COHEN&apos;S κ
                 </div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-[#F5F5F7]">
-                  0.9724
+                  {metrics ? metrics.cohen_kappa.toFixed(4) : "—"}
                 </div>
               </div>
               <div>
                 <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
-                  ECE DROP
+                  ECE REDUCTION
                 </div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-[#FFB020]">
-                  94.3%
+                  {eceReduction !== null ? `${eceReduction.toFixed(1)}%` : "—"}
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => openMetrics("benchmark")}
-              onMouseEnter={() => soundEngine.playTick(1460)}
-              className="relative mt-5 inline-flex items-center gap-2 border border-[#00FF88]/45 bg-[#00FF88]/10 px-4 py-2.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#00FF88] transition-all hover:bg-[#00FF88]/20"
-            >
-              <CornerBrackets />
-              <span>INSPECT CLASS METRICS &gt;</span>
-            </button>
+            <div className="mt-3">
+              <LandCoverExplorer
+                metrics={metrics}
+                loading={loading}
+                error={metricsError}
+                onRetry={() => void loadData()}
+              />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => openMetrics("benchmark")}
+                onMouseEnter={() => soundEngine.playTick(1460)}
+                className="relative inline-flex items-center gap-2 border border-[#00FF88]/45 bg-[#00FF88]/10 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#00FF88] transition-colors hover:bg-[#00FF88]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+              >
+                <CornerBrackets />
+                <span>INSPECT FULL CLASS TELEMETRY &gt;</span>
+              </button>
+              {metricsError && metrics && (
+                <span className="font-mono text-[8px] text-[#FFD37A]">
+                  Refresh failed: {metricsError}
+                </span>
+              )}
+            </div>
           </div>
         </section>
 
@@ -259,7 +415,7 @@ export default function ScrollSections() {
           className="absolute inset-0 mx-auto flex max-w-[1480px] items-center justify-start px-4 sm:px-8"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <div className="hud-glass relative max-w-xl p-6 sm:p-8 pointer-events-auto">
+          <div className="hud-glass pointer-events-auto relative max-h-[calc(100vh-142px)] w-full max-w-xl overflow-y-auto p-5 sm:p-6">
             <CornerBrackets />
             <p className="telemetry-kicker mb-3 text-[#FF2A3C]">
               <TextScramble
@@ -273,10 +429,10 @@ export default function ScrollSections() {
                 trigger={activeAct === 2}
               />
             </h2>
-            <p className="mt-4 font-mono text-[13px] leading-[1.65] text-[#8A938E]">
-              Co-registered bi-temporal CNN transitions (T₁ 2017 → T₂ 2024)
-              cross-referenced against Hansen GFC{" "}
-              <code className="text-[#F5F5F7]">lossyear</code> isolate{" "}
+            <p className="mt-4 font-mono text-[12px] leading-[1.65] text-[#8A938E]">
+              {gap
+                ? `Co-registered bi-temporal CNN transitions (T₁ ${gap.aoi.t1_year} → T₂ ${gap.aoi.t2_year}) cross-referenced against Hansen GFC lossyear isolate `
+                : "Co-registered bi-temporal CNN transitions cross-referenced against Hansen GFC lossyear isolate "}
               <span className="text-[#FF2A3C]">Q1 Confirmed Loss</span>,{" "}
               <span className="text-[#FFB020]">
                 Q2 Selective-Logging Omission
@@ -285,13 +441,23 @@ export default function ScrollSections() {
               <span className="text-[#FF1E56]">
                 Q3 Fishbone / Smallholder Commission
               </span>
-              .
+              .{" "}
+              {gap
+                ? "Tile counts below are read live from /api/v1/gap-analysis."
+                : loading
+                  ? "Live gap counts are loading..."
+                  : "Live gap counts are unavailable and are not estimated."}
             </p>
 
             {/* Interactive Q1-Q4 Filter Pills */}
             <div className="mt-5 flex flex-wrap gap-2">
               {QUADRANT_FILTERS.map((item) => {
                 const active = selectedFilter === item.id;
+                const count = gap
+                  ? item.id === "ALL"
+                    ? gap.n_tiles
+                    : gap.quadrant_counts[item.id]
+                  : null;
                 return (
                   <button
                     key={item.id}
@@ -304,18 +470,38 @@ export default function ScrollSections() {
                         : "rgba(255,255,255,0.14)",
                       color: active ? item.accent : "#8A938E",
                     }}
-                    className="border bg-black/40 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] transition-all hover:text-[#F5F5F7]"
+                    className="border bg-black/40 px-2.5 py-1.5 font-mono text-[9px] font-bold tracking-[0.1em] transition-all hover:text-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
                   >
                     {item.label}
+                    {count !== null && (
+                      <span className="ml-1.5 text-[8px] opacity-75">
+                        {count}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
 
             {activeQuadrantDetail && (
-              <div className="mt-4 border-l-2 border-[#FF2A3C] bg-black/45 p-3 font-mono text-[11px] leading-relaxed text-[#F5F5F7]">
-                <div className="font-bold text-[#00FF88]">
-                  {activeQuadrantDetail.id} — {activeQuadrantDetail.label}
+              <div
+                className="mt-4 border-l-2 bg-black/45 p-3 font-mono text-[11px] leading-relaxed text-[#F5F5F7]"
+                style={{ borderLeftColor: activeQuadrantDetail.color }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+                  <span style={{ color: activeQuadrantDetail.color }}>
+                    {activeQuadrantDetail.id} — {activeQuadrantDetail.label}
+                  </span>
+                  {gap && (
+                    <span className="text-[9px] font-medium text-[#A7B1AC]">
+                      {gap.quadrant_counts[activeQuadrantDetail.id]} tiles ·{" "}
+                      {formatNumber(
+                        gap.quadrant_area_ha[activeQuadrantDetail.id],
+                        2
+                      )}{" "}
+                      ha
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1 text-[#8A938E]">
                   {activeQuadrantDetail.description}
@@ -323,11 +509,55 @@ export default function ScrollSections() {
               </div>
             )}
 
+            {gap && (
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] text-[#8A938E]">
+                <span>
+                  AGREEMENT{" "}
+                  <span className="font-bold text-[#F5F5F7]">
+                    {formatPercent(gap.metrics.agreement_rate)}
+                  </span>
+                </span>
+                <span>
+                  MCNEMAR p ={" "}
+                  <span className="font-bold text-[#F5F5F7]">
+                    {gap.mcnemar.p_value.toFixed(4)}
+                  </span>
+                </span>
+                <span>
+                  MORAN&apos;S I{" "}
+                  <span className="font-bold text-[#F5F5F7]">
+                    {gap.morans_i ? gap.morans_i.I.toFixed(4) : "not available"}
+                  </span>
+                </span>
+                <span>
+                  SAMPLE n ={" "}
+                  <span className="font-bold text-[#F5F5F7]">{gap.n_tiles}</span>
+                </span>
+              </div>
+            )}
+
+            {gapError && !gap && (
+              <div
+                role="alert"
+                className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-[#FFB020]/35 bg-[#FFB020]/[0.05] px-3 py-2 font-mono text-[9px] text-[#FFD37A]"
+              >
+                <span>Gap analysis unavailable: {gapError}</span>
+                <button
+                  type="button"
+                  onClick={() => void loadData()}
+                  className="inline-flex items-center gap-1 border border-[#FFB020]/40 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.09em] text-[#F5F5F7] hover:bg-[#FFB020]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                >
+                  <RotateCw className="h-3 w-3" aria-hidden="true" />
+                  Retry
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => openMetrics("taxonomy")}
               onMouseEnter={() => soundEngine.playTick(1460)}
-              className="relative mt-5 inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#F5F5F7] transition-all hover:border-[#FF2A3C]/60 hover:text-[#FF2A3C]"
+              className="relative mt-5 inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#F5F5F7] transition-all hover:border-[#FF2A3C]/60 hover:text-[#FF2A3C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
             >
               <CornerBrackets />
               <span>MCNEMAR χ² &amp; MORAN&apos;S I DIAGNOSTICS &gt;</span>
@@ -335,90 +565,113 @@ export default function ScrollSections() {
           </div>
         </section>
 
-        {/* ACT 04: REPRODUCIBLE OPEN-SCIENCE & LIVE REPO (Center CTA) */}
+        {/* ACT 04: PORTAL WORKSPACES, PIPELINE & REPRODUCIBLE OPEN SCIENCE */}
         <section
           ref={(el) => {
             actRefs.current[3] = el as HTMLDivElement | null;
           }}
-          aria-label="Act 04 Reproducible Open Science"
-          className="absolute inset-0 mx-auto flex max-w-[1480px] flex-col items-center justify-center px-4 text-center sm:px-8"
+          aria-label="Act 04 Portal Workspaces and Reproducible Open Science"
+          className="absolute inset-0 mx-auto flex max-w-[1480px] items-center justify-center px-4 sm:px-8"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <div className="max-w-3xl pointer-events-auto">
-            <p className="telemetry-kicker mb-3 text-[#00FF88]">
-              <TextScramble
-                text="// 04 [VERIFIED OPEN SCIENCE // 43/43 AUDIT PASS]"
-                trigger={activeAct === 3}
-              />
-            </p>
-            <h2 className="display-heading text-4xl font-extrabold text-[#F5F5F7] sm:text-6xl">
-              <TextScramble
-                text="REPRODUCIBLE GEOSPATIAL AI."
-                trigger={activeAct === 3}
-              />
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl font-mono text-[13px] leading-[1.65] text-[#8A938E]">
-              Deterministic seed locking, strict CRS tiling contracts, and
-              calibrated multi-temporal inference verified end-to-end.
-            </p>
+          <div className="pointer-events-auto max-h-[calc(100vh-136px)] w-full max-w-6xl overflow-y-auto py-2">
+            <div className="text-center">
+              <p className="telemetry-kicker mb-2 text-[#00FF88]">
+                <TextScramble
+                  text="// 04 [CANOPY // GFW — PORTAL WORKSPACES & OPEN SCIENCE]"
+                  trigger={activeAct === 3}
+                />
+              </p>
+              <h2 className="display-heading text-3xl font-extrabold text-[#F5F5F7] sm:text-5xl">
+                ONE CANOPY.{" "}
+                <span className="text-[#00FF88]">FOUR WORKSPACES.</span>
+              </h2>
+              <p className="mx-auto mt-2.5 max-w-2xl font-mono text-[11px] leading-relaxed text-[#8A938E]">
+                Move from orbital evidence to field verification. Each role
+                enters a dedicated workspace with shared alert state and
+                clearly labelled live, static and demo data.
+              </p>
+            </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
-              <div className="hud-glass relative p-4">
-                <CornerBrackets />
-                <Cpu className="h-4 w-4 text-[#00FF88]" />
-                <div className="mt-2.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
-                  174/174 PYTEST &amp; MYPY GATES
-                </div>
-                <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#8A938E]">
-                  171 fast math/contract tests + 3 full smoke suites verified
-                  with 43/43 automated audit checks.
-                </p>
-              </div>
+            <div className="mt-4 text-left">
+              <SixStagePipeline
+                metrics={metrics}
+                gap={gap}
+                integrity={integrity}
+                loading={loading}
+              />
+            </div>
 
-              <div className="hud-glass relative p-4">
-                <CornerBrackets />
-                <Layers className="h-4 w-4 text-[#FFB020]" />
-                <div className="mt-2.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
-                  WINDOWED RASTERIO (&lt;1.5GB RAM)
-                </div>
-                <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#8A938E]">
-                  64×64px streaming GeoTIFF windows in EPSG:32720 keep inference
-                  memory bounded on consumer hardware.
+            <div className="mt-4">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="telemetry-kicker text-[10px] text-[#00FF88]">
+                  ROLE GATEWAY
                 </p>
+                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+                  Frontend demo auth · browser-local session and alerts
+                </span>
               </div>
+              <PortalRoleGrid />
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 font-mono text-[9px] text-[#8A938E]">
+              {integrity ? (
+                <span>
+                  LOCAL SNAPSHOT: {integrity.workspace_audit.checks_passed}/
+                  {integrity.workspace_audit.checks_total} AUDIT ·{" "}
+                  {formatNumber(integrity.pytest.passed)} PYTEST · ONNX MAX |Δ|{" "}
+                  {integrity.onnx_parity.max_abs_diff.toExponential(2)}
+                </span>
+              ) : loading ? (
+                <span>Loading local integrity snapshot...</span>
+              ) : (
+                <span className="text-[#FFD37A]">
+                  Integrity snapshot unavailable
+                  {integrityError ? `: ${integrityError}` : "."}
+                </span>
+              )}
 
               <a
-                href={RESEARCH_METRICS.repositoryUrl}
+                href={REPOSITORY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={() => soundEngine.playTick(1520)}
-                className="hud-glass group relative block p-4 transition-colors hover:border-[#00FF88]/55"
+                className="inline-flex items-center gap-1.5 text-[#C9D1CC] transition-colors hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
               >
-                <CornerBrackets />
-                <div className="flex items-center justify-between">
-                  <GitBranch className="h-4 w-4 text-[#FF2A3C]" />
-                  <ArrowUpRight className="h-4 w-4 text-[#8A938E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00FF88]" />
-                </div>
-                <div className="mt-2.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7] group-hover:text-[#00FF88]">
-                  SOURCE &amp; WEIGHTS ON GITHUB
-                </div>
-                <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#8A938E]">
-                  barnorris05-bond/deforestation — full methodology, GEE scripts
-                  &amp; gap tables.
-                </p>
+                <GitBranch className="h-3 w-3" aria-hidden="true" />
+                GitHub source &amp; weights
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
-            </div>
+              <a
+                href={DOCUMENTATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#C9D1CC] transition-colors hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+              >
+                Documentation
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => openMetrics("benchmark")}
-                className="relative inline-flex items-center gap-2 border border-[#00FF88]/45 bg-[#00FF88]/10 px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#00FF88] transition-colors hover:bg-[#00FF88]/20"
+                onMouseEnter={() => soundEngine.playTick(1460)}
+                className="inline-flex items-center gap-1.5 border border-[#00FF88]/45 bg-[#00FF88]/10 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#00FF88] transition-colors hover:bg-[#00FF88]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
               >
-                <CornerBrackets />
-                <Database className="h-3.5 w-3.5" />
-                <span>EXPLORE FULL BENCHMARK TELEMETRY</span>
+                <Database className="h-3 w-3" aria-hidden="true" />
+                Benchmark telemetry
               </button>
+
+              {anyLandingError && (
+                <button
+                  type="button"
+                  onClick={() => void loadData()}
+                  className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#DCE3DF] transition-colors hover:border-[#00FF88]/45 hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                >
+                  <RotateCw className="h-3 w-3" aria-hidden="true" />
+                  Retry data fetch
+                </button>
+              )}
             </div>
           </div>
         </section>
