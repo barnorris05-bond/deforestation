@@ -9,13 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: "#030605",
-        canopyShadow: "#060A08",
-        bioCanopy: "#00FF88",
-        canopyLoss: "#FF2A3C",
-        calibrationAmber: "#FFB020",
-        commissionMagenta: "#FF1E56",
-        telemetryMuted: "#8A938E",
+        void: "#040807",
+        canopySlate: "#0A1411",
+        bioCanopy: "#10B981",
+        chlorophyllMint: "#34D399",
+        swathCyan: "#38BDF8",
+        calibrationAmber: "#F59E0B",
+        canopyLoss: "#F43F5E",
+        textPrimary: "#F0FDF4",
+        telemetryMint: "#6EE7B7",
+        telemetryMuted: "#64748B",
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],

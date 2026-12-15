@@ -60,13 +60,13 @@ export default function PortalShell({ children }: { children: ReactNode }) {
 
   if (!hydrated || !session) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#030605] px-4 text-center">
-        <CanopyEmblem size={40} className="text-[#00FF88]" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#040807] px-4 text-center">
+        <CanopyEmblem size={40} className="text-[#10B981]" />
         <div>
-          <p className="telemetry-kicker text-[#00FF88]">
+          <p className="telemetry-kicker text-[#10B981]">
             CANOPY // GFW SESSION GATE
           </p>
-          <p className="mt-2 font-mono text-[11px] text-[#8A938E]" role="status">
+          <p className="mt-2 font-mono text-[11px] text-[#64748B]" role="status">
             {hydrated
               ? "Session required. Opening the role gateway..."
               : "Restoring session..."}
@@ -74,12 +74,12 @@ export default function PortalShell({ children }: { children: ReactNode }) {
         </div>
         <Link
           href="/login"
-          className="border border-white/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#F5F5F7] hover:border-[#00FF88]/45 hover:text-[#00FF88]"
+          className="border border-white/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#F0FDF4] hover:border-[#10B981]/45 hover:text-[#10B981]"
         >
           Open role gateway
         </Link>
         {session && (
-          <p className="font-mono text-[10px] text-[#8A938E]">
+          <p className="font-mono text-[10px] text-[#64748B]">
             {ROLES[session.roleId].displayName}
           </p>
         )}
@@ -88,7 +88,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="portal-surface flex min-h-screen flex-col bg-[#030605] text-[#F5F5F7]">
+    <div className="portal-surface flex min-h-screen flex-col bg-[#040807] text-[#F0FDF4]">
       <PortalHeader
         health={health}
         healthLoading={healthLoading}

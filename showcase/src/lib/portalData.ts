@@ -39,7 +39,7 @@ export const ROLES: Record<RoleId, RoleProfile> = {
     loginCardSummary:
       "Review calibrated risk, regional loss intensity, gap taxonomy and escalations.",
     ctaLabel: "Enter Forest Command portal →",
-    accent: "#00FF88",
+    accent: "#10B981",
   },
   analyst: {
     id: "analyst",
@@ -71,7 +71,7 @@ export const ROLES: Record<RoleId, RoleProfile> = {
     loginCardSummary:
       "Locate dispatched alerts, inspect evidence and record ground-truth field verdicts.",
     ctaLabel: "Enter Field Ranger portal →",
-    accent: "#FFB020",
+    accent: "#F59E0B",
   },
   auditor: {
     id: "auditor",
@@ -87,7 +87,7 @@ export const ROLES: Record<RoleId, RoleProfile> = {
     loginCardSummary:
       "Audit the confusion matrix, calibration evidence, class metrics and reproducibility ledger.",
     ctaLabel: "Enter Calibration Audit portal →",
-    accent: "#FF2A3C",
+    accent: "#F43F5E",
   },
 };
 
@@ -163,8 +163,8 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     label: "Confirmed Loss Agreement",
     description:
       "Model and GFW both flag conversion. Driver attribution adds value.",
-    color: "#FF2A3C",
-    darkText: "#1A0306",
+    color: "#F43F5E",
+    darkText: "#180409",
   },
   Q2: {
     id: "Q2",
@@ -172,8 +172,8 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     label: "Model Omission Gap (GFW-Only)",
     description:
       "GFW flags loss the model misses. Sub-patch clearing or under-canopy change.",
-    color: "#FFB020",
-    darkText: "#1A1102",
+    color: "#FB7185",
+    darkText: "#180409",
   },
   Q3: {
     id: "Q3",
@@ -181,16 +181,16 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     label: "DL Early-Detection Commission Gap",
     description:
       "Model flags loss GFW misses. Small-scale change or early structural damage.",
-    color: "#FF1E56",
-    darkText: "#F5F5F7",
+    color: "#F59E0B",
+    darkText: "#1A1102",
   },
   Q4: {
     id: "Q4",
     shortLabel: "Intact Canopy",
     label: "Intact Canopy / Non-Forest",
     description: "Neither source flags loss in this tile.",
-    color: "#00FF88",
-    darkText: "#02140B",
+    color: "#10B981",
+    darkText: "#04160F",
   },
 };
 
@@ -201,8 +201,8 @@ export const STATUS_META: Record<
   { label: string; color: string }
 > = {
   DETECTED: { label: "DETECTED", color: "#38BDF8" },
-  DISPATCHED: { label: "DISPATCHED", color: "#FFB020" },
-  VERIFIED: { label: "VERIFIED", color: "#00FF88" },
+  DISPATCHED: { label: "DISPATCHED", color: "#F59E0B" },
+  VERIFIED: { label: "VERIFIED", color: "#10B981" },
 };
 
 export const ANALYST_VERDICTS: ReadonlyArray<{
@@ -216,21 +216,21 @@ export const ANALYST_VERDICTS: ReadonlyArray<{
     title: "Confirm Q1 — Confirmed Loss Agreement",
     description:
       "Model transition and GFW lossyear both flag this tile as loss.",
-    color: "#FF2A3C",
+    color: "#F43F5E",
   },
   {
     code: "Q2",
     title: "Flag Q2 — GFW-Only Omission Gap",
     description:
       "GFW flags loss that the model did not detect at tile scale.",
-    color: "#FFB020",
+    color: "#FB7185",
   },
   {
     code: "Q3",
     title: "Flag Q3 — DL Early-Detection Commission Gap",
     description:
       "Model flags a change that GFW did not flag for this period.",
-    color: "#FF1E56",
+    color: "#F59E0B",
   },
 ];
 

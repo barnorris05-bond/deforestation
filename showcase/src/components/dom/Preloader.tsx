@@ -70,14 +70,14 @@ export default function Preloader() {
   return (
     <div
       aria-live="polite"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030605] px-6 transition-opacity duration-400 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040807] px-6 transition-opacity duration-400 ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="w-full max-w-md border border-white/15 bg-[#060A08]/90 p-6">
-        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#8A938E]">
+      <div className="w-full max-w-md border border-white/15 bg-[#0A1411]/90 p-6">
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#64748B]">
           <span>CANOPY // GFW BOOT</span>
-          <span ref={pctRef} className="font-bold text-[#00FF88]">
+          <span ref={pctRef} className="font-bold text-[#10B981]">
             00%
           </span>
         </div>
@@ -85,12 +85,12 @@ export default function Preloader() {
         <div className="mt-3 h-[2px] w-full overflow-hidden bg-white/10">
           <div
             ref={barRef}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#00FF88] via-[#FFB020] to-[#FF2A3C]"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#10B981] via-[#38BDF8] to-[#F59E0B]"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
 
-        <div className="mt-4 space-y-1.5 font-mono text-[11px] tracking-wider text-[#F5F5F7]">
+        <div className="mt-4 space-y-1.5 font-mono text-[11px] tracking-wider text-[#F0FDF4]">
           {SUBSYSTEM_CHECKS.map((item, idx) => (
             <div
               key={item.label}
@@ -100,7 +100,7 @@ export default function Preloader() {
               style={{ opacity: 0.22 }}
               className="transition-opacity duration-200"
             >
-              <span className="text-[#00FF88]">{item.label.slice(0, 4)}</span>
+              <span className="text-[#10B981]">{item.label.slice(0, 4)}</span>
               <span>{item.label.slice(4)}</span>
             </div>
           ))}

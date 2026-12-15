@@ -39,7 +39,7 @@ export default function PortalRoleGrid() {
             key={roleId}
             href={href}
             aria-label={`Sign in to ${role.displayName} (${role.roleTag})`}
-            className="hud-glass group relative flex min-h-[152px] min-w-0 flex-col p-3.5 text-left transition-colors hover:border-white/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="hud-glass group relative flex min-h-[126px] min-w-0 flex-col p-3 text-left transition-colors hover:border-white/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <span
               aria-hidden="true"
@@ -71,23 +71,23 @@ export default function PortalRoleGrid() {
                 </span>
               ) : (
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 text-[#8A938E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00FF88]"
+                  className="h-3.5 w-3.5 text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#10B981]"
                   aria-hidden="true"
                 />
               )}
             </span>
-            <span className="mt-2.5 block font-mono text-[11px] font-bold leading-tight text-[#F5F5F7]">
+            <span className="mt-2.5 block font-mono text-[11px] font-bold leading-tight text-[#F0FDF4]">
               {role.displayName}
             </span>
-            <span className="mt-1 block font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8A938E]">
+            <span className="mt-1 block font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#6EE7B7]">
               {role.loginCardSubtitle}
             </span>
-            <span className="mt-1.5 block font-mono text-[8.5px] leading-relaxed text-[#8A938E]">
+            <span className="mt-1.5 block font-mono text-[8.5px] leading-relaxed text-[#D1FAE5]/70">
               {role.loginCardSummary}
             </span>
-            <span className="mt-auto flex items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] text-[#737D78]">
+            <span className="mt-auto flex items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] text-[#64748B]">
               <span className="truncate">{role.user}</span>
-              <span className="inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-[0.08em] text-[#C9D1CC] group-hover:text-[#00FF88]">
+              <span className="inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-[0.08em] text-[#D1FAE5] group-hover:text-[#10B981]">
                 Open gateway
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </span>

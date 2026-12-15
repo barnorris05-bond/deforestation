@@ -15,10 +15,9 @@ interface PostEffectsProps {
 
 export default function PostEffects({ isLowPower = false }: PostEffectsProps) {
   const chromaticOffset = useMemo(
-    () => new THREE.Vector2(0.0005, 0.0005),
+    () => new THREE.Vector2(0.0004, 0.0004),
     []
   );
-  const radialModulationOffset = 0.15;
 
   if (isLowPower) {
     return (
@@ -26,10 +25,10 @@ export default function PostEffects({ isLowPower = false }: PostEffectsProps) {
         <Bloom
           mipmapBlur
           luminanceThreshold={1.0}
-          luminanceSmoothing={0.25}
-          intensity={1.05}
+          luminanceSmoothing={0.28}
+          intensity={0.95}
         />
-        <Vignette eskil={false} offset={0.25} darkness={0.78} />
+        <Vignette eskil={false} offset={0.24} darkness={0.76} />
       </EffectComposer>
     );
   }
@@ -39,15 +38,15 @@ export default function PostEffects({ isLowPower = false }: PostEffectsProps) {
       <Bloom
         mipmapBlur
         luminanceThreshold={1.0}
-        luminanceSmoothing={0.25}
-        intensity={1.15}
+        luminanceSmoothing={0.28}
+        intensity={1.05}
       />
       <ChromaticAberration
         offset={chromaticOffset}
         radialModulation={false}
-        modulationOffset={radialModulationOffset}
+        modulationOffset={0.15}
       />
-      <Vignette eskil={false} offset={0.25} darkness={0.78} />
+      <Vignette eskil={false} offset={0.24} darkness={0.76} />
     </EffectComposer>
   );
 }

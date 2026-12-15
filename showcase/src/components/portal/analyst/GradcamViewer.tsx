@@ -44,13 +44,13 @@ export default function GradcamViewer({
           className="grid grid-cols-2 gap-px bg-white/10"
           style={{ width: `${zoom * 100}%` }}
         >
-          <figure className="relative aspect-square min-w-0 overflow-hidden bg-[#030605]">
-            <figcaption className="absolute left-2 top-2 z-10 max-w-[70%] border border-white/10 bg-[#030605]/90 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.09em] text-[#DCE3DF]">
+          <figure className="relative aspect-square min-w-0 overflow-hidden bg-[#040807]">
+            <figcaption className="absolute left-2 top-2 z-10 max-w-[70%] border border-white/10 bg-[#040807]/90 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.09em] text-[#D1FAE5]">
               {leftLabel}
             </figcaption>
             {side && onSideChange && (
               <div
-                className="absolute right-2 top-2 z-10 flex border border-white/15 bg-[#030605]/90"
+                className="absolute right-2 top-2 z-10 flex border border-white/15 bg-[#040807]/90"
                 role="group"
                 aria-label="Select bi-temporal image side"
               >
@@ -62,8 +62,8 @@ export default function GradcamViewer({
                     aria-pressed={side === item}
                     className={`px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.08em] ${
                       side === item
-                        ? "bg-[#00FF88]/15 text-[#8CFFC8]"
-                        : "text-[#8A938E] hover:text-[#F5F5F7]"
+                        ? "bg-[#10B981]/15 text-[#6EE7B7]"
+                        : "text-[#64748B] hover:text-[#F0FDF4]"
                     }`}
                   >
                     {item.toUpperCase()}
@@ -80,19 +80,19 @@ export default function GradcamViewer({
                 draggable={false}
               />
             ) : (
-              <div className="flex h-full items-center justify-center px-4 text-center font-mono text-[10px] text-[#8A938E]">
+              <div className="flex h-full items-center justify-center px-4 text-center font-mono text-[10px] text-[#64748B]">
                 No RGB image selected.
               </div>
             )}
             {leftMeta && (
-              <p className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 font-mono text-[8px] leading-relaxed text-[#C9D1CC]">
+              <p className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 font-mono text-[8px] leading-relaxed text-[#D1FAE5]">
                 {leftMeta}
               </p>
             )}
           </figure>
 
-          <figure className="relative aspect-square min-w-0 overflow-hidden bg-[#030605]">
-            <figcaption className="absolute left-2 top-2 z-10 max-w-[74%] border border-white/10 bg-[#030605]/90 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.09em] text-[#FFD37A]">
+          <figure className="relative aspect-square min-w-0 overflow-hidden bg-[#040807]">
+            <figcaption className="absolute left-2 top-2 z-10 max-w-[74%] border border-white/10 bg-[#040807]/90 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.09em] text-[#FCD34D]">
               {rightLabel}
             </figcaption>
             {hasOverlay && overlayImage ? (
@@ -118,10 +118,10 @@ export default function GradcamViewer({
               </>
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
-                <span className="border border-dashed border-[#FFB020]/35 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#FFD37A]">
+                <span className="border border-dashed border-[#F59E0B]/35 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#FCD34D]">
                   Grad-CAM unavailable
                 </span>
-                <p className="max-w-[240px] font-mono text-[9px] leading-relaxed text-[#8A938E]">
+                <p className="max-w-[240px] font-mono text-[9px] leading-relaxed text-[#64748B]">
                   {rightUnavailableMessage}
                 </p>
               </div>
@@ -134,10 +134,10 @@ export default function GradcamViewer({
         <div className="min-w-0">
           <label
             htmlFor={opacityId}
-            className="flex items-center justify-between gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#C9D1CC]"
+            className="flex items-center justify-between gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#D1FAE5]"
           >
             <span>Grad-CAM overlay opacity</span>
-            <output htmlFor={opacityId} className="text-[#F5F5F7]">
+            <output htmlFor={opacityId} className="text-[#F0FDF4]">
               {hasOverlay ? `${opacity}%` : "n/a"}
             </output>
           </label>
@@ -151,7 +151,7 @@ export default function GradcamViewer({
             onChange={(event) => setOpacity(Number(event.target.value))}
             disabled={!hasOverlay}
             aria-valuetext={`${opacity} percent overlay opacity`}
-            className="mt-2 w-full accent-[#00FF88] disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-2 w-full accent-[#10B981] disabled:cursor-not-allowed disabled:opacity-40"
           />
         </div>
 
@@ -165,11 +165,11 @@ export default function GradcamViewer({
             onClick={() => adjustZoom(zoom / 1.25)}
             disabled={zoom <= 1}
             aria-label="Zoom out"
-            className="flex h-8 w-8 items-center justify-center border border-white/12 text-[#C9D1CC] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="flex h-8 w-8 items-center justify-center border border-white/12 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="min-w-[38px] text-center font-mono text-[9px] font-bold text-[#DCE3DF]">
+          <span className="min-w-[38px] text-center font-mono text-[9px] font-bold text-[#D1FAE5]">
             {zoom.toFixed(2)}×
           </span>
           <button
@@ -177,7 +177,7 @@ export default function GradcamViewer({
             onClick={() => adjustZoom(zoom * 1.25)}
             disabled={zoom >= 4}
             aria-label="Zoom in"
-            className="flex h-8 w-8 items-center justify-center border border-white/12 text-[#C9D1CC] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="flex h-8 w-8 items-center justify-center border border-white/12 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -187,7 +187,7 @@ export default function GradcamViewer({
               setZoom(1);
               setOpacity(55);
             }}
-            className="inline-flex h-8 items-center gap-1 border border-white/12 px-2.5 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#C9D1CC] hover:border-[#00FF88]/40 hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="inline-flex h-8 items-center gap-1 border border-white/12 px-2.5 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#D1FAE5] hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <Maximize2 className="h-3 w-3" />
             Fit
@@ -195,7 +195,7 @@ export default function GradcamViewer({
         </div>
       </div>
 
-      <p className="mt-2 font-mono text-[9px] leading-relaxed text-[#8A938E]">
+      <p className="mt-2 font-mono text-[9px] leading-relaxed text-[#64748B]">
         {overlayNote}
       </p>
     </div>

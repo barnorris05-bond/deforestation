@@ -59,7 +59,7 @@ export default function CanopyEmblem({
         strokeWidth="0.8"
         strokeLinecap="round"
       />
-      <circle cx="24.7" cy="8.3" r="1.6" fill="#FF2A3C" />
+      <circle cx="24.7" cy="8.3" r="1.6" fill="#38BDF8" />
       <circle cx="7.2" cy="23.2" r="1.1" fill="currentColor" />
     </svg>
   );

@@ -50,11 +50,19 @@ export default function SmoothScroll() {
       (navigator.hardwareConcurrency <= 4 || window.innerWidth < 768);
     sceneStore.isLowPower = isLowCore;
 
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    sceneStore.prefersReducedMotion = reducedQuery.matches;
+    const handleReducedChange = (ev: MediaQueryListEvent) => {
+      sceneStore.prefersReducedMotion = ev.matches;
+    };
+    reducedQuery.addEventListener("change", handleReducedChange);
+
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: reducedQuery.matches ? 0.01 : 1.25,
+      lerp: reducedQuery.matches ? 1 : 0.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
-      smoothWheel: true,
+      smoothWheel: !reducedQuery.matches,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
     });
@@ -92,6 +100,7 @@ export default function SmoothScroll() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     return () => {
+      reducedQuery.removeEventListener("change", handleReducedChange);
       window.removeEventListener("pointermove", handlePointerMove);
       gsap.ticker.remove(tickerCallback);
       lenis.off("scroll", handleLenisScroll);

@@ -107,7 +107,7 @@ export default function GapDonut({
             x={cx}
             y={cy - 7}
             textAnchor="middle"
-            className="fill-[#F5F5F7] font-mono text-[20px] font-bold"
+            className="fill-[#F0FDF4] font-mono text-[20px] font-bold"
           >
             {activeShare ? activeShare.quadrant : total}
           </text>
@@ -115,7 +115,7 @@ export default function GapDonut({
             x={cx}
             y={cy + 9}
             textAnchor="middle"
-            className="fill-[#8A938E] font-mono text-[8px] uppercase tracking-[0.12em]"
+            className="fill-[#64748B] font-mono text-[8px] uppercase tracking-[0.12em]"
           >
             {activeShare
               ? `${Math.round(activeShare.share * 1000) / 10}% of tiles`
@@ -127,14 +127,14 @@ export default function GapDonut({
             x={cx}
             y={cy + 22}
             textAnchor="middle"
-            className="fill-[#C9D1CC] font-mono text-[7px] uppercase tracking-[0.1em]"
+            className="fill-[#D1FAE5] font-mono text-[7px] uppercase tracking-[0.1em]"
           >
             {activeShare ? activeShare.count : "GAP SAMPLE"}
           </text>
         </svg>
       </div>
 
-      <figcaption className="mt-2 min-h-[16px] text-center font-mono text-[9px] text-[#A7B1AC]">
+      <figcaption className="mt-2 min-h-[16px] text-center font-mono text-[9px] text-[#A7F3D0]">
         {hovered ? (
           <span style={{ color: QUADRANT_META[hovered].color }}>
             {hovered} · {QUADRANT_META[hovered].label}
@@ -160,7 +160,7 @@ export default function GapDonut({
               onMouseEnter={() => setHovered(item.quadrant)}
               onMouseLeave={() => setHovered(null)}
               aria-pressed={active}
-              className={`flex items-center justify-between gap-2 border px-2 py-1.5 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] ${
+              className={`flex items-center justify-between gap-2 border px-2 py-1.5 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                 active
                   ? "border-white/35 bg-white/[0.07]"
                   : "border-white/[0.08] bg-white/[0.02] hover:border-white/20"
@@ -172,11 +172,11 @@ export default function GapDonut({
                   className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ backgroundColor: meta.color }}
                 />
-                <span className="truncate text-[#DCE3DF]">
+                <span className="truncate text-[#D1FAE5]">
                   {item.quadrant} {meta.shortLabel}
                 </span>
               </span>
-              <span className="shrink-0 font-bold text-[#F5F5F7]">{item.count}</span>
+              <span className="shrink-0 font-bold text-[#F0FDF4]">{item.count}</span>
             </button>
           );
         })}

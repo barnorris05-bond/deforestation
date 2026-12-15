@@ -23,9 +23,9 @@ const SPECTRAL_BAR_COLORS: Record<
   "emerald" | "amber" | "crimson" | "cyan",
   string
 > = {
-  emerald: "#00FF88",
-  amber: "#FFB020",
-  crimson: "#FF2A3C",
+  emerald: "#10B981",
+  amber: "#F59E0B",
+  crimson: "#F43F5E",
   cyan: "#38BDF8",
 };
 
@@ -292,18 +292,18 @@ export default function InteractiveGapModal() {
       onClick={closeModal}
     >
       <div
-        className="relative flex h-full w-full max-w-2xl flex-col overflow-hidden border-l border-white/15 bg-[#050908]/95 shadow-2xl"
+        className="relative flex h-full w-full max-w-2xl flex-col overflow-hidden border-l border-white/15 bg-[#0A1411]/95 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div>
-            <div className="telemetry-kicker text-[10px] text-[#00FF88]">
+            <div className="telemetry-kicker text-[10px] text-[#10B981]">
               {integrity
                 ? `// TELEMETRY INSPECTOR • AUDIT ${integrity.workspace_audit.checks_passed}/${integrity.workspace_audit.checks_total}`
                 : "// TELEMETRY INSPECTOR • LOCAL INTEGRITY SNAPSHOT"}
             </div>
-            <h2 className="display-heading mt-1 text-xl font-extrabold text-[#F5F5F7]">
+            <h2 className="display-heading mt-1 text-xl font-extrabold text-[#F0FDF4]">
               EMPIRICAL BENCHMARK &amp; GAP MATRIX
             </h2>
           </div>
@@ -311,7 +311,7 @@ export default function InteractiveGapModal() {
             type="button"
             onClick={closeModal}
             aria-label="Close telemetry drawer"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[#8A938E] transition-colors hover:border-[#FF2A3C]/60 hover:text-[#F5F5F7]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[#64748B] transition-colors hover:border-[#F43F5E]/60 hover:text-[#F0FDF4]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -327,8 +327,8 @@ export default function InteractiveGapModal() {
             }}
             className={`flex items-center gap-2 border px-3 py-2 font-mono text-[10px] font-bold tracking-[0.14em] transition-colors ${
               activeTab === "benchmark"
-                ? "border-[#00FF88]/60 bg-[#00FF88]/10 text-[#00FF88]"
-                : "border-white/10 text-[#8A938E] hover:text-[#F5F5F7]"
+                ? "border-[#10B981]/60 bg-[#10B981]/10 text-[#10B981]"
+                : "border-white/10 text-[#64748B] hover:text-[#F0FDF4]"
             }`}
           >
             <Activity className="h-3.5 w-3.5" />
@@ -342,8 +342,8 @@ export default function InteractiveGapModal() {
             }}
             className={`flex items-center gap-2 border px-3 py-2 font-mono text-[10px] font-bold tracking-[0.14em] transition-colors ${
               activeTab === "taxonomy"
-                ? "border-[#FF2A3C]/60 bg-[#FF2A3C]/10 text-[#FF2A3C]"
-                : "border-white/10 text-[#8A938E] hover:text-[#F5F5F7]"
+                ? "border-[#F43F5E]/60 bg-[#F43F5E]/10 text-[#F43F5E]"
+                : "border-white/10 text-[#64748B] hover:text-[#F0FDF4]"
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
@@ -357,8 +357,8 @@ export default function InteractiveGapModal() {
             }}
             className={`flex items-center gap-2 border px-3 py-2 font-mono text-[10px] font-bold tracking-[0.14em] transition-colors ${
               activeTab === "inference"
-                ? "border-[#FFB020]/60 bg-[#FFB020]/10 text-[#FFB020]"
-                : "border-white/10 text-[#8A938E] hover:text-[#F5F5F7]"
+                ? "border-[#F59E0B]/60 bg-[#F59E0B]/10 text-[#F59E0B]"
+                : "border-white/10 text-[#64748B] hover:text-[#F0FDF4]"
             }`}
           >
             <Cpu className="h-3.5 w-3.5" />
@@ -373,7 +373,7 @@ export default function InteractiveGapModal() {
               {metricsError && !liveMetrics && (
                 <div
                   role="alert"
-                  className="flex flex-wrap items-center justify-between gap-2 border border-[#FFB020]/35 bg-[#FFB020]/[0.05] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFD37A]"
+                  className="flex flex-wrap items-center justify-between gap-2 border border-[#F59E0B]/35 bg-[#F59E0B]/[0.05] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FCD34D]"
                 >
                   <span>
                     Live benchmark metrics unavailable: {metricsError}. Static
@@ -385,7 +385,7 @@ export default function InteractiveGapModal() {
                       setMetricsError(null);
                       setMetricsAttempt((attempt) => attempt + 1);
                     }}
-                    className="border border-[#FFB020]/40 px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#F5F5F7] hover:bg-[#FFB020]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                    className="border border-[#F59E0B]/40 px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#F0FDF4] hover:bg-[#F59E0B]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                   >
                     Retry metrics
                   </button>
@@ -395,13 +395,13 @@ export default function InteractiveGapModal() {
               {/* Summary Metric Cards */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="hud-glass p-3.5">
-                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
+                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#64748B]">
                     TEST ACCURACY
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold text-[#00FF88]">
+                  <div className="mt-1 font-mono text-xl font-bold text-[#10B981]">
                     {formatPct(displayAccuracy)}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
+                  <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
                     n ={" "}
                     {displayNSamples !== null
                       ? displayNSamples.toLocaleString("en-US")
@@ -410,13 +410,13 @@ export default function InteractiveGapModal() {
                 </div>
 
                 <div className="hud-glass p-3.5">
-                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
+                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#64748B]">
                     MACRO-F1
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold text-[#F5F5F7]">
+                  <div className="mt-1 font-mono text-xl font-bold text-[#F0FDF4]">
                     {formatFixed(displayMacroF1)}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
+                  <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
                     {liveMetrics
                       ? `${liveMetrics.classes.length} classes`
                       : "10 classes"}
@@ -424,13 +424,13 @@ export default function InteractiveGapModal() {
                 </div>
 
                 <div className="hud-glass p-3.5">
-                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
+                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#64748B]">
                     COHEN&apos;S κ
                   </div>
-                  <div className="mt-1 font-mono text-xl font-bold text-[#F5F5F7]">
+                  <div className="mt-1 font-mono text-xl font-bold text-[#F0FDF4]">
                     {formatFixed(displayKappa)}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
+                  <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
                     {displayParams !== null
                       ? `${(displayParams / 1e6).toFixed(2)}M params`
                       : "parameters —"}
@@ -438,19 +438,19 @@ export default function InteractiveGapModal() {
                 </div>
 
                 <div className="hud-glass p-3.5">
-                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#8A938E]">
+                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#64748B]">
                     ECE{" "}
                     {displayTemp !== null
                       ? `(T = ${displayTemp.toFixed(4)})`
                       : "(T —)"}
                   </div>
-                  <div className="mt-1 font-mono text-lg font-bold text-[#FFB020]">
+                  <div className="mt-1 font-mono text-lg font-bold text-[#F59E0B]">
                     {formatFixed(displayEceBefore)} →{" "}
-                    <span className="text-[#00FF88]">
+                    <span className="text-[#10B981]">
                       {formatFixed(displayEceAfter)}
                     </span>
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#8A938E]">
+                  <div className="mt-0.5 font-mono text-[10px] text-[#64748B]">
                     NLL {formatFixed(displayNllBefore)} →{" "}
                     {formatFixed(displayNllAfter)}
                   </div>
@@ -460,16 +460,16 @@ export default function InteractiveGapModal() {
               {/* Per-Class F1 Horizontal Bar Chart */}
               <div>
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="telemetry-kicker text-[11px] font-bold text-[#F5F5F7]">
+                  <h3 className="telemetry-kicker text-[11px] font-bold text-[#F0FDF4]">
                     EUROSAT 10-CLASS TEST F1-SCORES (RANGE {f1Range})
                   </h3>
-                  <span className="font-mono text-[10px] text-[#8A938E]">
+                  <span className="font-mono text-[10px] text-[#64748B]">
                     64×64px • 10m GSD
                   </span>
                 </div>
 
                 {displayPerClass.length === 0 ? (
-                  <div className="border border-dashed border-white/12 bg-black/25 p-4 text-center font-mono text-[10px] leading-relaxed text-[#8A938E]">
+                  <div className="border border-dashed border-white/12 bg-black/25 p-4 text-center font-mono text-[10px] leading-relaxed text-[#64748B]">
                     Per-class metrics are unavailable because the live metrics
                     payload did not load. No fallback values are shown.
                   </div>
@@ -489,10 +489,10 @@ export default function InteractiveGapModal() {
                               className="inline-block h-2 w-2 rounded-full"
                               style={{ backgroundColor: barColor }}
                             />
-                            <span className="font-bold text-[#F5F5F7]">
+                            <span className="font-bold text-[#F0FDF4]">
                               {cls.class_name}
                             </span>
-                            <span className="text-[10px] text-[#8A938E]">
+                            <span className="text-[10px] text-[#64748B]">
                               [{cls.category}]
                             </span>
                           </div>
@@ -514,7 +514,7 @@ export default function InteractiveGapModal() {
                           />
                         </div>
 
-                        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#8A938E]">
+                        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#64748B]">
                           <span>
                             P: {cls.precision.toFixed(4)} • R:{" "}
                             {cls.recall.toFixed(4)}
@@ -536,11 +536,11 @@ export default function InteractiveGapModal() {
               <div className="hud-glass p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="telemetry-kicker text-[10px] text-[#00FF88]">
+                    <span className="telemetry-kicker text-[10px] text-[#10B981]">
                       3D MONOLITH CORRIDOR FILTER
                     </span>
                     {liveGap && (
-                      <div className="mt-1 font-mono text-[10px] text-[#8A938E]">
+                      <div className="mt-1 font-mono text-[10px] text-[#64748B]">
                         AOI TILES: {liveGap.n_tiles} • GEOJSON FEATURES:{" "}
                         {liveGap.geojson?.features?.length ?? liveGap.n_tiles}
                       </div>
@@ -554,8 +554,8 @@ export default function InteractiveGapModal() {
                         onClick={() => selectQuadrantFromModal(q)}
                         className={`border px-2.5 py-1 font-mono text-[10px] font-bold transition-colors ${
                           activeQuadrant === q
-                            ? "border-[#00FF88] bg-[#00FF88]/15 text-[#00FF88]"
-                            : "border-white/15 text-[#8A938E] hover:text-[#F5F5F7]"
+                            ? "border-[#10B981] bg-[#10B981]/15 text-[#10B981]"
+                            : "border-white/15 text-[#64748B] hover:text-[#F0FDF4]"
                         }`}
                       >
                         {q}
@@ -578,25 +578,25 @@ export default function InteractiveGapModal() {
                     }}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="font-mono text-xs font-bold text-[#F5F5F7]">
+                      <div className="font-mono text-xs font-bold text-[#F0FDF4]">
                         <span style={{ color: q.color }}>{q.id}</span> —{" "}
                         {q.label}
                         {liveGap?.quadrant_counts && (
-                          <span className="ml-2 text-[10px] text-[#8A938E]">
+                          <span className="ml-2 text-[10px] text-[#64748B]">
                             ({liveGap.quadrant_counts[q.id] ?? 0} tiles)
                           </span>
                         )}
                       </div>
-                      <div className="font-mono text-[10px] text-[#8A938E]">
-                        DL: <span className="text-[#F5F5F7]">{q.dlLabel}</span>{" "}
+                      <div className="font-mono text-[10px] text-[#64748B]">
+                        DL: <span className="text-[#F0FDF4]">{q.dlLabel}</span>{" "}
                         | GFW:{" "}
-                        <span className="text-[#F5F5F7]">{q.gfwLabel}</span>
+                        <span className="text-[#F0FDF4]">{q.gfwLabel}</span>
                       </div>
                     </div>
-                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#8A938E]">
+                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#64748B]">
                       {q.description}
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] text-[#00FF88]/85">
+                    <p className="mt-1.5 font-mono text-[10px] text-[#10B981]/85">
                       {q.scientificNote}
                     </p>
                   </div>
@@ -606,25 +606,25 @@ export default function InteractiveGapModal() {
               {/* McNemar & Moran's I Diagnostics */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="hud-glass p-4">
-                  <div className="telemetry-kicker text-[10px] text-[#FFB020]">
+                  <div className="telemetry-kicker text-[10px] text-[#F59E0B]">
                     MCNEMAR&apos;S PAIRED TEST
                   </div>
-                  <div className="mt-2 border border-white/10 bg-black/50 px-3 py-2 font-mono text-xs text-[#F5F5F7]">
+                  <div className="mt-2 border border-white/10 bg-black/50 px-3 py-2 font-mono text-xs text-[#F0FDF4]">
                     {spatialDiagnostics.mcnemarFormula}
                   </div>
-                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#8A938E]">
+                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#64748B]">
                     {spatialDiagnostics.mcnemarDescription}
                   </p>
                 </div>
 
                 <div className="hud-glass p-4">
-                  <div className="telemetry-kicker text-[10px] text-[#00FF88]">
+                  <div className="telemetry-kicker text-[10px] text-[#10B981]">
                     MORAN&apos;S I AUTOCORRELATION
                   </div>
-                  <div className="mt-2 border border-white/10 bg-black/50 px-3 py-2 font-mono text-[11px] text-[#F5F5F7]">
+                  <div className="mt-2 border border-white/10 bg-black/50 px-3 py-2 font-mono text-[11px] text-[#F0FDF4]">
                     {spatialDiagnostics.moransIFormula}
                   </div>
-                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#8A938E]">
+                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#64748B]">
                     {spatialDiagnostics.moransIDescription}
                   </p>
                 </div>
@@ -636,17 +636,17 @@ export default function InteractiveGapModal() {
               <div className="hud-glass p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="telemetry-kicker text-[10px] text-[#FFB020]">
+                    <div className="telemetry-kicker text-[10px] text-[#F59E0B]">
                       CALIBRATED PATCH CLASSIFIER
                       {temperatureForLabel !== null
                         ? ` (T = ${temperatureForLabel.toFixed(4)})`
                         : ""}
                     </div>
-                    <div className="mt-1 font-mono text-[10px] text-[#8A938E]">
-                      RUNTIME: <span className="text-[#00FF88]">{runtimeMode}</span>
+                    <div className="mt-1 font-mono text-[10px] text-[#64748B]">
+                      RUNTIME: <span className="text-[#10B981]">{runtimeMode}</span>
                     </div>
                   </div>
-                  <label className="cursor-pointer inline-flex items-center gap-2 border border-[#00FF88]/50 bg-[#00FF88]/10 px-3 py-2 font-mono text-[10px] font-bold tracking-[0.12em] text-[#00FF88] hover:bg-[#00FF88]/20">
+                  <label className="cursor-pointer inline-flex items-center gap-2 border border-[#10B981]/50 bg-[#10B981]/10 px-3 py-2 font-mono text-[10px] font-bold tracking-[0.12em] text-[#10B981] hover:bg-[#10B981]/20">
                     <Upload className="h-3.5 w-3.5" />
                     <span>{predicting ? "RUNNING..." : "UPLOAD PATCH"}</span>
                     <input
@@ -659,7 +659,7 @@ export default function InteractiveGapModal() {
                 </div>
 
                 {predictError && (
-                  <div className="mt-3 border border-[#FF2A3C]/50 bg-[#FF2A3C]/10 p-2.5 font-mono text-[11px] text-[#FF2A3C]">
+                  <div className="mt-3 border border-[#F43F5E]/50 bg-[#F43F5E]/10 p-2.5 font-mono text-[11px] text-[#F43F5E]">
                     {predictError}
                   </div>
                 )}
@@ -669,7 +669,7 @@ export default function InteractiveGapModal() {
                     {isFallbackBackend(prediction.runtime_backend) && (
                       <div
                         role="alert"
-                        className="mb-3 border border-[#FFB020]/45 bg-[#FFB020]/[0.07] p-2.5 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
+                        className="mb-3 border border-[#F59E0B]/45 bg-[#F59E0B]/[0.07] p-2.5 font-mono text-[10px] leading-relaxed text-[#FFE2A8]"
                       >
                         <span className="font-bold uppercase tracking-[0.08em]">
                           Demo fallback distribution — not model inference.
@@ -681,14 +681,14 @@ export default function InteractiveGapModal() {
                       </div>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#00FF88]">
+                      <span className="font-bold text-[#10B981]">
                         PREDICTED: {prediction.predicted_class}
                       </span>
-                      <span className="text-[#F5F5F7]">
+                      <span className="text-[#F0FDF4]">
                         CONF: {formatPct(prediction.calibrated_confidence)}
                       </span>
                     </div>
-                    <div className="mt-1 text-[10px] text-[#8A938E]">
+                    <div className="mt-1 text-[10px] text-[#64748B]">
                       P(Forest): {formatPct(prediction.forest_probability)} •
                       P(Anthropogenic):{" "}
                       {formatPct(prediction.anthropogenic_probability)} •
@@ -700,8 +700,8 @@ export default function InteractiveGapModal() {
                           key={item.class_name}
                           className="border border-white/10 bg-black/40 p-2 text-[10px]"
                         >
-                          <div className="text-[#F5F5F7]">{item.class_name}</div>
-                          <div className="text-[#FFB020]">
+                          <div className="text-[#F0FDF4]">{item.class_name}</div>
+                          <div className="text-[#F59E0B]">
                             {(item.probability * 100).toFixed(2)}%
                           </div>
                         </div>
@@ -713,7 +713,7 @@ export default function InteractiveGapModal() {
 
               {/* Precomputed Real EuroSAT Test Grad-CAM Overlays */}
               <div>
-                <h3 className="telemetry-kicker mb-3 text-[11px] font-bold text-[#F5F5F7]">
+                <h3 className="telemetry-kicker mb-3 text-[11px] font-bold text-[#F0FDF4]">
                   REAL EUROSAT TEST GRAD-CAM ATTRIBUTION (LAYER4[-1].CONV3)
                 </h3>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -723,10 +723,10 @@ export default function InteractiveGapModal() {
                       className="border border-white/12 bg-black/45 p-3"
                     >
                       <div className="flex items-center justify-between font-mono text-[10px]">
-                        <span className="font-bold text-[#00FF88]">
+                        <span className="font-bold text-[#10B981]">
                           {sample.true_class}
                         </span>
-                        <span className="text-[#8A938E]">
+                        <span className="text-[#64748B]">
                           {(sample.calibrated_confidence * 100).toFixed(2)}%
                         </span>
                       </div>
@@ -738,7 +738,7 @@ export default function InteractiveGapModal() {
                             alt={`${sample.true_class} RGB`}
                             className="h-24 w-full object-cover border border-white/10"
                           />
-                          <div className="mt-1 font-mono text-[9px] text-[#8A938E]">
+                          <div className="mt-1 font-mono text-[9px] text-[#64748B]">
                             SENTINEL-2 RGB
                           </div>
                         </div>
@@ -751,11 +751,11 @@ export default function InteractiveGapModal() {
                               className="h-24 w-full object-cover border border-white/10"
                             />
                           ) : (
-                            <div className="flex h-24 w-full items-center justify-center border border-dashed border-white/12 bg-black/35 text-center font-mono text-[8px] leading-relaxed text-[#8A938E]">
+                            <div className="flex h-24 w-full items-center justify-center border border-dashed border-white/12 bg-black/35 text-center font-mono text-[8px] leading-relaxed text-[#64748B]">
                               No Grad-CAM overlay returned for this sample.
                             </div>
                           )}
-                          <div className="mt-1 font-mono text-[9px] text-[#FFB020]">
+                          <div className="mt-1 font-mono text-[9px] text-[#F59E0B]">
                             GRAD-CAM HEATMAP
                           </div>
                         </div>
@@ -769,9 +769,9 @@ export default function InteractiveGapModal() {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 px-6 py-3 font-mono text-[10px] text-[#8A938E]">
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 px-6 py-3 font-mono text-[10px] text-[#64748B]">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#00FF88]" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
             <span>
               {integrity
                 ? `${integrity.workspace_audit.checks_passed}/${integrity.workspace_audit.checks_total} AUDIT CHECKS • ${integrity.pytest.passed} PYTEST PASSED • LOCAL SNAPSHOT`

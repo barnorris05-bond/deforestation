@@ -98,7 +98,7 @@ function RadialGauge({ value }: { value: number | null }) {
           cy="60"
           r={radius}
           fill="none"
-          stroke="#00FF88"
+          stroke="#10B981"
           strokeWidth="8"
           strokeLinecap="butt"
           strokeDasharray={circumference}
@@ -110,16 +110,16 @@ function RadialGauge({ value }: { value: number | null }) {
           cx="60"
           cy="60"
           r="34"
-          fill="rgba(0,255,136,0.03)"
+          fill="rgba(16,185,129,0.03)"
           stroke="rgba(255,255,255,0.06)"
           strokeWidth="0.7"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-[23px] font-bold leading-none text-[#F5F5F7]">
+        <span className="font-mono text-[23px] font-bold leading-none text-[#F0FDF4]">
           {label}
         </span>
-        <span className="mt-1 font-mono text-[7px] font-bold uppercase tracking-[0.13em] text-[#8A938E]">
+        <span className="mt-1 font-mono text-[7px] font-bold uppercase tracking-[0.13em] text-[#64748B]">
           TEST ACCURACY
         </span>
       </div>
@@ -327,7 +327,7 @@ export default function LoginGateway({
   ];
 
   return (
-    <main className="login-surface relative min-h-screen overflow-hidden bg-[#030605] text-[#F5F5F7]">
+    <main className="login-surface relative min-h-screen overflow-hidden bg-[#040807] text-[#F0FDF4]">
       <div
         aria-hidden="true"
         className="scanlines-overlay pointer-events-none fixed inset-0 z-0"
@@ -336,15 +336,15 @@ export default function LoginGateway({
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 border border-white/10 bg-black/20 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.11em] text-[#C9D1CC] transition-colors hover:border-[#00FF88]/45 hover:text-[#00FF88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+            className="inline-flex items-center gap-2 border border-white/10 bg-black/20 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.11em] text-[#D1FAE5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to overview
           </Link>
           <div className="flex items-center gap-2">
-            <CanopyEmblem size={26} className="text-[#00FF88]" />
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#DCE3DF]">
-              CANOPY <span className="text-[#00FF88]">//</span> GFW
+            <CanopyEmblem size={26} className="text-[#10B981]" />
+            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#D1FAE5]">
+              CANOPY <span className="text-[#10B981]">//</span> GFW
             </span>
             <StatusBadge tone="demo" className="ml-1">
               Demo gateway
@@ -354,16 +354,16 @@ export default function LoginGateway({
 
         <div className="grid flex-1 items-center gap-8 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-6">
           <section aria-labelledby="login-heading" className="min-w-0">
-            <p className="telemetry-kicker mb-3 text-[#00FF88]">
+            <p className="telemetry-kicker mb-3 text-[#10B981]">
               [ CANOPY-GFW // SECURE ROLE GATEWAY ]
             </p>
             <h1
               id="login-heading"
-              className="display-heading max-w-2xl text-4xl font-extrabold text-[#F5F5F7] sm:text-5xl xl:text-6xl"
+              className="display-heading max-w-2xl text-4xl font-extrabold text-[#F0FDF4] sm:text-5xl xl:text-6xl"
             >
               One workspace for every forest decision.
             </h1>
-            <p className="mt-4 max-w-xl font-mono text-[12px] leading-relaxed text-[#A7B1AC] sm:text-[13px]">
+            <p className="mt-4 max-w-xl font-mono text-[12px] leading-relaxed text-[#A7F3D0] sm:text-[13px]">
               Signed sessions carry model calibration metadata, spatial
               quadrant context and reproducible audit information.
             </p>
@@ -371,10 +371,10 @@ export default function LoginGateway({
             <div className="mt-6 border border-white/[0.09] bg-[#060B09]/85 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="telemetry-kicker text-[10px] text-[#8A938E]">
+                  <p className="telemetry-kicker text-[10px] text-[#64748B]">
                     MODEL READINESS
                   </p>
-                  <p className="mt-1 text-[10px] text-[#737D78]">
+                  <p className="mt-1 text-[10px] text-[#64748B]">
                     Live checks from `/api/health`, `/api/v1/metrics` and
                     `/api/v1/gap-analysis`.
                   </p>
@@ -400,10 +400,10 @@ export default function LoginGateway({
               <div className="mt-4 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                 <RadialGauge value={metrics?.accuracy ?? null} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#F5F5F7]">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#F0FDF4]">
                     EuroSAT Test Accuracy
                   </p>
-                  <p className="mt-1 font-mono text-[10px] leading-relaxed text-[#8A938E]">
+                  <p className="mt-1 font-mono text-[10px] leading-relaxed text-[#64748B]">
                     {metrics
                       ? `${metrics.n_samples.toLocaleString("en-US")} holdout tiles · macro-F1 ${metrics.macro_f1.toFixed(4)} · κ ${metrics.cohen_kappa.toFixed(4)}`
                       : readinessLoading
@@ -422,17 +422,17 @@ export default function LoginGateway({
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                               check.status === "ok"
-                                ? "bg-[#00FF88] shadow-[0_0_7px_rgba(0,255,136,0.75)]"
+                                ? "bg-[#10B981] shadow-[0_0_7px_rgba(16,185,129,0.75)]"
                                 : check.status === "warn"
-                                  ? "bg-[#FFB020]"
-                                  : "animate-pulse bg-[#8A938E] motion-reduce:animate-none"
+                                  ? "bg-[#F59E0B]"
+                                  : "animate-pulse bg-[#64748B] motion-reduce:animate-none"
                             }`}
                           />
                           <span className="min-w-0">
-                            <span className="block font-mono text-[10px] font-bold text-[#DCE3DF]">
+                            <span className="block font-mono text-[10px] font-bold text-[#D1FAE5]">
                               {check.label}
                             </span>
-                            <span className="block font-mono text-[8px] leading-relaxed text-[#737D78]">
+                            <span className="block font-mono text-[8px] leading-relaxed text-[#64748B]">
                               {check.detail}
                             </span>
                           </span>
@@ -440,10 +440,10 @@ export default function LoginGateway({
                         <span
                           className={`shrink-0 font-mono text-[8px] font-bold uppercase tracking-[0.1em] ${
                             check.status === "ok"
-                              ? "text-[#7BFFC0]"
+                              ? "text-[#6EE7B7]"
                               : check.status === "warn"
-                                ? "text-[#FFD37A]"
-                                : "text-[#8A938E]"
+                                ? "text-[#FCD34D]"
+                                : "text-[#64748B]"
                           }`}
                         >
                           {check.tag}
@@ -453,12 +453,12 @@ export default function LoginGateway({
                   </ul>
 
                   {readinessErrors.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-[#FFB020]/25 bg-[#FFB020]/[0.05] px-2.5 py-2 font-mono text-[9px] text-[#FFD37A]">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-[#F59E0B]/25 bg-[#F59E0B]/[0.05] px-2.5 py-2 font-mono text-[9px] text-[#FCD34D]">
                       <span>{readinessErrors[0]}</span>
                       <button
                         type="button"
                         onClick={() => void loadReadiness()}
-                        className="border border-[#FFB020]/40 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-[#F5F5F7] hover:bg-[#FFB020]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                        className="border border-[#F59E0B]/40 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-[#F0FDF4] hover:bg-[#F59E0B]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                       >
                         Retry
                       </button>
@@ -467,7 +467,7 @@ export default function LoginGateway({
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-white/[0.07] pt-3 font-mono text-[8px] font-bold uppercase tracking-[0.13em] text-[#8A938E]">
+              <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-white/[0.07] pt-3 font-mono text-[8px] font-bold uppercase tracking-[0.13em] text-[#64748B]">
                 {STAGES.map((stage, index) => (
                   <span key={stage} className="inline-flex items-center gap-2">
                     <span>{stage}</span>
@@ -481,8 +481,8 @@ export default function LoginGateway({
               </div>
             </div>
 
-            <div className="mt-4 flex items-start gap-2 border-l-2 border-[#FFB020]/60 bg-[#FFB020]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#B8B2B4]">
-              <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFB020]" />
+            <div className="mt-4 flex items-start gap-2 border-l-2 border-[#F59E0B]/60 bg-[#F59E0B]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#B8B2B4]">
+              <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
               <p>
                 This is a frontend demonstration gateway. Demo credentials and
                 browser-local sessions do not provide secure access control or
@@ -497,17 +497,17 @@ export default function LoginGateway({
           >
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p className="telemetry-kicker text-[10px] text-[#FFB020]">
+                <p className="telemetry-kicker text-[10px] text-[#F59E0B]">
                   [ SELECT OPERATIONAL ROLE ]
                 </p>
                 <h2
                   id="role-selector-heading"
-                  className="mt-1 font-display text-xl font-bold uppercase tracking-[0.04em] text-[#F5F5F7]"
+                  className="mt-1 font-display text-xl font-bold uppercase tracking-[0.04em] text-[#F0FDF4]"
                 >
                   Choose your workspace
                 </h2>
               </div>
-              <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#737D78]">
+              <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
                 Demo profiles · localStorage session
               </span>
             </div>
@@ -527,7 +527,7 @@ export default function LoginGateway({
                     onClick={() => selectRole(roleId)}
                     aria-pressed={active}
                     disabled={submitting}
-                    className={`group relative flex flex-col border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88] disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`group relative flex flex-col border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] disabled:cursor-not-allowed disabled:opacity-60 ${
                       active
                         ? "bg-white/[0.055]"
                         : "border-white/[0.08] bg-white/[0.015] hover:border-white/25"
@@ -557,18 +557,18 @@ export default function LoginGateway({
                           aria-hidden="true"
                         />
                       ) : (
-                        <span className="font-mono text-[9px] font-bold text-[#5F6964]">
+                        <span className="font-mono text-[9px] font-bold text-[#64748B]">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       )}
                     </span>
-                    <span className="mt-2.5 font-mono text-[11px] font-bold leading-tight text-[#F5F5F7]">
+                    <span className="mt-2.5 font-mono text-[11px] font-bold leading-tight text-[#F0FDF4]">
                       {role.loginCardTitle}
                     </span>
-                    <span className="mt-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8A938E]">
+                    <span className="mt-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#64748B]">
                       {role.loginCardSubtitle}
                     </span>
-                    <span className="mt-2 font-mono text-[9px] font-medium normal-case tracking-normal text-[#8A938E]">
+                    <span className="mt-2 font-mono text-[9px] font-medium normal-case tracking-normal text-[#64748B]">
                       {role.user}
                     </span>
                   </button>
@@ -584,10 +584,10 @@ export default function LoginGateway({
                   backgroundColor: `${profile.accent}0B`,
                 }}
               >
-                <p className="font-mono text-[10px] font-bold text-[#F5F5F7]">
+                <p className="font-mono text-[10px] font-bold text-[#F0FDF4]">
                   {profile.displayName}
                 </p>
-                <p className="mt-0.5 font-mono text-[9px] leading-relaxed text-[#A7B1AC]">
+                <p className="mt-0.5 font-mono text-[9px] leading-relaxed text-[#A7F3D0]">
                   {profile.description}
                 </p>
               </div>
@@ -611,7 +611,7 @@ export default function LoginGateway({
                 />
                 <p
                   id="login-email-hint"
-                  className="mt-1 font-mono text-[8px] leading-relaxed text-[#737D78]"
+                  className="mt-1 font-mono text-[8px] leading-relaxed text-[#64748B]"
                 >
                   Official demo identity: {profile.email}
                 </p>
@@ -623,7 +623,7 @@ export default function LoginGateway({
                 </label>
                 <div className="relative">
                   <LockKeyhole
-                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A938E]"
+                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]"
                     aria-hidden="true"
                   />
                   <input
@@ -640,7 +640,7 @@ export default function LoginGateway({
                 </div>
                 <p
                   id="login-passkey-hint"
-                  className="mt-1 font-mono text-[8px] leading-relaxed text-[#737D78]"
+                  className="mt-1 font-mono text-[8px] leading-relaxed text-[#64748B]"
                 >
                   The demonstration passkey is pre-filled and masked. No server
                   authentication check runs.
@@ -650,34 +650,34 @@ export default function LoginGateway({
               {error && (
                 <div
                   role="alert"
-                  className="border border-[#FF2A3C]/40 bg-[#FF2A3C]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
+                  className="border border-[#F43F5E]/40 bg-[#F43F5E]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
                 >
                   {error}
                 </div>
               )}
 
               {nextPath && (
-                <p className="border border-white/[0.07] bg-black/20 px-3 py-2 font-mono text-[9px] text-[#A7B1AC]">
-                  After sign-in: <span className="text-[#F5F5F7]">{nextPath}</span>
+                <p className="border border-white/[0.07] bg-black/20 px-3 py-2 font-mono text-[9px] text-[#A7F3D0]">
+                  After sign-in: <span className="text-[#F0FDF4]">{nextPath}</span>
                 </p>
               )}
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="portal-btn-primary w-full py-3 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF88]"
+                className="portal-btn-primary w-full py-3 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
               >
                 {submitting ? (
                   <>
                     <span
                       aria-hidden="true"
-                      className="inline-block h-3.5 w-3.5 animate-spin rounded-full border border-[#00FF88]/30 border-t-[#00FF88] motion-reduce:animate-none"
+                      className="inline-block h-3.5 w-3.5 animate-spin rounded-full border border-[#10B981]/30 border-t-[#10B981] motion-reduce:animate-none"
                     />
                     Authenticating session...
                   </>
                 ) : (
                   <>
-                    {profile.ctaLabel}
+                    {profile.ctaLabel.replace(/\s*→$/, "")}
                     <ArrowRight className="h-3.5 w-3.5" />
                   </>
                 )}
@@ -686,17 +686,17 @@ export default function LoginGateway({
               {submitting && (
                 <p
                   role="status"
-                  className="text-center font-mono text-[9px] uppercase tracking-[0.1em] text-[#8A938E]"
+                  className="text-center font-mono text-[9px] uppercase tracking-[0.1em] text-[#64748B]"
                 >
                   Authenticating session &amp; loading telemetry...
                 </p>
               )}
             </form>
 
-            <p className="mt-4 border-t border-white/[0.07] pt-3 font-mono text-[8px] leading-relaxed text-[#737D78]">
+            <p className="mt-4 border-t border-white/[0.07] pt-3 font-mono text-[8px] leading-relaxed text-[#64748B]">
               Demo gateway only. Do not use real credentials or sensitive data.
               The session is stored under{" "}
-              <code className="text-[#A7B1AC]">canopy_portal_session</code>.
+              <code className="text-[#A7F3D0]">canopy_portal_session</code>.
             </p>
           </section>
         </div>
@@ -706,9 +706,9 @@ export default function LoginGateway({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto flex max-w-md items-start gap-2 border border-[#00FF88]/45 bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] text-[#B9FFDC] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-6 sm:mx-0"
+          className="fixed bottom-4 left-4 right-4 z-50 mx-auto flex max-w-md items-start gap-2 border border-[#10B981]/45 bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] text-[#B9FFDC] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-6 sm:mx-0"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00FF88]" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
           <span>{toast}</span>
         </div>
       )}
