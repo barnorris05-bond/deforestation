@@ -35,6 +35,26 @@ const STATUS_VALUES: readonly AlertStatus[] = [
   "DISPATCHED",
   "VERIFIED",
 ];
+
+/**
+ * Valid shared alert status lifecycle transitions.
+ * Prevents arbitrary state jumps (e.g. re-verifying or downgrading VERIFIED alerts).
+ */
+export const ALLOWED_STATUS_TRANSITIONS: Record<
+  AlertStatus,
+  readonly AlertStatus[]
+> = {
+  DETECTED: ["DISPATCHED"],
+  DISPATCHED: ["VERIFIED"],
+  VERIFIED: [],
+};
+
+export function canTransitionAlertStatus(
+  from: AlertStatus,
+  to: AlertStatus
+): boolean {
+  return ALLOWED_STATUS_TRANSITIONS[from].includes(to);
+}
 const SOURCE_VALUES: readonly AlertSource[] = ["analyst-lab", "command-queue"];
 const FIELD_VERDICT_VALUES: readonly FieldVerdictCode[] = [
   "illegal_logging",
@@ -353,6 +373,10 @@ export function submitFieldVerdict(input: FieldVerdictInput): VerdictResult {
     (alert) => alert.id === input.alertId
   );
   if (alertIndex < 0) return { ok: false, reason: "not_found" };
+  const targetAlert = state.dispatchedAlerts[alertIndex];
+  if (!canTransitionAlertStatus(targetAlert.status, "VERIFIED")) {
+    return { ok: false, reason: "duplicate" };
+  }
   if (
     state.fieldVerdicts.some((verdict) => verdict.alertId === input.alertId)
   ) {

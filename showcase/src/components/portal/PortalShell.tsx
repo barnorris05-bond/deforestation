@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { ShieldAlert } from "lucide-react";
 import CanopyEmblem from "@/components/portal/CanopyEmblem";
 import PortalFooter from "@/components/portal/PortalFooter";
 import PortalHeader from "@/components/portal/PortalHeader";
+import WorkspaceSwitcher from "@/components/portal/WorkspaceSwitcher";
 import { getJson } from "@/lib/apiClient";
-import { ROLES } from "@/lib/portalData";
+import { canAccessWorkspace, getRolePermissions } from "@/lib/permissions";
+import { ROLES, getWorkspace } from "@/lib/portalData";
 import { describeApiError, validateHealth } from "@/lib/validation";
 import { usePortalAuth } from "@/state/portalAuth";
 import type { HealthStatus } from "@/types/metrics";
@@ -78,14 +81,16 @@ export default function PortalShell({ children }: { children: ReactNode }) {
         >
           Open role gateway
         </Link>
-        {session && (
-          <p className="font-mono text-[10px] text-[#64748B]">
-            {ROLES[session.roleId].displayName}
-          </p>
-        )}
+
       </div>
     );
   }
+
+  const routeRole = roleFromPath(pathname);
+  const activeRole = ROLES[session.roleId];
+  const requestedWorkspace = getWorkspace(routeRole);
+  const authorized = canAccessWorkspace(session.roleId, routeRole);
+  const permissions = getRolePermissions(session.roleId);
 
   return (
     <div className="portal-surface flex min-h-screen flex-col bg-[#040807] text-[#F0FDF4]">
@@ -95,8 +100,85 @@ export default function PortalShell({ children }: { children: ReactNode }) {
         healthError={healthError}
         onRefreshHealth={loadHealth}
       />
+
+      <div className="border-b border-white/[0.06] bg-[#040806]/80">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-3 py-2 font-mono text-[9px] text-[#64748B] sm:px-5">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
+            <Link href="/" className="hover:text-[#10B981]">
+              CANOPY // GFW
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span>Portal</span>
+            <span aria-hidden="true">/</span>
+            <span className="font-bold text-[#F0FDF4]">
+              {requestedWorkspace.title}
+            </span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-2">
+            <span>
+              Role:{" "}
+              <strong style={{ color: activeRole.accent }}>
+                {activeRole.displayName}
+              </strong>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {permissions.length} demo permissions · client-side RBAC
+            </span>
+          </div>
+        </div>
+      </div>
+
       <main className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 px-3 py-5 sm:px-5 sm:py-6">
-        {children}
+        {authorized ? (
+          children
+        ) : (
+          <section
+            aria-labelledby="restricted-heading"
+            className="portal-panel mx-auto max-w-2xl p-6"
+          >
+            <div className="flex items-start gap-3">
+              <ShieldAlert
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#F59E0B]"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="telemetry-kicker text-[#F59E0B]">
+                  ROLE ACCESS RESTRICTED (DEMO GATE)
+                </p>
+                <h1
+                  id="restricted-heading"
+                  className="mt-1 font-display text-xl font-bold uppercase tracking-[0.03em] text-[#F0FDF4]"
+                >
+                  {requestedWorkspace.title} is outside {activeRole.displayName}
+                </h1>
+                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#A7F3D0]">
+                  You are currently signed in as{" "}
+                  <strong className="text-[#F0FDF4]">{session.user}</strong> (
+                  {activeRole.displayName}). Direct route access to{" "}
+                  <code className="text-[#F0FDF4]">{pathname}</code> is
+                  restricted by the frontend demonstration role configuration.
+                  Note: client-side role enforcement is not server-side
+                  security.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Link
+                    href={activeRole.workspaceHref}
+                    className="portal-btn-primary text-[10px]"
+                  >
+                    Return to {activeRole.shortName} workspace
+                  </Link>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#64748B]">
+                      Or switch demo role:
+                    </span>
+                    <WorkspaceSwitcher />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
       <PortalFooter health={health} healthLoading={healthLoading} />
     </div>

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, LogOut, RefreshCw } from "lucide-react";
+import { ArrowUpRight, Bell, LogOut, RefreshCw } from "lucide-react";
 import CanopyEmblem from "@/components/portal/CanopyEmblem";
 import StatusBadge from "@/components/portal/StatusBadge";
 import WorkspaceSwitcher from "@/components/portal/WorkspaceSwitcher";
-import { ROLES, WORKSPACES } from "@/lib/portalData";
+import { getRoleNavigation } from "@/lib/permissions";
+import { ROLES } from "@/lib/portalData";
+import { useOperationalState } from "@/lib/useOperationalState";
 import { usePortalAuth } from "@/state/portalAuth";
 import type { HealthStatus } from "@/types/metrics";
 
@@ -35,9 +37,15 @@ export default function PortalHeader({
   const pathname = usePathname();
   const router = useRouter();
   const { session, logout } = usePortalAuth();
+  const { state } = useOperationalState();
 
   if (!session) return null;
   const role = ROLES[session.roleId];
+  const navItems = getRoleNavigation(session.roleId);
+  const pendingAlerts = state.dispatchedAlerts.filter(
+    (alert) => alert.status !== "VERIFIED"
+  ).length;
+  const totalAlerts = state.dispatchedAlerts.length;
 
   const healthTone = healthLoading
     ? "muted"
@@ -82,15 +90,15 @@ export default function PortalHeader({
         </Link>
 
         <nav
-          aria-label="Portal workspaces"
+          aria-label={`${role.displayName} navigation`}
           className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex"
         >
-          {WORKSPACES.map((workspace) => {
-            const active = pathname.startsWith(workspace.href);
+          {navItems.map((item, idx) => {
+            const active = idx === 0 && pathname.startsWith(role.workspaceHref);
             return (
               <Link
-                key={workspace.id}
-                href={workspace.href}
+                key={item.id}
+                href={item.id}
                 aria-current={active ? "page" : undefined}
                 className={`whitespace-nowrap border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
                   active
@@ -98,13 +106,30 @@ export default function PortalHeader({
                     : "border-transparent text-[#64748B] hover:border-white/12 hover:text-[#F0FDF4]"
                 }`}
               >
-                {workspace.tabLabel}
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <Link
+            href={
+              session.roleId === "ranger"
+                ? "/portal/ranger#inbox-heading"
+                : session.roleId === "command"
+                  ? "/portal/command#queue-heading"
+                  : role.workspaceHref
+            }
+            title={`Local alert queue: ${pendingAlerts} pending / ${totalAlerts} dispatched`}
+            aria-label={`Alert counter: ${pendingAlerts} pending, ${totalAlerts} total dispatched`}
+            className="hidden h-8 items-center gap-1.5 border border-white/10 bg-white/[0.03] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#B7C1BC] transition-colors hover:border-[#F59E0B]/45 hover:text-[#FCD34D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] md:inline-flex"
+          >
+            <Bell className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
+            <span>{pendingAlerts}</span>
+            <span className="text-[#64748B]">/ {totalAlerts}</span>
+          </Link>
+
           <button
             type="button"
             onClick={onRefreshHealth}
@@ -177,15 +202,15 @@ export default function PortalHeader({
       </div>
 
       <nav
-        aria-label="Portal workspaces mobile"
+        aria-label={`${role.displayName} navigation mobile`}
         className="flex items-center gap-1 overflow-x-auto border-t border-white/[0.06] px-3 py-1.5 lg:hidden"
       >
-        {WORKSPACES.map((workspace) => {
-          const active = pathname.startsWith(workspace.href);
+        {navItems.map((item, idx) => {
+          const active = idx === 0 && pathname.startsWith(role.workspaceHref);
           return (
             <Link
-              key={workspace.id}
-              href={workspace.href}
+              key={item.id}
+              href={item.id}
               aria-current={active ? "page" : undefined}
               className={`whitespace-nowrap border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] ${
                 active
@@ -193,10 +218,13 @@ export default function PortalHeader({
                   : "border-transparent text-[#64748B]"
               }`}
             >
-              {workspace.tabLabel}
+              {item.label}
             </Link>
           );
         })}
+        <div className="ml-auto shrink-0 xl:hidden">
+          <WorkspaceSwitcher compact />
+        </div>
       </nav>
     </header>
   );

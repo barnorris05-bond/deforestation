@@ -231,3 +231,47 @@ export function downloadAuditReport(report: AuditReport): void {
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export function buildPerClassMetricsCsv(metrics: MetricsSummary): string {
+  const header = [
+    "label",
+    "class_name",
+    "precision",
+    "recall",
+    "f1",
+    "iou",
+    "support",
+    "split",
+    "temperature",
+    "artifact_generated_at",
+  ].join(",");
+  const rows = metrics.per_class.map((row) =>
+    [
+      row.label,
+      `"${row.class_name.replace(/"/g, '""')}"`,
+      row.precision.toFixed(6),
+      row.recall.toFixed(6),
+      row.f1.toFixed(6),
+      row.iou.toFixed(6),
+      row.support,
+      metrics.split,
+      metrics.temperature.toFixed(6),
+      metrics.generated_at,
+    ].join(",")
+  );
+  return [header, ...rows].join("\n");
+}
+
+export function downloadPerClassMetricsCsv(metrics: MetricsSummary): void {
+  if (typeof window === "undefined") return;
+  const csv = buildPerClassMetricsCsv(metrics);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `canopy-gfw-class-metrics-${metrics.split}.csv`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

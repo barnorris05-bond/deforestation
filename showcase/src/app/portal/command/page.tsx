@@ -8,7 +8,6 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { ArrowUpRight, Send, X } from "lucide-react";
 import EmptyState from "@/components/portal/EmptyState";
 import ErrorState from "@/components/portal/ErrorState";
@@ -34,7 +33,9 @@ import {
   formatPercent,
   formatUtcDateTime,
 } from "@/lib/portalData";
+import { hasPermission } from "@/lib/permissions";
 import { useOperationalState } from "@/lib/useOperationalState";
+import { usePortalAuth } from "@/state/portalAuth";
 import {
   describeApiError,
   validateFeatureCollection,
@@ -102,8 +103,13 @@ function statusTone(status: PortalAlert["status"]): "warn" | "ok" | "static" {
   return "warn";
 }
 
+type QueueStatusFilter = "ALL" | "PENDING" | "DISPATCHED" | "VERIFIED";
+type QueueSortKey = "priority" | "confidence" | "loss";
+
 export default function CommandCenterPage() {
   const router = useRouter();
+  const { session, switchRole } = usePortalAuth();
+  const canUpdateAlertStatus = hasPermission(session?.roleId, "update_alert_status");
   const { state, dispatchAlert } = useOperationalState();
 
   const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
@@ -121,6 +127,9 @@ export default function CommandCenterPage() {
   const requestIdRef = useRef(0);
 
   const [quadrantFilter, setQuadrantFilter] = useState<QuadrantFilter>("ALL");
+  const [statusFilter, setStatusFilter] = useState<QueueStatusFilter>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<QueueSortKey>("priority");
   const [selectedSectorId, setSelectedSectorId] = useState<string | null>(null);
   const [dispatchTarget, setDispatchTarget] = useState<QueueItem | null>(null);
   const [officer, setOfficer] = useState("R. Nair");
@@ -226,75 +235,102 @@ export default function CommandCenterPage() {
     const selectedKeys = selectedSector
       ? new Set(selectedSector.featureIds)
       : null;
+    const query = searchQuery.trim().toLowerCase();
 
     const alertItems: QueueItem[] = [];
-    for (const alert of alerts) {
-      if (quadrantFilter !== "ALL" && alert.quadrant !== quadrantFilter) {
-        continue;
+    if (statusFilter === "ALL" || statusFilter === "DISPATCHED" || statusFilter === "VERIFIED") {
+      for (const alert of alerts) {
+        if (quadrantFilter !== "ALL" && alert.quadrant !== quadrantFilter) {
+          continue;
+        }
+        if (statusFilter === "DISPATCHED" && alert.status !== "DISPATCHED") continue;
+        if (statusFilter === "VERIFIED" && alert.status !== "VERIFIED") continue;
+        let featureKey: string | null = null;
+        if (alert.tileId.startsWith("tile-")) {
+          featureKey = alert.tileId.slice(5);
+          if (selectedKeys && !selectedKeys.has(featureKey)) continue;
+        } else if (selectedKeys) {
+          continue;
+        }
+        const sectorLabel = featureKey ? sectorByFeature.get(featureKey) ?? null : null;
+        if (query) {
+          const hay = `${alert.id} ${alert.tileId} ${alert.t1Class} ${alert.t2Class} ${alert.assignedOfficer} ${sectorLabel ?? ""}`.toLowerCase();
+          if (!hay.includes(query)) continue;
+        }
+        alertItems.push({
+          kind: "alert",
+          key: `alert-${alert.id}`,
+          alert,
+          tileId: alert.tileId,
+          sectorLabel,
+        });
       }
-      let featureKey: string | null = null;
-      if (alert.tileId.startsWith("tile-")) {
-        featureKey = alert.tileId.slice(5);
-        if (selectedKeys && !selectedKeys.has(featureKey)) continue;
-      } else if (selectedKeys) {
-        continue;
-      }
-      alertItems.push({
-        kind: "alert",
-        key: `alert-${alert.id}`,
-        alert,
-        tileId: alert.tileId,
-        sectorLabel: featureKey ? sectorByFeature.get(featureKey) ?? null : null,
-      });
+      alertItems.sort(
+        (a, b) =>
+          new Date(b.kind === "alert" ? b.alert.timestamp : 0).getTime() -
+          new Date(a.kind === "alert" ? a.alert.timestamp : 0).getTime()
+      );
     }
-    alertItems.sort(
-      (a, b) =>
-        new Date(b.kind === "alert" ? b.alert.timestamp : 0).getTime() -
-        new Date(a.kind === "alert" ? a.alert.timestamp : 0).getTime()
-    );
 
     const featureItems: QueueItem[] = [];
-    for (const feature of collection.features) {
-      if (!feature || !feature.properties) continue;
-      const props = feature.properties;
-      if (props.gap_quadrant === "Q4") continue;
-      const featureKey = getFeatureKey(feature);
-      const tileId = `tile-${featureKey}`;
-      if (dispatchedTileIds.has(tileId)) continue;
-      if (selectedKeys && !selectedKeys.has(featureKey)) continue;
-      if (
-        quadrantFilter !== "ALL" &&
-        props.gap_quadrant !== quadrantFilter
-      ) {
-        continue;
+    if (statusFilter === "ALL" || statusFilter === "PENDING") {
+      for (const feature of collection.features) {
+        if (!feature || !feature.properties) continue;
+        const props = feature.properties;
+        if (props.gap_quadrant === "Q4") continue;
+        const featureKey = getFeatureKey(feature);
+        const tileId = `tile-${featureKey}`;
+        if (dispatchedTileIds.has(tileId)) continue;
+        if (selectedKeys && !selectedKeys.has(featureKey)) continue;
+        if (
+          quadrantFilter !== "ALL" &&
+          props.gap_quadrant !== quadrantFilter
+        ) {
+          continue;
+        }
+        const sectorLabel = sectorByFeature.get(featureKey) ?? null;
+        if (query) {
+          const previewId = makeAlertId(tileId, props.gap_quadrant);
+          const hay = `${previewId} ${tileId} ${props.class_T1} ${props.class_T2} ${props.gap_quadrant} ${sectorLabel ?? ""}`.toLowerCase();
+          if (!hay.includes(query)) continue;
+        }
+        featureItems.push({
+          kind: "feature",
+          key: `feature-${featureKey}`,
+          feature,
+          featureKey,
+          tileId,
+          sectorLabel,
+        });
       }
-      featureItems.push({
-        kind: "feature",
-        key: `feature-${featureKey}`,
-        feature,
-        featureKey,
-        tileId,
-        sectorLabel: sectorByFeature.get(featureKey) ?? null,
+      featureItems.sort((a, b) => {
+        if (a.kind !== "feature" || b.kind !== "feature") return 0;
+        if (sortBy === "loss") {
+          return b.feature.properties.gfw_loss_frac - a.feature.properties.gfw_loss_frac;
+        }
+        if (sortBy === "confidence") {
+          return b.feature.properties.conf_T2 - a.feature.properties.conf_T2;
+        }
+        const priority =
+          QUADRANT_PRIORITY[a.feature.properties.gap_quadrant] -
+          QUADRANT_PRIORITY[b.feature.properties.gap_quadrant];
+        if (priority !== 0) return priority;
+        return (
+          b.feature.properties.conf_T2 - a.feature.properties.conf_T2
+        );
       });
     }
-    featureItems.sort((a, b) => {
-      if (a.kind !== "feature" || b.kind !== "feature") return 0;
-      const priority =
-        QUADRANT_PRIORITY[a.feature.properties.gap_quadrant] -
-        QUADRANT_PRIORITY[b.feature.properties.gap_quadrant];
-      if (priority !== 0) return priority;
-      return (
-        b.feature.properties.conf_T2 - a.feature.properties.conf_T2
-      );
-    });
 
     return [...alertItems, ...featureItems];
   }, [
     collection,
     quadrantFilter,
+    searchQuery,
     sectorByFeature,
     selectedSector,
+    sortBy,
     state.dispatchedAlerts,
+    statusFilter,
   ]);
 
   const auditEntries = useMemo<AuditEntry[]>(() => {
@@ -391,6 +427,10 @@ export default function CommandCenterPage() {
   };
 
   const handleConfirmDispatch = () => {
+    if (!canUpdateAlertStatus) {
+      setDispatchError("Your active role lacks update_alert_status permission.");
+      return;
+    }
     if (!dispatchTarget || dispatchTarget.kind !== "feature") return;
     const props = dispatchTarget.feature.properties;
     const alertId = makeAlertId(dispatchTarget.tileId, props.gap_quadrant);
@@ -434,10 +474,14 @@ export default function CommandCenterPage() {
 
   const activeFilters: string[] = [];
   if (quadrantFilter !== "ALL") activeFilters.push(`Quadrant ${quadrantFilter}`);
+  if (statusFilter !== "ALL") activeFilters.push(`Status ${statusFilter}`);
   if (selectedSector) activeFilters.push(`Sector ${selectedSector.label}`);
+  if (searchQuery.trim()) activeFilters.push(`Search "${searchQuery.trim()}"`);
 
   const clearFilters = () => {
     setQuadrantFilter("ALL");
+    setStatusFilter("ALL");
+    setSearchQuery("");
     setSelectedSectorId(null);
   };
 
@@ -691,6 +735,50 @@ export default function CommandCenterPage() {
                 </p>
               )}
 
+              <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+                <label className="block">
+                  <span className="sr-only">Search queue by tile, alert ID, or class</span>
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Search tile ID, alert ID, class, officer..."
+                    className="portal-field"
+                  />
+                </label>
+                <label className="block">
+                  <span className="sr-only">Filter queue by alert status</span>
+                  <select
+                    value={statusFilter}
+                    onChange={(event) =>
+                      setStatusFilter(event.target.value as QueueStatusFilter)
+                    }
+                    aria-label="Filter queue by status"
+                    className="portal-field"
+                  >
+                    <option value="ALL">Status: All</option>
+                    <option value="PENDING">Pending Dispatch</option>
+                    <option value="DISPATCHED">Dispatched</option>
+                    <option value="VERIFIED">Verified</option>
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="sr-only">Sort unescalated tiles</span>
+                  <select
+                    value={sortBy}
+                    onChange={(event) =>
+                      setSortBy(event.target.value as QueueSortKey)
+                    }
+                    aria-label="Sort queue items"
+                    className="portal-field"
+                  >
+                    <option value="priority">Sort: Quadrant priority</option>
+                    <option value="confidence">Sort: T2 confidence</option>
+                    <option value="loss">Sort: Hansen loss frac</option>
+                  </select>
+                </label>
+              </div>
+
               {queue.length === 0 ? (
                 <div className="mt-4">
                   <EmptyState
@@ -841,19 +929,22 @@ export default function CommandCenterPage() {
                         <div className="mt-3 flex flex-wrap items-center gap-2">
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
+                              switchRole("analyst");
                               router.push(
                                 `/portal/analyst?tile=${encodeURIComponent(item.tileId)}`
-                              )
-                            }
+                              );
+                            }}
+                            title="Switches demo session to Remote Sensing Analyst to inspect this tile in the Lab"
                             className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                           >
-                            Inspect in Analyst Lab
+                            Demo switch → Analyst Lab
                             <ArrowUpRight className="h-3 w-3" />
                           </button>
                           <button
                             type="button"
                             onClick={() => openDispatch(item)}
+                            disabled={!isAlert && !canUpdateAlertStatus}
                             className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                           >
                             {isAlert
@@ -976,13 +1067,19 @@ export default function CommandCenterPage() {
               >
                 Close
               </button>
-              <Link
-                href={`/portal/ranger?alert=${encodeURIComponent(dispatchTarget.alert.id)}`}
+              <button
+                type="button"
+                onClick={() => {
+                  switchRole("ranger");
+                  router.push(
+                    `/portal/ranger?alert=${encodeURIComponent(dispatchTarget.alert.id)}`
+                  );
+                }}
                 className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
               >
-                Open Field Verification
+                Demo switch → Field Verification
                 <ArrowUpRight className="h-3 w-3" />
-              </Link>
+              </button>
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">

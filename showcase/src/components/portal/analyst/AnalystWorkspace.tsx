@@ -43,7 +43,9 @@ import {
   QUADRANT_META,
   formatPercent,
 } from "@/lib/portalData";
+import { hasPermission } from "@/lib/permissions";
 import { useOperationalState } from "@/lib/useOperationalState";
+import { usePortalAuth } from "@/state/portalAuth";
 import {
   describeApiError,
   validateBiTemporalPrediction,
@@ -187,6 +189,8 @@ export default function AnalystWorkspace({
 }: {
   initialTileId: string | null;
 }) {
+  const { session } = usePortalAuth();
+  const canRunPredictions = hasPermission(session?.roleId, "run_predictions");
   const { state, dispatchAlert } = useOperationalState();
 
   const [samplesPayload, setSamplesPayload] =
@@ -547,6 +551,10 @@ export default function AnalystWorkspace({
 
   const handlePredict = async () => {
     if (predicting) return;
+    if (!canRunPredictions) {
+      setUploadError("Your active role lacks run_predictions permission.");
+      return;
+    }
     const single = uploadKind === "single";
     if (single && !singleFile) {
       setUploadError("Choose a PNG or JPEG patch first.");
@@ -1065,6 +1073,7 @@ export default function AnalystWorkspace({
         <aside className="min-w-0 space-y-4 xl:col-span-3">
           <section className="portal-panel p-4">
             <SectionHeader
+              id="patch-selection-heading"
               kicker="SAMPLE QUEUE"
               title="Grad-CAM samples"
               description="Five real EuroSAT test patches with precomputed Grad-CAM from layer4[-1].conv3."
@@ -1483,11 +1492,11 @@ export default function AnalystWorkspace({
 
       <div className="grid gap-4 xl:grid-cols-12">
         <section
-          aria-labelledby="upload-heading"
+          aria-labelledby="inference-heading"
           className="portal-panel min-w-0 p-4 xl:col-span-6"
         >
           <SectionHeader
-            id="upload-heading"
+            id="inference-heading"
             kicker="INFERENCE INPUT"
             title="Satellite patch upload"
             description={`Send a single patch as "file" or a pair as "t1_file" and "t2_file" to POST /api/v1/predict. Client accepts PNG, JPG and JPEG only, with a 4 MB total limit.`}

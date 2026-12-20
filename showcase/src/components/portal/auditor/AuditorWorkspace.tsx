@@ -27,7 +27,10 @@ import { getJson } from "@/lib/apiClient";
 import {
   buildAuditReport,
   downloadAuditReport,
+  downloadPerClassMetricsCsv,
 } from "@/lib/exportAudit";
+import { hasPermission } from "@/lib/permissions";
+import { usePortalAuth } from "@/state/portalAuth";
 import {
   formatNumber,
   formatPercent,
@@ -71,6 +74,8 @@ interface ToastMessage {
 }
 
 export default function AuditorWorkspace() {
+  const { session } = usePortalAuth();
+  const canExport = hasPermission(session?.roleId, "export_reports");
   const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
   const [gap, setGap] = useState<GapSummary | null>(null);
   const [integrity, setIntegrity] = useState<IntegritySummary | null>(null);
@@ -246,7 +251,7 @@ export default function AuditorWorkspace() {
     : [];
 
   const handleExport = () => {
-    if (!metrics) return;
+    if (!metrics || !canExport) return;
     try {
       const report = buildAuditReport({ metrics, gap, integrity });
       downloadAuditReport(report);
@@ -260,6 +265,22 @@ export default function AuditorWorkspace() {
       setToast({
         tone: "warn",
         text: "The audit report could not be generated in this browser. No file was downloaded.",
+      });
+    }
+  };
+
+  const handleExportCsv = () => {
+    if (!metrics || !canExport) return;
+    try {
+      downloadPerClassMetricsCsv(metrics);
+      setToast({
+        tone: "ok",
+        text: `Per-class EuroSAT ${metrics.split} CSV (${metrics.per_class.length} classes) downloaded.`,
+      });
+    } catch {
+      setToast({
+        tone: "warn",
+        text: "The CSV export could not be generated in this browser.",
       });
     }
   };
@@ -673,15 +694,26 @@ export default function AuditorWorkspace() {
                   8 documented limitations
                 </li>
               </ul>
-              <button
-                type="button"
-                onClick={handleExport}
-                disabled={!metrics}
-                className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Export audit report JSON
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleExportCsv}
+                  disabled={!metrics || !canExport}
+                  className="portal-btn-secondary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Export per-class CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExport}
+                  disabled={!metrics || !canExport}
+                  className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Export audit report JSON
+                </button>
+              </div>
             </div>
             <p className="mt-2.5 font-mono text-[8px] leading-relaxed text-[#64748B]">
               The export records the loaded values with their artifact

@@ -33,6 +33,14 @@ export default function TextScramble({
     if (prevTriggerRef.current) return;
     prevTriggerRef.current = true;
 
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      el.textContent = text;
+      return;
+    }
+
     let rafId = 0;
     const startTime = performance.now();
     const length = text.length;

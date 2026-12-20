@@ -242,3 +242,47 @@ Not run yet: it needs the Sentinel-2 T1/T2 and Hansen GeoTIFFs from Earth Engine
 your Google Cloud project. See section 5 for the export and section 6 for the inference command.
 For the record, the local host has no Earth Engine credentials, so only the export plan
 (`--dry-run`) and a synthetic-AOI dry run of the inference path were executed.
+
+---
+
+## 11. CANOPY // GFW Web Showcase, FastAPI Backend & Role Portal (`showcase/` & `backend/`)
+
+### Frontend & Backend Setup
+
+```bash
+# Terminal 1 — FastAPI backend (optional when running Next.js standalone artifact routes)
+./.venv/Scripts/python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Next.js 14 showcase & portal
+cd showcase
+npm install
+npm run dev
+```
+
+### Environment Variables (`showcase/.env.example`)
+
+- `NEXT_PUBLIC_API_URL`: Optional FastAPI base URL (leave blank to serve precomputed artifacts + fallback routes via Next.js `/api/*` routes).
+- `GEE_PROJECT_ID`: Optional Google Earth Engine Cloud Project ID for live GEE export scripts.
+- `ALLOWED_ORIGINS`: Comma-separated CORS origins for FastAPI (`http://localhost:3000,http://127.0.0.1:3000`).
+
+### API Contracts
+
+- `GET /api/health` — Returns runtime mode (`onnx`, `pytorch`, `artifacts_only`, or `vercel_standalone_artifacts`), calibration temperature (`0.5794`), and artifact timestamps.
+- `GET /api/v1/metrics` — Returns EuroSAT test evaluation metrics (`metrics_summary.json`), 10×10 confusion matrix, and calibration figures.
+- `GET /api/v1/gap-analysis?quadrant=Q1|Q2|Q3|Q4` — Returns Q1–Q4 summary counts, McNemar test, Moran's I, 10×10 transition matrix, and sample GeoJSON (`quadrants_sample.geojson`).
+- `POST /api/v1/predict` (Next.js proxy) / `POST /api/v1/predict/patch` & `POST /api/v1/predict/bitemporal` (FastAPI) — Accepts `multipart/form-data` (`file` or `t1_file` + `t2_file`).
+
+### Role & Permission Model (`showcase/src/lib/permissions.ts`)
+
+1. **Forest Command (`/portal/command`)** — `view_dashboards`, `view_research_metrics`, `update_alert_status`, `access_admin_controls`.
+2. **Remote Sensing Analyst (`/portal/analyst`)** — `view_dashboards`, `view_research_metrics`, `run_predictions`, `update_alert_status`.
+3. **Field Conservation Officer (`/portal/ranger`)** — `view_dashboards`, `create_observations`, `verify_alerts`, `update_alert_status`.
+4. **ML & Calibration Auditor (`/portal/auditor`)** — `view_dashboards`, `view_research_metrics`, `view_audit_data`, `export_reports`.
+
+### Known Limitations
+
+- **Demonstration Authentication & RBAC:** `/login` and `PortalShell` use browser `localStorage` (`canopy_portal_session`) for demonstration role switching and client-side route enforcement. This is not production security or server-side authorization.
+- **Browser-Local Operational Persistence:** Dispatched alerts and field verification verdicts persist in browser `localStorage` (`canopy_portal_operational_v1`) only and do not write to a multi-user backend database.
+- **Sample Geospatial Coverage:** `quadrants_sample.geojson` contains 225 sample tiles (15×15 grid) without per-tile NDVI delta or named sub-basin labels.
+- **Calibration Curve Granularity:** `metrics_summary.json` provides aggregate ECE before (`0.0961`) and after (`0.0055`) at `T = 0.5794`, not per-bin reliability diagram coordinates.
+- **Standalone Fallback Predictions:** When `NEXT_PUBLIC_API_URL` is unset, Next.js `/api/v1/predict` returns deterministic fallback payloads flagged `is_demo_fallback: true` rather than executing PyTorch/ONNX inference.

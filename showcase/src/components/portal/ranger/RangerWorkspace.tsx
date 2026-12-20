@@ -31,7 +31,9 @@ import {
   formatPercent,
   formatUtcDateTime,
 } from "@/lib/portalData";
+import { hasPermission } from "@/lib/permissions";
 import { useOperationalState } from "@/lib/useOperationalState";
+import { usePortalAuth } from "@/state/portalAuth";
 import {
   describeApiError,
   validateFeatureCollection,
@@ -172,6 +174,8 @@ export default function RangerWorkspace({
 }: {
   initialAlertId: string | null;
 }) {
+  const { session } = usePortalAuth();
+  const canVerifyAlerts = hasPermission(session?.roleId, "verify_alerts");
   const { state, submitFieldVerdict } = useOperationalState();
   const alerts = state.dispatchedAlerts;
 
@@ -346,6 +350,10 @@ export default function RangerWorkspace({
     event.preventDefault();
     if (!selectedAlert) return;
     setFormError(null);
+    if (!canVerifyAlerts) {
+      setFormError("Your active role lacks verify_alerts permission.");
+      return;
+    }
     if (selectedAlert.status === "VERIFIED") {
       setFormError(
         "This alert already has a recorded field verification. It is read-only."
@@ -438,6 +446,7 @@ export default function RangerWorkspace({
 
           <section className="portal-panel p-4">
             <SectionHeader
+              id="inbox-heading"
               kicker="ALERT INBOX"
               title="Dispatched alerts"
               description="Newest first. Select an alert to focus the map and open its verification record."
@@ -569,6 +578,7 @@ export default function RangerWorkspace({
         <div className="min-w-0 space-y-4 xl:col-span-9">
           <section className="portal-panel min-w-0 p-4">
             <SectionHeader
+              id="spatial-viewport-heading"
               kicker="SPATIAL VIEWPORT"
               title="Tile grid and alert positions"
               description="Native SVG coordinate viewport of the 15×15 sample tile grid. Click a tile polygon or an alert marker to inspect it. Filter by quadrant and zoom up to 6×."
@@ -620,6 +630,7 @@ export default function RangerWorkspace({
 
           <section className="portal-panel min-w-0 p-4">
             <SectionHeader
+              id="verification-record-heading"
               kicker="VERIFICATION RECORD"
               title={
                 selectedAlert

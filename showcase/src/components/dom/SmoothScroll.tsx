@@ -50,19 +50,45 @@ export default function SmoothScroll() {
       (navigator.hardwareConcurrency <= 4 || window.innerWidth < 768);
     sceneStore.isLowPower = isLowCore;
 
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    sceneStore.prefersReducedMotion = reducedQuery.matches;
-    const handleReducedChange = (ev: MediaQueryListEvent) => {
-      sceneStore.prefersReducedMotion = ev.matches;
-    };
-    reducedQuery.addEventListener("change", handleReducedChange);
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sceneStore.prefersReducedMotion = reducedMotion;
+
+    if (reducedMotion) {
+      const handleNativeScroll = () => {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const p = clamp(window.scrollY / maxScroll, 0, 1);
+        sceneStore.scrollProgress = p;
+        sceneStore.scrollVelocity = 0;
+        sceneStore.activeSection = computeActiveSection(p);
+        ScrollTrigger.update();
+      };
+      const handlePointerMove = (e: PointerEvent) => {
+        const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        const ny = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+        sceneStore.pointer.x = clamp(nx, -1, 1);
+        sceneStore.pointer.y = clamp(ny, -1, 1);
+      };
+      handleNativeScroll();
+      window.addEventListener("scroll", handleNativeScroll, { passive: true });
+      window.addEventListener("resize", handleNativeScroll);
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", handleNativeScroll);
+        window.removeEventListener("resize", handleNativeScroll);
+        window.removeEventListener("pointermove", handlePointerMove);
+      };
+    }
 
     const lenis = new Lenis({
-      duration: reducedQuery.matches ? 0.01 : 1.25,
-      lerp: reducedQuery.matches ? 1 : 0.1,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
-      smoothWheel: !reducedQuery.matches,
+      smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
     });
@@ -100,7 +126,6 @@ export default function SmoothScroll() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     return () => {
-      reducedQuery.removeEventListener("change", handleReducedChange);
       window.removeEventListener("pointermove", handlePointerMove);
       gsap.ticker.remove(tickerCallback);
       lenis.off("scroll", handleLenisScroll);
