@@ -81,7 +81,7 @@ export default function PortalHeader({
           />
           <span className="leading-none">
             <span className="block font-mono text-[11px] font-bold tracking-[0.16em] text-[#F0FDF4]">
-              CANOPY <span className="text-[#10B981]">//</span> GFW
+              CANOPY <span className="text-[#10B981]">{"//"}</span> GFW
             </span>
             <span className="mt-1 hidden font-mono text-[8px] font-medium tracking-[0.14em] text-[#64748B] lg:block">
               OPERATIONAL INTELLIGENCE CLOUD

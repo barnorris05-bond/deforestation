@@ -106,3 +106,32 @@ export function postFormData<T>(
 ): Promise<T> {
   return requestJson<T>(url, { method: "POST", body: formData }, options);
 }
+
+// --- App-platform client (blueprint section 30.1) ---
+
+export class ClientError extends Error {
+  constructor(public status: number, public code: string, message: string, public requestId?: string, public details?: unknown) {
+    super(message);
+    this.name = "ClientError";
+  }
+}
+
+export interface Envelope<T> { data: T; meta?: { nextCursor: string | null } }
+
+interface ErrorEnvelope { ok: false; error?: { code?: string; message?: string; requestId?: string; details?: unknown } }
+
+export async function api<T>(path: string, init: { method?: string; json?: unknown; signal?: AbortSignal } = {}): Promise<Envelope<T>> {
+  const res = await fetch(`/api/${path}`, {
+    method: init.method ?? "GET",
+    signal: init.signal,
+    headers: { "x-bp-csrf": "1", ...(init.json === undefined ? {} : { "content-type": "application/json" }) },
+    body: init.json === undefined ? undefined : JSON.stringify(init.json),
+  });
+  const body = (await res.json().catch(() => null)) as (Envelope<T> & { ok: true }) | ErrorEnvelope | null;
+  if (res.status === 401) window.location.assign("/login");
+  if (!res.ok || !body || !("ok" in body) || body.ok !== true) {
+    const failure = body && "error" in body ? body.error : undefined;
+    throw new ClientError(res.status, failure?.code ?? "NETWORK", failure?.message ?? "Request failed", failure?.requestId, failure?.details);
+  }
+  return { data: body.data, meta: body.meta };
+}

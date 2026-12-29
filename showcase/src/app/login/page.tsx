@@ -1,34 +1,40 @@
-import type { Metadata } from "next";
-import LoginGateway from "@/components/portal/LoginGateway";
-import { normalizeRoleId } from "@/lib/portalData";
+"use client";
+import React, { useState } from "react";
 
-export const metadata: Metadata = {
-  title: "Role Gateway — CANOPY // GFW",
-  description:
-    "Enter the CANOPY // GFW demonstration workspace as Forest Command, Remote Sensing Analyst, Field Ranger or Calibration Auditor.",
-};
+export default function LoginPage() {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-interface LoginPageProps {
-  searchParams?: {
-    role?: string | string[];
-    next?: string | string[];
-  };
-}
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const form = new FormData(e.currentTarget);
+    const res = await fetch("/api/auth/session", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-bp-csrf": "1" },
+      body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
+    });
+    if (res.ok) window.location.assign("/app");
+    else {
+      const json = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+      setError(json?.error?.message ?? "Sign in failed");
+      setBusy(false);
+    }
+  }
 
-function firstParam(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-function safeNextPath(value: string | undefined): string | null {
-  if (!value) return null;
-  if (!value.startsWith("/portal/")) return null;
-  if (value.startsWith("//")) return null;
-  return value;
-}
-
-export default function LoginPage({ searchParams }: LoginPageProps) {
-  const rawRole = firstParam(searchParams?.role);
-  const initialRole = normalizeRoleId(rawRole);
-  const nextPath = safeNextPath(firstParam(searchParams?.next));
-  return <LoginGateway initialRole={initialRole} nextPath={nextPath} />;
+  const field = "h-11 w-full rounded-md border border-white/20 bg-transparent px-3";
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-[#030605] p-4 text-white">
+      <form onSubmit={submit} method="post" className="w-full max-w-sm space-y-4">
+        <h1 className="text-xl font-semibold">Open portal</h1>
+        <label className="block text-sm">Email<input name="email" type="email" autoComplete="username" required className={field} /></label>
+        <label className="block text-sm">Password<input name="password" type="password" autoComplete="current-password" required className={field} /></label>
+        {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+        <button disabled={busy} className="h-11 w-full rounded-md bg-[#00ff88] font-medium text-black disabled:opacity-50">
+          {busy ? "Signing in" : "Sign in"}
+        </button>
+      </form>
+    </main>
+  );
 }

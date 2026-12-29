@@ -5,13 +5,13 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   BarChart3,
-  LogIn,
   LogOut,
   Menu,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react";
+import { EnterWorkspaceLink } from "@/components/transition/EnterWorkspaceLink";
 import CanopyEmblem from "@/components/portal/CanopyEmblem";
 import WorkspaceSwitcher from "@/components/portal/WorkspaceSwitcher";
 import { RESEARCH_METRICS } from "@/data/researchMetrics";
@@ -121,7 +121,7 @@ export default function HudNavbar() {
           />
           <span className="leading-none">
             <span className="block font-mono text-[10px] font-bold tracking-[0.14em] text-[#F0FDF4] sm:text-[11px] sm:tracking-[0.16em]">
-              CANOPY <span className="text-[#10B981]">//</span> GFW
+              CANOPY <span className="text-[#10B981]">{"//"}</span> GFW
             </span>
             <span className="mt-1 hidden font-mono text-[7.5px] font-medium tracking-[0.13em] text-[#64748B] lg:block">
               OPERATIONAL INTELLIGENCE CLOUD
@@ -214,15 +214,14 @@ export default function HudNavbar() {
               </button>
             </>
           ) : (
-            <Link
-              href="/login"
-              onMouseEnter={() => soundEngine.playTick(1350)}
-              aria-label="Open the CANOPY GFW role gateway"
+            <EnterWorkspaceLink
+              theme="orbital"
+              ariaLabel="Open workspace"
               className="hud-glass inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#F0FDF4] transition-all hover:border-[#10B981]/50 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             >
-              <LogIn className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
-              <span>PORTAL</span>
-            </Link>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+              <span>OPEN WORKSPACE</span>
+            </EnterWorkspaceLink>
           )}
 
           <a
@@ -299,14 +298,14 @@ export default function HudNavbar() {
                 </button>
               </>
             ) : (
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
+              <EnterWorkspaceLink
+                theme="orbital"
+                ariaLabel="Open workspace"
                 className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
               >
-                <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-                Open portal gateway
-              </Link>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                Open workspace
+              </EnterWorkspaceLink>
             )}
             <button
               type="button"

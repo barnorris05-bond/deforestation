@@ -5,6 +5,7 @@ import HudNavbar from "@/components/dom/HudNavbar";
 import HudChrome from "@/components/dom/HudChrome";
 import ScrollSections from "@/components/dom/ScrollSections";
 import InteractiveGapModal from "@/components/dom/InteractiveGapModal";
+import { LandingTeardown } from "@/components/transition/LandingTeardown";
 
 const SceneCanvas = dynamic(() => import("@/components/canvas/SceneCanvas"), {
   ssr: false,
@@ -20,6 +21,7 @@ export default function HomePage() {
       <HudChrome />
       <ScrollSections />
       <InteractiveGapModal />
+      <LandingTeardown />
     </main>
   );
 }

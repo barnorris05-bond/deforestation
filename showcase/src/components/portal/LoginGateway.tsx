@@ -344,7 +344,7 @@ export default function LoginGateway({
           <div className="flex items-center gap-2">
             <CanopyEmblem size={26} className="text-[#10B981]" />
             <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#D1FAE5]">
-              CANOPY <span className="text-[#10B981]">//</span> GFW
+              CANOPY <span className="text-[#10B981]">{"//"}</span> GFW
             </span>
             <StatusBadge tone="demo" className="ml-1">
               Demo gateway

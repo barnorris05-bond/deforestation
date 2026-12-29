@@ -7,3 +7,9 @@ dist/
 next-env.d.ts
 
 .vercel
+.env
+.env.local
+.storage/
+.pgdata/
+test-results/
+playwright-report/

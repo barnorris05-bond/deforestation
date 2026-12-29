@@ -1,0 +1,375 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  admin
+  builder
+  analyst
+  viewer
+}
+
+enum ProjectStatus {
+  discovery
+  build
+  verify
+  shipped
+}
+
+enum RunStatus {
+  queued
+  running
+  succeeded
+  failed
+  cancelled
+  paused_budget
+}
+
+enum AlertStatus {
+  open
+  acknowledged
+  snoozed
+  resolved
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+}
+
+model Workspace {
+  id            String   @id @default(cuid())
+  name          String
+  spendLimitUsd Decimal  @default(100) @db.Decimal(12, 4)
+  budgets       Json     @default("{\"appJsKb\":220,\"landingJsKb\":450,\"mediaMb\":4,\"lcpMs\":2500,\"cls\":0.1}")
+  policies      Json     @default("{\"sessionHours\":8,\"ipAllowlist\":[]}")
+  createdAt     DateTime @default(now())
+
+  memberships Membership[]
+  invites     Invite[]
+  projects    Project[]
+  runs        AgentSkillRun[]
+  configs     PipelineConfig[]
+  signals     Signal[]
+  snapshots   Snapshot[]
+  exports     ExportJob[]
+  assets      Asset[]
+  reports     BudgetReport[]
+  apiKeys     ApiKey[]
+  connections McpConnection[]
+  rules       AlertRule[]
+  alerts      Alert[]
+  breakers    Breaker[]
+  events      Event[]
+  auditLogs   AuditLog[]
+  deliveries  WebhookDelivery[]
+}
+
+model Membership {
+  id           String    @id @default(cuid())
+  userId       String
+  workspaceId  String
+  role         Role
+  pins         String[]  @default([])
+  lastActiveAt DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId, role])
+}
+
+model Invite {
+  id          String    @id @default(cuid())
+  workspaceId String
+  email       String
+  role        Role
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, email])
+}
+
+model Project {
+  id          String             @id @default(cuid())
+  workspaceId String
+  name        String
+  status      ProjectStatus      @default(discovery)
+  mode        Int                @default(4)
+  theme       String             @default("orbital")
+  version     Int                @default(1)
+  ownerId     String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tabConfigs  ProjectTabConfig[]
+  blueprints  BlueprintVersion[]
+
+  @@index([workspaceId, status, updatedAt])
+}
+
+model ProjectTabConfig {
+  id        String   @id @default(cuid())
+  projectId String
+  tab       String
+  sub       String
+  config    Json
+  version   Int      @default(1)
+  updatedAt DateTime @updatedAt
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, tab, sub])
+}
+
+model BlueprintVersion {
+  id        String   @id @default(cuid())
+  projectId String
+  semver    String
+  markdown  String
+  sha256    String
+  authorId  String
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, semver])
+  @@index([projectId, createdAt])
+}
+
+model AgentSkillRun {
+  id          String    @id @default(cuid())
+  workspaceId String
+  skillSlug   String
+  status      RunStatus @default(queued)
+  input       Json
+  stages      Json      @default("[]")
+  costUsd     Decimal   @default(0) @db.Decimal(12, 4)
+  maxCostUsd  Decimal   @default(5) @db.Decimal(12, 4)
+  error       String?
+  createdById String
+  createdAt   DateTime  @default(now())
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model PipelineConfig {
+  id          String    @id @default(cuid())
+  workspaceId String
+  version     Int
+  config      Json
+  authorId    String
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, version])
+}
+
+model Signal {
+  id          String    @id @default(cuid())
+  workspaceId String
+  account     String
+  type        String
+  tier        Int
+  firstParty  Boolean   @default(false)
+  signalDate  DateTime
+  sourceUrl   String
+  icpReason   String
+  assigneeId  String?
+  dismissedAt DateTime?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, account, type, sourceUrl])
+  @@index([workspaceId, tier, signalDate])
+  @@index([workspaceId, account, signalDate])
+}
+
+model Snapshot {
+  id          String    @id @default(cuid())
+  workspaceId String
+  source      String
+  hash        String
+  items       Json
+  takenAt     DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, source, takenAt])
+}
+
+model ExportJob {
+  id          String    @id @default(cuid())
+  workspaceId String
+  dataset     String
+  format      String
+  rows        Int
+  storageKey  String
+  createdById String
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+}
+
+model Asset {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  kind        String
+  mime        String
+  bytes       Int
+  storageKey  String    @unique
+  posterId    String?
+  meta        Json      @default("{}")
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, kind, createdAt])
+}
+
+model BudgetReport {
+  id          String    @id @default(cuid())
+  workspaceId String
+  commit      String
+  route       String
+  firstLoadKb Float
+  mediaMb     Float
+  lcpMs       Int
+  cls         Float
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, route, createdAt])
+}
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  prefix      String
+  hash        String    @unique
+  scopes      String[]
+  createdById String
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, revokedAt])
+}
+
+model McpConnection {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  provider     String
+  baseUrl      String
+  secretCipher String
+  status       String    @default("untested")
+  testedAt     DateTime?
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider])
+}
+
+model AlertRule {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  metric      String
+  threshold   Float
+  severity    String
+  slaMinutes  Int
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  alerts      Alert[]
+
+  @@index([workspaceId])
+}
+
+model Alert {
+  id          String      @id @default(cuid())
+  workspaceId String
+  ruleId      String?
+  title       String
+  severity    String
+  status      AlertStatus @default(open)
+  assigneeId  String?
+  openedAt    DateTime    @default(now())
+  slaDueAt    DateTime
+  snoozedTo   DateTime?
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  rule        AlertRule?  @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, status, slaDueAt])
+}
+
+model Breaker {
+  id          String    @id @default(cuid())
+  workspaceId String
+  metric      String
+  threshold   Float
+  tripped     Boolean   @default(false)
+  trippedAt   DateTime?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, metric])
+}
+
+model Event {
+  id          BigInt    @id @default(autoincrement())
+  workspaceId String
+  channel     String
+  type        String
+  payload     Json
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, channel, id])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  workspaceId String
+  actorId     String
+  action      String
+  target      String
+  diff        Json      @default("{}")
+  ip          String
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, actorId, createdAt])
+}
+
+model WebhookDelivery {
+  id          String    @id
+  workspaceId String
+  source      String
+  receivedAt  DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([receivedAt])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}

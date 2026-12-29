@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Syne } from "next/font/google";
 import { PortalAuthProvider } from "@/state/portalAuth";
+import { TransitionCurtain } from "@/components/transition/TransitionCurtain";
 import "./globals.css";
 
 const syne = Syne({
@@ -42,6 +43,7 @@ export default function RootLayout({
     <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-[#040807] font-mono text-[#F0FDF4] antialiased selection:bg-[#10B981]/30 selection:text-[#34D399]">
         <PortalAuthProvider>{children}</PortalAuthProvider>
+        <TransitionCurtain />
       </body>
     </html>
   );
