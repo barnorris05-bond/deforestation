@@ -68,13 +68,13 @@ const _capDummy = new THREE.Object3D();
 const _colColor = new THREE.Color();
 const _capColor = new THREE.Color();
 
-const _slateBase = new THREE.Color("#0A1411");
-const _slateMuted = new THREE.Color("#040807");
+const _slateBase = new THREE.Color("#161D21");
+const _slateMuted = new THREE.Color("#0F1417");
 
-const _hdrQ1 = new THREE.Color(3.6, 0.35, 0.52); // #F43F5E Consensus Loss
-const _hdrQ2 = new THREE.Color(4.0, 0.30, 0.55); // #F43F5E Unreported Frontier
-const _hdrQ3 = new THREE.Color(3.2, 1.75, 0.18); // #F59E0B Spectral Amber
-const _hdrQ4 = new THREE.Color(0.18, 2.2, 1.25); // #10B981 Stable Canopy
+const _hdrQ1 = new THREE.Color(3.2, 1.60, 1.15); // #D46A4C Consensus Loss
+const _hdrQ2 = new THREE.Color(3.5, 1.70, 1.20); // #D46A4C Unreported Frontier
+const _hdrQ3 = new THREE.Color(2.9, 2.20, 1.00); // #D4A359 Dry-Soil Ochre
+const _hdrQ4 = new THREE.Color(0.55, 1.40, 0.90); // #7DA88B Stable Lichen Canopy
 
 function getSectorHdr(q: QuadrantId, out: THREE.Color): THREE.Color {
   if (q === "Q1") return out.copy(_hdrQ1);
@@ -100,7 +100,7 @@ export default function GapAuditOverlook({
   const colMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#ffffff",
+        color: "#e6eae8",
         roughness: 0.45,
         metalness: 0.65,
       }),
@@ -110,7 +110,7 @@ export default function GapAuditOverlook({
   const capMat = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#ffffff",
+        color: "#e6eae8",
         toneMapped: false,
       }),
     []
@@ -119,7 +119,7 @@ export default function GapAuditOverlook({
   const ringMat = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#38BDF8",
+        color: "#7DA88B",
         transparent: true,
         opacity: 0.32,
         side: THREE.DoubleSide,

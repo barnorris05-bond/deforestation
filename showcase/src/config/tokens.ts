@@ -1,4 +1,4 @@
 export const TOKENS = {
-  orbital: { bg: "#030605", fg: "#f5f7f6", accent: "#00ff88" },
-  editorial: { bg: "#ece7df", fg: "#181512", accent: "#9c4a2d" },
+  orbital: { bg: "#0f1417", fg: "#e6eae8", accent: "#7da88b" },
+  editorial: { bg: "#f4f1ea", fg: "#1a221e", accent: "#2d5a43" },
 } as const;

@@ -10,9 +10,9 @@ interface SectorHeatmapProps {
 }
 
 const HEAT_COLORS = {
-  emerald: { rgb: "0, 255, 136", label: "Below 15%" },
-  amber: { rgb: "255, 176, 32", label: "15–35%" },
-  crimson: { rgb: "255, 42, 60", label: "Above 35%" },
+  emerald: { rgb: "125, 168, 139", label: "Below 15%" },
+  amber: { rgb: "212, 163, 89", label: "15–35%" },
+  crimson: { rgb: "212, 106, 76", label: "Above 35%" },
 } as const;
 
 export default function SectorHeatmap({
@@ -46,7 +46,7 @@ export default function SectorHeatmap({
           {Array.from({ length: colCount }, (_, col) => (
             <span
               key={`col-${col}`}
-              className="pb-0.5 text-center font-mono text-[8px] font-bold tracking-[0.1em] text-[#64748B]"
+              className="pb-0.5 text-center font-mono text-[8px] font-bold tracking-[0.1em] text-[#6C7974]"
             >
               C{col + 1}
             </span>
@@ -54,7 +54,7 @@ export default function SectorHeatmap({
 
           {Array.from({ length: rowCount }, (_, row) => (
             <div key={`row-${row}`} className="contents">
-              <span className="flex items-center justify-center font-mono text-[8px] font-bold text-[#64748B]">
+              <span className="flex items-center justify-center font-mono text-[8px] font-bold text-[#6C7974]">
                 R{row + 1}
               </span>
               {Array.from({ length: colCount }, (_, col) => {
@@ -83,9 +83,9 @@ export default function SectorHeatmap({
                     aria-pressed={selected}
                     aria-label={`Sector ${sector.label}, mean Hansen loss ${sector.lossPercent.toFixed(1)} percent, ${sector.alertCount} gap alerts across ${sector.tileCount} tiles, dominant ${sector.dominantQuadrant}`}
                     title={`${sector.label} · ${sector.tileCount} tiles · mean loss ${sector.lossPercent.toFixed(1)}% · ${sector.alertCount} gap alerts`}
-                    className={`relative flex min-h-[58px] min-w-0 flex-col items-center justify-center border px-1 py-1.5 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#10B981] ${
+                    className={`relative flex min-h-[58px] min-w-0 flex-col items-center justify-center border px-1 py-1.5 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#7DA88B] ${
                       selected
-                        ? "border-[#F0FDF4] shadow-[0_0_0_1px_rgba(245,245,247,0.45)]"
+                        ? "border-[#E6EAE8] shadow-[0_0_0_1px_rgba(230,234,232,0.45)]"
                         : "border-white/[0.08] hover:border-white/30"
                     }`}
                     style={{
@@ -95,11 +95,11 @@ export default function SectorHeatmap({
                     <span className="font-mono text-[8px] font-medium uppercase tracking-[0.04em] text-white/70">
                       {sector.label}
                     </span>
-                    <span className="mt-0.5 font-mono text-[11px] font-bold leading-none text-[#F0FDF4]">
+                    <span className="mt-0.5 font-mono text-[11px] font-bold leading-none text-[#E6EAE8]">
                       {sector.lossPercent.toFixed(1)}%
                     </span>
                     {sector.alertCount > 0 && (
-                      <span className="mt-1 inline-flex items-center rounded-full bg-black/45 px-1.5 py-0.5 font-mono text-[7px] font-bold text-[#FCD34D]">
+                      <span className="mt-1 inline-flex items-center rounded-full bg-black/45 px-1.5 py-0.5 font-mono text-[7px] font-bold text-[#E0C08A]">
                         {sector.alertCount} alert{sector.alertCount === 1 ? "" : "s"}
                       </span>
                     )}
@@ -111,20 +111,20 @@ export default function SectorHeatmap({
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.06] pt-2 font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.06] pt-2 font-mono text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-[rgba(16,185,129,0.45)]" />
-          Emerald: below 15%
+          <span className="h-2 w-2 bg-[rgba(125,168,139,0.45)]" />
+          Lichen: below 15%
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-[rgba(255,176,32,0.5)]" />
-          Amber: 15–35%
+          <span className="h-2 w-2 bg-[rgba(212,163,89,0.5)]" />
+          Ochre: 15–35%
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-[rgba(244,63,94,0.55)]" />
-          Crimson: above 35%
+          <span className="h-2 w-2 bg-[rgba(212,106,76,0.55)]" />
+          Terracotta: above 35%
         </span>
-        <span className="basis-full text-[8px] normal-case tracking-normal text-[#64748B] sm:basis-auto">
+        <span className="basis-full text-[8px] normal-case tracking-normal text-[#6C7974] sm:basis-auto">
           Colour = mean Hansen loss fraction per coordinate sector. 5×5 sectors are derived from the 15×15 tile grid; no named sub-basin data exists.
         </span>
       </div>

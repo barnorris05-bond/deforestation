@@ -35,7 +35,7 @@ function StaticForestBackdrop() {
       className="fixed inset-0 z-0 pointer-events-none"
       style={{
         background:
-          "radial-gradient(ellipse 68% 58% at 62% 45%, rgba(0, 255, 136, 0.08), transparent 68%), radial-gradient(ellipse 46% 42% at 32% 62%, rgba(255, 42, 60, 0.06), transparent 66%), #030605",
+          "radial-gradient(ellipse 68% 58% at 62% 45%, rgba(125, 168, 139, 0.08), transparent 68%), radial-gradient(ellipse 46% 42% at 32% 62%, rgba(212, 106, 76, 0.06), transparent 66%), #0f1417",
       }}
     />
   );
@@ -129,33 +129,33 @@ export default function SceneCanvas() {
             );
           }}
         >
-          <color attach="background" args={["#040807"]} />
-          <fogExp2 attach="fog" args={["#040807", 0.026]} />
+          <color attach="background" args={["#0f1417"]} />
+          <fogExp2 attach="fog" args={["#0f1417", 0.026]} />
 
-          {/* Orbital Earth Observation Multi-Spectral Lighting */}
-          <ambientLight intensity={0.24} color="#0c261f" />
+          {/* Cartographic Slate lighting: muted lichen key, ochre fill, slate rim */}
+          <ambientLight intensity={0.24} color="#2a3a35" />
           <directionalLight
             position={[8, 16, 12]}
             intensity={1.15}
-            color="#38BDF8"
+            color="#dfe7e3"
           />
           <pointLight
             position={[-8, 6, -20]}
             intensity={6.5}
             distance={34}
-            color="#10B981"
+            color="#7da88b"
           />
           <pointLight
             position={[4, 3, -24]}
             intensity={4.2}
             distance={26}
-            color="#F59E0B"
+            color="#d4a359"
           />
           <pointLight
             position={[0, 5, -52]}
             intensity={5.5}
             distance={36}
-            color="#38BDF8"
+            color="#8fa3ad"
           />
 
           <Suspense fallback={null}>

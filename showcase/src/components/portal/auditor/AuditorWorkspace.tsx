@@ -332,7 +332,7 @@ export default function AuditorWorkspace() {
               value={formatPercent(metrics.accuracy)}
               sublabel={`Macro-F1 ${metrics.macro_f1.toFixed(4)} · micro-F1 ${metrics.micro_f1.toFixed(4)}`}
               detail={`Cohen's κ ${metrics.cohen_kappa.toFixed(4)} · n = ${formatNumber(metrics.n_samples)} holdout tiles (${metrics.split})`}
-              accent="#10B981"
+              accent="#7DA88B"
               source="LIVE API"
             />
             <KpiCard
@@ -340,7 +340,7 @@ export default function AuditorWorkspace() {
               value={metrics.ece_after.toFixed(4)}
               sublabel={`Before ${metrics.ece_before.toFixed(4)} · T = ${metrics.temperature.toFixed(4)}`}
               detail={`NLL ${metrics.nll_before.toFixed(4)} → ${metrics.nll_after.toFixed(4)} · ${metrics.n_bins} bins · dataset-level test split`}
-              accent="#F59E0B"
+              accent="#D4A359"
               source="LIVE API"
             />
             <KpiCard
@@ -348,7 +348,7 @@ export default function AuditorWorkspace() {
               value={formatNumber(metrics.total_parameters)}
               sublabel={metrics.architecture}
               detail={`${metrics.dataset.name} · ${metrics.dataset.patch_pixels}px patches · ${metrics.dataset.gsd_meters} m GSD`}
-              accent="#38BDF8"
+              accent="#8FA3AD"
               source="LIVE API"
             />
             <KpiCard
@@ -368,7 +368,7 @@ export default function AuditorWorkspace() {
                       ? "Loading the gap analysis artifact..."
                       : "No usable gap analysis payload was returned."
               }
-              accent={gap ? "#F43F5E" : "#64748B"}
+              accent={gap ? "#D46A4C" : "#6C7974"}
               source={gap ? "LIVE API" : "UNAVAILABLE"}
             />
           </div>
@@ -464,24 +464,24 @@ export default function AuditorWorkspace() {
                           <button
                             type="button"
                             onClick={() => toggleSort(column.key)}
-                            className="inline-flex items-center gap-1 text-[#A7F3D0] transition-colors hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                            className="inline-flex items-center gap-1 text-[#C2D5C9] transition-colors hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                           >
                             {column.label}
                             {sortKey === column.key ? (
                               sortDirection === "asc" ? (
                                 <ArrowUp
-                                  className="h-3 w-3 text-[#10B981]"
+                                  className="h-3 w-3 text-[#7DA88B]"
                                   aria-hidden="true"
                                 />
                               ) : (
                                 <ArrowDown
-                                  className="h-3 w-3 text-[#10B981]"
+                                  className="h-3 w-3 text-[#7DA88B]"
                                   aria-hidden="true"
                                 />
                               )
                             ) : (
                               <ArrowUpDown
-                                className="h-3 w-3 text-[#5F6964]"
+                                className="h-3 w-3 text-[#5C6863]"
                                 aria-hidden="true"
                               />
                             )}
@@ -498,23 +498,23 @@ export default function AuditorWorkspace() {
                       >
                         <th
                           scope="row"
-                          className="px-3 py-2 font-mono text-[10px] font-bold text-[#D1FAE5]"
+                          className="px-3 py-2 font-mono text-[10px] font-bold text-[#CFD8D4]"
                         >
                           {row.class_name}
                         </th>
-                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#D1FAE5]">
+                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#CFD8D4]">
                           {row.precision.toFixed(4)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#D1FAE5]">
+                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#CFD8D4]">
                           {row.recall.toFixed(4)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-[10px] font-bold tabular-nums text-[#F0FDF4]">
+                        <td className="px-3 py-2 text-right font-mono text-[10px] font-bold tabular-nums text-[#E6EAE8]">
                           {row.f1.toFixed(4)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#D1FAE5]">
+                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#CFD8D4]">
                           {row.iou.toFixed(4)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#D1FAE5]">
+                        <td className="px-3 py-2 text-right font-mono text-[10px] tabular-nums text-[#CFD8D4]">
                           {formatNumber(row.support)}
                         </td>
                       </tr>
@@ -524,19 +524,19 @@ export default function AuditorWorkspace() {
                     <tr className="border-t border-white/10 bg-white/[0.025]">
                       <th
                         scope="row"
-                        className="px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#A7F3D0]"
+                        className="px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#C2D5C9]"
                       >
                         Total
                       </th>
                       <td
                         colSpan={4}
-                        className="px-3 py-2 text-right font-mono text-[8px] text-[#64748B]"
+                        className="px-3 py-2 text-right font-mono text-[8px] text-[#6C7974]"
                       >
                         Accuracy {formatPercent(metrics.accuracy)} · macro-F1{" "}
                         {metrics.macro_f1.toFixed(4)} · κ{" "}
                         {metrics.cohen_kappa.toFixed(4)}
                       </td>
-                      <td className="px-3 py-2 text-right font-mono text-[10px] font-bold tabular-nums text-[#F0FDF4]">
+                      <td className="px-3 py-2 text-right font-mono text-[10px] font-bold tabular-nums text-[#E6EAE8]">
                         {formatNumber(totalSupport)}
                       </td>
                     </tr>
@@ -579,9 +579,9 @@ export default function AuditorWorkspace() {
               <div className="mt-3">
                 {integrity ? (
                   <>
-                    <div className="border border-white/[0.08] bg-black/20 p-3 font-mono text-[9px] leading-relaxed text-[#64748B]">
+                    <div className="border border-white/[0.08] bg-black/20 p-3 font-mono text-[9px] leading-relaxed text-[#6C7974]">
                       <p>
-                        <span className="font-bold text-[#D1FAE5]">
+                        <span className="font-bold text-[#CFD8D4]">
                           Snapshot recorded:
                         </span>{" "}
                         {formatUtcDateTime(integrity.generated_at)}
@@ -596,14 +596,14 @@ export default function AuditorWorkspace() {
                           className="border-b border-white/[0.06] py-2.5 last:border-b-0"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-1.5">
-                            <span className="font-mono text-[10px] font-bold text-[#D1FAE5]">
+                            <span className="font-mono text-[10px] font-bold text-[#CFD8D4]">
                               {row.label}
                             </span>
                             <StatusBadge tone={row.tone}>
                               {row.value}
                             </StatusBadge>
                           </div>
-                          <p className="mt-1 break-all font-mono text-[8px] leading-relaxed text-[#64748B]">
+                          <p className="mt-1 break-all font-mono text-[8px] leading-relaxed text-[#6C7974]">
                             {row.detail}
                           </p>
                         </li>
@@ -611,10 +611,10 @@ export default function AuditorWorkspace() {
                     </ul>
 
                     <details className="mt-2 border border-white/[0.08] bg-black/20">
-                      <summary className="cursor-pointer list-none px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#A7F3D0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#10B981]">
+                      <summary className="cursor-pointer list-none px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#C2D5C9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#7DA88B]">
                         Verification notes ({integrity.notes.length})
                       </summary>
-                      <ul className="space-y-1.5 border-t border-white/[0.07] px-4 py-2.5 font-mono text-[8.5px] leading-relaxed text-[#64748B]">
+                      <ul className="space-y-1.5 border-t border-white/[0.07] px-4 py-2.5 font-mono text-[8.5px] leading-relaxed text-[#6C7974]">
                         {integrity.notes.map((note, index) => (
                           <li
                             key={index}
@@ -626,9 +626,9 @@ export default function AuditorWorkspace() {
                       </ul>
                     </details>
 
-                    <p className="mt-3 border-l-2 border-[#38BDF8]/55 bg-[#38BDF8]/[0.04] px-3 py-2 font-mono text-[8px] leading-relaxed text-[#A8D8F0]">
+                    <p className="mt-3 border-l-2 border-[#8FA3AD]/55 bg-[#8FA3AD]/[0.04] px-3 py-2 font-mono text-[8px] leading-relaxed text-[#BCCAC4]">
                       Source:{" "}
-                      <code className="text-[#D1FAE5]">
+                      <code className="text-[#CFD8D4]">
                         /data/api/integrity_summary.json
                       </code>
                       , a static artifact created after this project&apos;s
@@ -667,14 +667,14 @@ export default function AuditorWorkspace() {
             />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <ul className="flex flex-wrap items-center gap-1.5 font-mono text-[8px]">
-                <li className="border border-[#10B981]/30 bg-[#10B981]/[0.05] px-2 py-1 text-[#9BF5C9]">
+                <li className="border border-[#7DA88B]/30 bg-[#7DA88B]/[0.05] px-2 py-1 text-[#B7D2C0]">
                   metrics_summary.json · included
                 </li>
                 <li
                   className={`border px-2 py-1 ${
                     gap
-                      ? "border-[#10B981]/30 bg-[#10B981]/[0.05] text-[#9BF5C9]"
-                      : "border-[#F59E0B]/35 bg-[#F59E0B]/[0.06] text-[#FCD34D]"
+                      ? "border-[#7DA88B]/30 bg-[#7DA88B]/[0.05] text-[#B7D2C0]"
+                      : "border-[#D4A359]/35 bg-[#D4A359]/[0.06] text-[#E0C08A]"
                   }`}
                 >
                   gap_analysis_summary.json ·{" "}
@@ -683,14 +683,14 @@ export default function AuditorWorkspace() {
                 <li
                   className={`border px-2 py-1 ${
                     integrity
-                      ? "border-[#10B981]/30 bg-[#10B981]/[0.05] text-[#9BF5C9]"
-                      : "border-[#F59E0B]/35 bg-[#F59E0B]/[0.06] text-[#FCD34D]"
+                      ? "border-[#7DA88B]/30 bg-[#7DA88B]/[0.05] text-[#B7D2C0]"
+                      : "border-[#D4A359]/35 bg-[#D4A359]/[0.06] text-[#E0C08A]"
                   }`}
                 >
                   integrity_summary.json ·{" "}
                   {integrity ? "included" : "unavailable"}
                 </li>
-                <li className="border border-white/12 bg-white/[0.03] px-2 py-1 text-[#A7F3D0]">
+                <li className="border border-white/12 bg-white/[0.03] px-2 py-1 text-[#C2D5C9]">
                   8 documented limitations
                 </li>
               </ul>
@@ -699,7 +699,7 @@ export default function AuditorWorkspace() {
                   type="button"
                   onClick={handleExportCsv}
                   disabled={!metrics || !canExport}
-                  className="portal-btn-secondary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="portal-btn-secondary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export per-class CSV
@@ -708,14 +708,14 @@ export default function AuditorWorkspace() {
                   type="button"
                   onClick={handleExport}
                   disabled={!metrics || !canExport}
-                  className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="portal-btn-primary text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export audit report JSON
                 </button>
               </div>
             </div>
-            <p className="mt-2.5 font-mono text-[8px] leading-relaxed text-[#64748B]">
+            <p className="mt-2.5 font-mono text-[8px] leading-relaxed text-[#6C7974]">
               The export records the loaded values with their artifact
               timestamps. Missing gap or integrity artifacts are marked
               unavailable rather than replaced with estimated values.
@@ -728,23 +728,23 @@ export default function AuditorWorkspace() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0 ${
+          className={`fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border bg-[#161D21]/95 px-4 py-3 font-mono text-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0 ${
             toast.tone === "ok"
-              ? "border-[#10B981]/45 text-[#B9FFDC]"
-              : "border-[#F59E0B]/45 text-[#FFE2A8]"
+              ? "border-[#7DA88B]/45 text-[#C9DDD1]"
+              : "border-[#D4A359]/45 text-[#EAD3AE]"
           }`}
         >
           {toast.tone === "ok" ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7DA88B]" />
           ) : (
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A359]" />
           )}
           <span className="flex-1">{toast.text}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="shrink-0 text-[#6C7974] hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

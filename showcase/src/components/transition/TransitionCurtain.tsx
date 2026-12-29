@@ -6,7 +6,7 @@ import { useTransitionStore } from "@/state/transitionStore";
 export function TransitionCurtain() {
   const color = useTransitionStore((s) => s.color);
   const pathname = usePathname();
-  const [last, setLast] = useState("#030605");
+  const [last, setLast] = useState("#0f1417");
 
   useEffect(() => {
     if (color) setLast(color);

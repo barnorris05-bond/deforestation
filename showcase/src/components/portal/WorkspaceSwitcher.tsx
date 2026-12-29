@@ -35,7 +35,7 @@ export default function WorkspaceSwitcher({
         value={session.roleId}
         onChange={(event) => handleChange(event.target.value as RoleId)}
         aria-label="Switch active role and workspace"
-        className={`h-8 cursor-pointer border border-white/12 bg-[#0A1411] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#DDE4E0] outline-none transition-colors hover:border-[#10B981]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
+        className={`h-8 cursor-pointer border border-white/12 bg-[#161D21] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#D6DEDA] outline-none transition-colors hover:border-[#7DA88B]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
           compact ? "max-w-[118px]" : ""
         }`}
       >

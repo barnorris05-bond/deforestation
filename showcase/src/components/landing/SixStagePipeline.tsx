@@ -22,10 +22,10 @@ interface Stage {
 }
 
 const SOURCE_CLASSES: Record<Stage["source"], string> = {
-  "LIVE API": "text-[#6EE7B7]",
-  "STATIC SNAPSHOT": "text-[#7DD3FC]",
-  UNAVAILABLE: "text-[#64748B]",
-  LOADING: "text-[#64748B]",
+  "LIVE API": "text-[#A3C4AE]",
+  "STATIC SNAPSHOT": "text-[#B4BFBA]",
+  UNAVAILABLE: "text-[#6C7974]",
+  LOADING: "text-[#6C7974]",
 };
 
 export default function SixStagePipeline({
@@ -126,11 +126,11 @@ export default function SixStagePipeline({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p
           id="landing-pipeline-heading"
-          className="telemetry-kicker text-[10px] text-[#10B981]"
+          className="telemetry-kicker text-[10px] text-[#7DA88B]"
         >
           SIX-STAGE PIPELINE
         </p>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
           {loading
             ? "Loading live artifacts..."
             : "LIVE API + STATIC INTEGRITY SNAPSHOT"}
@@ -144,28 +144,28 @@ export default function SixStagePipeline({
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#10B981]/50 to-transparent"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7DA88B]/50 to-transparent"
             />
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[8px] font-bold text-[#64748B]">
+              <span className="font-mono text-[8px] font-bold text-[#6C7974]">
                 {stage.id}
               </span>
               {index < stages.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="hidden font-mono text-[8px] text-[#3D4743] lg:inline"
+                  className="hidden font-mono text-[8px] text-[#3C4742] lg:inline"
                 >
                   →
                 </span>
               )}
             </div>
-            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#F0FDF4]">
+            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#E6EAE8]">
               {stage.title}
             </h3>
-            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#D1FAE5]">
+            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#CFD8D4]">
               {stage.result}
             </p>
-            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#64748B]">
+            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#6C7974]">
               {stage.detail}
             </p>
             <span

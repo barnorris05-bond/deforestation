@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: "#040807",
-        canopySlate: "#0A1411",
-        bioCanopy: "#10B981",
-        chlorophyllMint: "#34D399",
-        swathCyan: "#38BDF8",
-        calibrationAmber: "#F59E0B",
-        canopyLoss: "#F43F5E",
-        textPrimary: "#F0FDF4",
-        telemetryMint: "#6EE7B7",
-        telemetryMuted: "#64748B",
+        void: "#0F1417",
+        canopySlate: "#161D21",
+        bioCanopy: "#7DA88B",
+        chlorophyllMint: "#9FC0A9",
+        swathCyan: "#8FA3AD",
+        calibrationAmber: "#D4A359",
+        canopyLoss: "#D46A4C",
+        textPrimary: "#E6EAE8",
+        telemetryMint: "#A3C4AE",
+        telemetryMuted: "#6C7974",
         sw: {
           bg: "var(--sw-bg)",
           panel: "var(--sw-panel)",

@@ -68,13 +68,13 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float canopyDetail = fbm(uv * 4.5 + vec2(2.3, -1.7));
     float riverTrace = smoothstep(0.025, 0.0, abs(fbm(uv * 2.2) - 0.52));
 
-    vec3 oceanCol = vec3(0.015, 0.035, 0.045);
-    vec3 forestDeep = vec3(0.02, 0.16, 0.11);
-    vec3 forestCanopy = vec3(0.06, 0.48, 0.30);
+    vec3 oceanCol = vec3(0.030, 0.055, 0.065);
+    vec3 forestDeep = vec3(0.04, 0.13, 0.11);
+    vec3 forestCanopy = vec3(0.20, 0.36, 0.29);
 
     float landMask = smoothstep(0.42, 0.54, continent);
     vec3 landCol = mix(forestDeep, forestCanopy, smoothstep(0.35, 0.78, canopyDetail));
-    landCol = mix(landCol, vec3(0.05, 0.36, 0.52), riverTrace * 0.65);
+    landCol = mix(landCol, vec3(0.16, 0.29, 0.34), riverTrace * 0.65);
 
     vec3 surface = mix(oceanCol, landCol, landMask);
 
@@ -82,23 +82,23 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float gratLon = smoothstep(0.985, 1.0, abs(cos(lon * 18.0)));
     float gratLat = smoothstep(0.985, 1.0, abs(cos(lat * 24.0)));
     float graticule = max(gratLon, gratLat) * 0.16;
-    surface += vec3(0.18, 0.62, 0.85) * graticule;
+    surface += vec3(0.30, 0.42, 0.38) * graticule;
 
     // Sentinel-2 swath scan highlight sweeping across the tropical belt
     float swathDist = abs(lon - uSwathAngle);
     float swathBand = smoothstep(0.38, 0.0, swathDist) * smoothstep(0.45, 0.95, n.y + 0.25);
     float swathEdge = smoothstep(0.045, 0.0, abs(swathDist - 0.01));
-    surface += vec3(0.16, 0.85, 0.98) * swathBand * 0.35;
-    surface += vec3(0.35, 1.75, 2.2) * swathEdge * 0.6;
+    surface += vec3(0.35, 0.55, 0.48) * swathBand * 0.35;
+    surface += vec3(0.60, 1.10, 1.00) * swathEdge * 0.6;
 
     // Day/terminator shading
     vec3 sunDir = normalize(vec3(0.45, 0.82, 0.38));
     float ndl = smoothstep(-0.18, 0.85, dot(n, sunDir));
     surface *= (0.28 + 0.85 * ndl);
 
-    // Atmospheric Fresnel rim (#38BDF8 stratospheric cyan -> #10B981 biosphere emerald)
+    // Atmospheric Fresnel rim (#8FA3AD slate -> #7DA88B lichen canopy)
     float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.4);
-    vec3 atmosColor = mix(vec3(0.06, 1.35, 0.88), vec3(0.38, 1.45, 2.35), fresnel);
+    vec3 atmosColor = mix(vec3(0.35, 0.75, 0.65), vec3(0.45, 0.90, 1.25), fresnel);
     vec3 finalCol = surface + atmosColor * fresnel * 1.15;
 
     gl_FragColor = vec4(finalCol, 1.0);
@@ -123,9 +123,9 @@ const SWATH_FRAGMENT_SHADER = /* glsl */ `
     float scanLine = smoothstep(0.08, 0.0, abs(vUv.x - 0.5));
     float pulse = 0.7 + 0.3 * sin(uTime * 2.4 - vUv.y * 8.0);
 
-    vec3 cyan = vec3(0.22, 1.25, 1.85);
-    vec3 emerald = vec3(0.12, 1.55, 0.95);
-    vec3 col = mix(emerald, cyan, vUv.y) * (0.45 + scanLine * 1.45) * pulse;
+    vec3 slateRim = vec3(0.38, 0.85, 0.72);
+    vec3 lichen = vec3(0.30, 0.95, 0.68);
+    vec3 col = mix(lichen, slateRim, vUv.y) * (0.45 + scanLine * 1.45) * pulse;
     float alpha = edgeFade * lengthFade * (0.14 + scanLine * 0.38);
     gl_FragColor = vec4(col, alpha);
   }

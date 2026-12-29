@@ -278,17 +278,17 @@ export default function SpatialViewport({
           {(["ALL", ...QUADRANT_ORDER] as QuadrantFilter[]).map((item) => {
             const active = filter === item;
             const color =
-              item === "ALL" ? "#F0FDF4" : QUADRANT_META[item].color;
+              item === "ALL" ? "#E6EAE8" : QUADRANT_META[item].color;
             return (
               <button
                 key={item}
                 type="button"
                 onClick={() => setFilter(item)}
                 aria-pressed={active}
-                className={`border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
+                className={`border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
                   active
                     ? "bg-white/[0.08]"
-                    : "border-white/10 text-[#64748B] hover:border-white/25 hover:text-[#F0FDF4]"
+                    : "border-white/10 text-[#6C7974] hover:border-white/25 hover:text-[#E6EAE8]"
                 }`}
                 style={
                   active
@@ -297,7 +297,7 @@ export default function SpatialViewport({
                 }
               >
                 {item}
-                <span className="ml-1 text-[8px] text-[#64748B]">
+                <span className="ml-1 text-[8px] text-[#6C7974]">
                   {filterCounts[item]}
                 </span>
               </button>
@@ -311,7 +311,7 @@ export default function SpatialViewport({
             onClick={() => panBy(0, 80)}
             aria-label="Pan up"
             disabled={zoom <= 1}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <ChevronUp className="h-3.5 w-3.5" />
           </button>
@@ -320,7 +320,7 @@ export default function SpatialViewport({
             onClick={() => panBy(0, -80)}
             aria-label="Pan down"
             disabled={zoom <= 1}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
@@ -329,7 +329,7 @@ export default function SpatialViewport({
             onClick={() => panBy(80, 0)}
             aria-label="Pan left"
             disabled={zoom <= 1}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -338,7 +338,7 @@ export default function SpatialViewport({
             onClick={() => panBy(-80, 0)}
             aria-label="Pan right"
             disabled={zoom <= 1}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -348,11 +348,11 @@ export default function SpatialViewport({
             onClick={() => adjustZoom(zoom / 1.4)}
             aria-label="Zoom out"
             disabled={zoom <= 1}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="min-w-[34px] text-center font-mono text-[9px] font-bold text-[#D1FAE5]">
+          <span className="min-w-[34px] text-center font-mono text-[9px] font-bold text-[#CFD8D4]">
             {zoom.toFixed(1)}×
           </span>
           <button
@@ -360,14 +360,14 @@ export default function SpatialViewport({
             onClick={() => adjustZoom(zoom * 1.4)}
             aria-label="Zoom in"
             disabled={zoom >= 6}
-            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#D1FAE5] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-7 w-7 items-center justify-center border border-white/10 text-[#CFD8D4] hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={fitData}
-            className="inline-flex h-7 items-center gap-1 border border-white/10 px-2 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#D1FAE5] hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="inline-flex h-7 items-center gap-1 border border-white/10 px-2 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#CFD8D4] hover:border-[#7DA88B]/40 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <Maximize2 className="h-3 w-3" />
             Fit
@@ -375,17 +375,17 @@ export default function SpatialViewport({
         </div>
       </div>
 
-      <div className="relative overflow-hidden border border-white/[0.1] bg-[#040807]">
-        <div className="pointer-events-none absolute left-2 top-2 z-10 border border-white/10 bg-[#040807]/85 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+      <div className="relative overflow-hidden border border-white/[0.1] bg-[#0F1417]">
+        <div className="pointer-events-none absolute left-2 top-2 z-10 border border-white/10 bg-[#0F1417]/85 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
           OGC:CRS84 longitude / latitude · not a basemap
         </div>
 
         {!projection ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-2 px-4 text-center sm:h-[420px]">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#D1FAE5]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#CFD8D4]">
               No valid spatial features
             </p>
-            <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#64748B]">
+            <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#6C7974]">
               The GeoJSON file did not provide polygon coordinates or geolocated
               alerts. Check the data source before field verification.
             </p>
@@ -404,7 +404,7 @@ export default function SpatialViewport({
               y="0"
               width={WIDTH}
               height={HEIGHT}
-              fill="#040807"
+              fill="#0F1417"
             />
             <g transform={transform}>
               {[0, 0.25, 0.5, 0.75, 1].map((tick) => {
@@ -439,7 +439,7 @@ export default function SpatialViewport({
                         <text
                           x={pLon[0] + 4 / zoom}
                           y={HEIGHT - 9 / zoom}
-                          className="fill-[#64748B] font-mono"
+                          className="fill-[#6C7974] font-mono"
                           fontSize={8.5 / zoom}
                         >
                           {lon.toFixed(3)}°
@@ -447,7 +447,7 @@ export default function SpatialViewport({
                         <text
                           x={9 / zoom}
                           y={pLat[1] - 4 / zoom}
-                          className="fill-[#64748B] font-mono"
+                          className="fill-[#6C7974] font-mono"
                           fontSize={8.5 / zoom}
                         >
                           {lat.toFixed(3)}°
@@ -463,7 +463,7 @@ export default function SpatialViewport({
                 y1={0}
                 x2={centerX}
                 y2={HEIGHT}
-                stroke="rgba(16,185,129,0.26)"
+                stroke="rgba(125,168,139,0.26)"
                 strokeWidth="0.8"
                 strokeDasharray="8 5"
                 vectorEffect="non-scaling-stroke"
@@ -473,7 +473,7 @@ export default function SpatialViewport({
                 y1={centerY}
                 x2={WIDTH}
                 y2={centerY}
-                stroke="rgba(16,185,129,0.26)"
+                stroke="rgba(125,168,139,0.26)"
                 strokeWidth="0.8"
                 strokeDasharray="8 5"
                 vectorEffect="non-scaling-stroke"
@@ -492,7 +492,7 @@ export default function SpatialViewport({
                       points={points}
                       fill={meta.color}
                       fillOpacity={selected ? 0.34 : 0.11}
-                      stroke={selected ? "#F0FDF4" : meta.color}
+                      stroke={selected ? "#E6EAE8" : meta.color}
                       strokeOpacity={selected ? 1 : 0.65}
                       strokeWidth={selected ? 1.8 : 0.8}
                       vectorEffect="non-scaling-stroke"
@@ -510,8 +510,8 @@ export default function SpatialViewport({
                       y={cy - 2.4 / zoom}
                       width={4.8 / zoom}
                       height={4.8 / zoom}
-                      fill={selected ? "#F0FDF4" : meta.color}
-                      stroke="#040807"
+                      fill={selected ? "#E6EAE8" : meta.color}
+                      stroke="#0F1417"
                       strokeWidth={0.7 / zoom}
                       pointerEvents="none"
                     />
@@ -543,7 +543,7 @@ export default function SpatialViewport({
                         cy={y}
                         r={9.5 / zoom}
                         fill="none"
-                        stroke="#F0FDF4"
+                        stroke="#E6EAE8"
                         strokeWidth={1.4 / zoom}
                       />
                     )}
@@ -557,7 +557,7 @@ export default function SpatialViewport({
                       stroke={status.color}
                       strokeWidth={1.5 / zoom}
                     />
-                    <circle cx={x} cy={y} r={1.3 / zoom} fill="#040807" />
+                    <circle cx={x} cy={y} r={1.3 / zoom} fill="#0F1417" />
                   </g>
                 );
               })}
@@ -568,7 +568,7 @@ export default function SpatialViewport({
                 x={WIDTH / 2}
                 y={HEIGHT / 2}
                 textAnchor="middle"
-                className="fill-[#64748B] font-mono text-[11px]"
+                className="fill-[#6C7974] font-mono text-[11px]"
               >
                 No features or alerts match this filter.
               </text>
@@ -577,26 +577,26 @@ export default function SpatialViewport({
         )}
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[8px] uppercase tracking-[0.07em] text-[#64748B]">
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[8px] uppercase tracking-[0.07em] text-[#6C7974]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2 w-2 border border-[#10B981]/70 bg-[#10B981]/20" />
+          <span className="inline-block h-2 w-2 border border-[#7DA88B]/70 bg-[#7DA88B]/20" />
           GeoJSON tile
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2 w-2 rotate-45 border border-[#F59E0B] bg-[#F59E0B]" />
+          <span className="inline-block h-2 w-2 rotate-45 border border-[#D4A359] bg-[#D4A359]" />
           Dispatched alert (diamond)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-px w-4 border-t border-dashed border-[#10B981]/50" />
+          <span className="h-px w-4 border-t border-dashed border-[#7DA88B]/50" />
           Crosshair
         </span>
         {parsed.skipped > 0 && (
-          <span className="text-[#FCD34D]">
+          <span className="text-[#E0C08A]">
             {parsed.skipped} invalid feature{parsed.skipped === 1 ? "" : "s"} skipped
           </span>
         )}
         {unplottedAlerts.length > 0 && (
-          <span className="text-[#FCD34D]">
+          <span className="text-[#E0C08A]">
             {unplottedAlerts.length} alert{unplottedAlerts.length === 1 ? "" : "s"} lack coordinates and are not plotted
           </span>
         )}

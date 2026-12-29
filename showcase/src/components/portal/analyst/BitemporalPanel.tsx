@@ -88,7 +88,7 @@ export default function BitemporalPanel({
                 className="aspect-square w-full border border-white/[0.06] object-contain"
               />
             )}
-            <figcaption className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+            <figcaption className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
               {view.t1Caption ?? "T1 baseline"}
             </figcaption>
           </figure>
@@ -101,7 +101,7 @@ export default function BitemporalPanel({
                 className="aspect-square w-full border border-white/[0.06] object-contain"
               />
             )}
-            <figcaption className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+            <figcaption className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
               {view.t2Caption ?? "T2 target"}
             </figcaption>
           </figure>
@@ -121,105 +121,105 @@ export default function BitemporalPanel({
         >
           {view.resultLabel}
         </p>
-        <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#D1FAE5]">
+        <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#CFD8D4]">
           {view.resultDetail}
         </p>
       </div>
 
       <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 border border-white/[0.08] bg-black/20 p-3 font-mono text-[10px] sm:grid-cols-4">
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             T1 baseline class
           </dt>
-          <dd className="mt-0.5 break-words font-bold text-[#F0FDF4]">
+          <dd className="mt-0.5 break-words font-bold text-[#E6EAE8]">
             {view.t1Class ?? "Not available"}
           </dd>
-          <dd className="mt-0.5 text-[8px] text-[#64748B]">
+          <dd className="mt-0.5 text-[8px] text-[#6C7974]">
             conf {view.confT1 !== null ? `${(view.confT1 * 100).toFixed(2)}%` : "not supplied"}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             T2 target class
           </dt>
-          <dd className="mt-0.5 break-words font-bold text-[#F0FDF4]">
+          <dd className="mt-0.5 break-words font-bold text-[#E6EAE8]">
             {view.t2Class ?? "Not available"}
           </dd>
-          <dd className="mt-0.5 text-[8px] text-[#64748B]">
+          <dd className="mt-0.5 text-[8px] text-[#6C7974]">
             conf {view.confT2 !== null ? `${(view.confT2 * 100).toFixed(2)}%` : "not supplied"}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             P(Forest) T1
           </dt>
-          <dd className="mt-0.5 text-[#D1FAE5]">
+          <dd className="mt-0.5 text-[#CFD8D4]">
             {view.forestProbT1 !== null
               ? `${(view.forestProbT1 * 100).toFixed(2)}%`
               : "Not returned"}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             P(Forest) T2
           </dt>
-          <dd className="mt-0.5 text-[#D1FAE5]">
+          <dd className="mt-0.5 text-[#CFD8D4]">
             {view.forestProbT2 !== null
               ? `${(view.forestProbT2 * 100).toFixed(2)}%`
               : "Not returned"}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Forest probability delta
           </dt>
-          <dd className="mt-0.5 text-[#D1FAE5]">
+          <dd className="mt-0.5 text-[#CFD8D4]">
             {signedOrUnavailable(view.forestDelta)}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             NDVI delta
           </dt>
-          <dd className="mt-0.5 text-[#FCD34D]">
+          <dd className="mt-0.5 text-[#E0C08A]">
             {signedOrUnavailable(view.ndviDelta, 3)}
           </dd>
         </div>
         <div className="col-span-2">
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Hansen GFC lossyear status
           </dt>
-          <dd className="mt-0.5 break-words text-[#FCD34D]">
+          <dd className="mt-0.5 break-words text-[#E0C08A]">
             {view.hansenStatus ?? "Not available"}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Change score
           </dt>
-          <dd className="mt-0.5 text-[#D1FAE5]">
+          <dd className="mt-0.5 text-[#CFD8D4]">
             {fixedOrUnavailable(view.transitionScore)}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Spectral L1 delta
           </dt>
-          <dd className="mt-0.5 text-[#D1FAE5]">
+          <dd className="mt-0.5 text-[#CFD8D4]">
             {fixedOrUnavailable(view.spectralL1Delta)}
           </dd>
         </div>
         <div className="col-span-2">
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Change category
           </dt>
-          <dd className="mt-0.5 break-words text-[#D1FAE5]">
+          <dd className="mt-0.5 break-words text-[#CFD8D4]">
             {view.changeCategory ?? "Not available"}
           </dd>
         </div>
       </dl>
 
-      <p className="border-l-2 border-[#F59E0B]/50 bg-[#F59E0B]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#B8B2B4]">
+      <p className="border-l-2 border-[#D4A359]/50 bg-[#D4A359]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#9AA6A1]">
         {view.caveat}
       </p>
     </div>

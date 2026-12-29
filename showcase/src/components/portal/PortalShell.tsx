@@ -63,13 +63,13 @@ export default function PortalShell({ children }: { children: ReactNode }) {
 
   if (!hydrated || !session) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#040807] px-4 text-center">
-        <CanopyEmblem size={40} className="text-[#10B981]" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0F1417] px-4 text-center">
+        <CanopyEmblem size={40} className="text-[#7DA88B]" />
         <div>
-          <p className="telemetry-kicker text-[#10B981]">
+          <p className="telemetry-kicker text-[#7DA88B]">
             CANOPY // GFW SESSION GATE
           </p>
-          <p className="mt-2 font-mono text-[11px] text-[#64748B]" role="status">
+          <p className="mt-2 font-mono text-[11px] text-[#6C7974]" role="status">
             {hydrated
               ? "Session required. Opening the role gateway..."
               : "Restoring session..."}
@@ -77,7 +77,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
         </div>
         <Link
           href="/login"
-          className="border border-white/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#F0FDF4] hover:border-[#10B981]/45 hover:text-[#10B981]"
+          className="border border-white/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#E6EAE8] hover:border-[#7DA88B]/45 hover:text-[#7DA88B]"
         >
           Open role gateway
         </Link>
@@ -93,7 +93,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
   const permissions = getRolePermissions(session.roleId);
 
   return (
-    <div className="portal-surface flex min-h-screen flex-col bg-[#040807] text-[#F0FDF4]">
+    <div className="portal-surface flex min-h-screen flex-col bg-[#0F1417] text-[#E6EAE8]">
       <PortalHeader
         health={health}
         healthLoading={healthLoading}
@@ -101,16 +101,16 @@ export default function PortalShell({ children }: { children: ReactNode }) {
         onRefreshHealth={loadHealth}
       />
 
-      <div className="border-b border-white/[0.06] bg-[#040806]/80">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-3 py-2 font-mono text-[9px] text-[#64748B] sm:px-5">
+      <div className="border-b border-white/[0.06] bg-[#0F1417]/80">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-3 py-2 font-mono text-[9px] text-[#6C7974] sm:px-5">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
-            <Link href="/" className="hover:text-[#10B981]">
+            <Link href="/" className="hover:text-[#7DA88B]">
               CANOPY // GFW
             </Link>
             <span aria-hidden="true">/</span>
             <span>Portal</span>
             <span aria-hidden="true">/</span>
-            <span className="font-bold text-[#F0FDF4]">
+            <span className="font-bold text-[#E6EAE8]">
               {requestedWorkspace.title}
             </span>
           </nav>
@@ -139,24 +139,24 @@ export default function PortalShell({ children }: { children: ReactNode }) {
           >
             <div className="flex items-start gap-3">
               <ShieldAlert
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#F59E0B]"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A359]"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="telemetry-kicker text-[#F59E0B]">
+                <p className="telemetry-kicker text-[#D4A359]">
                   ROLE ACCESS RESTRICTED (DEMO GATE)
                 </p>
                 <h1
                   id="restricted-heading"
-                  className="mt-1 font-display text-xl font-bold uppercase tracking-[0.03em] text-[#F0FDF4]"
+                  className="mt-1 font-display text-xl font-bold uppercase tracking-[0.03em] text-[#E6EAE8]"
                 >
                   {requestedWorkspace.title} is outside {activeRole.displayName}
                 </h1>
-                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#A7F3D0]">
+                <p className="mt-2 font-mono text-[11px] leading-relaxed text-[#C2D5C9]">
                   You are currently signed in as{" "}
-                  <strong className="text-[#F0FDF4]">{session.user}</strong> (
+                  <strong className="text-[#E6EAE8]">{session.user}</strong> (
                   {activeRole.displayName}). Direct route access to{" "}
-                  <code className="text-[#F0FDF4]">{pathname}</code> is
+                  <code className="text-[#E6EAE8]">{pathname}</code> is
                   restricted by the frontend demonstration role configuration.
                   Note: client-side role enforcement is not server-side
                   security.
@@ -169,7 +169,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
                     Return to {activeRole.shortName} workspace
                   </Link>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Or switch demo role:
                     </span>
                     <WorkspaceSwitcher />

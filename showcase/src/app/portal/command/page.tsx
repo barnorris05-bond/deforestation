@@ -510,14 +510,14 @@ export default function CommandCenterPage() {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start justify-between gap-3 border border-[#10B981]/35 bg-[#10B981]/[0.06] px-3 py-2.5 font-mono text-[10px] text-[#B9FFDC]"
+          className="flex items-start justify-between gap-3 border border-[#7DA88B]/35 bg-[#7DA88B]/[0.06] px-3 py-2.5 font-mono text-[10px] text-[#C9DDD1]"
         >
           <span>{feedback}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
             aria-label="Dismiss confirmation"
-            className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="shrink-0 text-[#6C7974] hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -548,7 +548,7 @@ export default function CommandCenterPage() {
               value={`${(metrics.accuracy * 100).toFixed(2)}%`}
               sublabel={`Macro-F1 ${metrics.macro_f1.toFixed(4)} · κ ${metrics.cohen_kappa.toFixed(4)}`}
               detail={`${metrics.n_samples.toLocaleString("en-US")} holdout patches · ${metrics.total_parameters.toLocaleString("en-US")} parameters`}
-              accent="#10B981"
+              accent="#7DA88B"
               source="LIVE API"
             />
             <KpiCard
@@ -556,7 +556,7 @@ export default function CommandCenterPage() {
               value={metrics.ece_after.toFixed(4)}
               sublabel={`Before ${metrics.ece_before.toFixed(4)} · T = ${metrics.temperature.toFixed(4)}`}
               detail={`NLL ${metrics.nll_before.toFixed(4)} → ${metrics.nll_after.toFixed(4)} · ${metrics.n_bins} bins`}
-              accent="#F59E0B"
+              accent="#D4A359"
               source="LIVE API"
             />
             <KpiCard
@@ -564,7 +564,7 @@ export default function CommandCenterPage() {
               value={String(gap.quadrant_counts.Q2)}
               sublabel={`${gap.quadrant_area_ha.Q2.toFixed(2)} ha · ${((gap.quadrant_counts.Q2 / Math.max(1, gap.n_tiles)) * 100).toFixed(1)}% of sample tiles`}
               detail="Model omission gap (GFW-only): loss flagged by Hansen but not by the tile-scale model."
-              accent="#F59E0B"
+              accent="#D4A359"
               source="LIVE API"
             />
             <KpiCard
@@ -572,7 +572,7 @@ export default function CommandCenterPage() {
               value={`χ² ${gap.mcnemar.statistic.toFixed(3)}`}
               sublabel={`p = ${gap.mcnemar.p_value.toFixed(4)} · df = ${gap.mcnemar.dof ?? 1}`}
               detail={`b = ${gap.mcnemar.b}, c = ${gap.mcnemar.c} · ${significant ? "significant at α = 0.05" : "not significant at α = 0.05"}`}
-              accent="#38BDF8"
+              accent="#8FA3AD"
               source="LIVE API"
             />
             <KpiCard
@@ -588,7 +588,7 @@ export default function CommandCenterPage() {
                   ? "Conditional-permutation test for spatial clustering of discrepancies."
                   : "No spatial autocorrelation value is shown."
               }
-              accent="#10B981"
+              accent="#7DA88B"
               source={morans ? "LIVE API" : "UNAVAILABLE"}
             />
           </section>
@@ -607,7 +607,7 @@ export default function CommandCenterPage() {
               />
               <div className="mt-4">
                 {gapMetricValues && (
-                  <p className="mb-3 font-mono text-[9px] leading-relaxed text-[#64748B]">
+                  <p className="mb-3 font-mono text-[9px] leading-relaxed text-[#6C7974]">
                     AOI {gap.aoi.region} · {gap.aoi.crs} · T1 {gap.aoi.t1_year} → T2{" "}
                     {gap.aoi.t2_year} · {gap.n_tiles} tiles ×{" "}
                     {gap.tile_area_ha.toFixed(2)} ha · agreement{" "}
@@ -622,7 +622,7 @@ export default function CommandCenterPage() {
                   onSelect={setSelectedSectorId}
                 />
                 {selectedSector && (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] text-[#A7F3D0]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] text-[#C2D5C9]">
                     <span>
                       Sector {selectedSector.label} · mean loss{" "}
                       {selectedSector.lossPercent.toFixed(1)}% · gap intensity{" "}
@@ -636,7 +636,7 @@ export default function CommandCenterPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedSectorId(null)}
-                      className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.1em] text-[#D1FAE5] hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                      className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.1em] text-[#CFD8D4] hover:border-[#7DA88B]/40 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                     >
                       Clear sector
                     </button>
@@ -676,7 +676,7 @@ export default function CommandCenterPage() {
                         className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                         style={{ backgroundColor: meta.color }}
                       />
-                      <p className="text-[#64748B]">
+                      <p className="text-[#6C7974]">
                         <span style={{ color: meta.color }}>{quadrant}</span>{" "}
                         {meta.label}: {gap.quadrant_counts[quadrant]} tiles ·{" "}
                         {gap.quadrant_area_ha[quadrant].toFixed(2)} ha
@@ -686,7 +686,7 @@ export default function CommandCenterPage() {
                 })}
               </div>
               {quadrantFilter !== "ALL" && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] text-[#A7F3D0]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-white/[0.08] bg-black/25 px-3 py-2 font-mono text-[9px] text-[#C2D5C9]">
                   <span>
                     Queue filtered to {quadrantFilter}:{" "}
                     {gap.quadrant_counts[quadrantFilter]} tiles ·{" "}
@@ -695,7 +695,7 @@ export default function CommandCenterPage() {
                   <button
                     type="button"
                     onClick={() => setQuadrantFilter("ALL")}
-                    className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.1em] text-[#D1FAE5] hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                    className="border border-white/15 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.1em] text-[#CFD8D4] hover:border-[#7DA88B]/40 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                   >
                     Clear quadrant
                   </button>
@@ -721,7 +721,7 @@ export default function CommandCenterPage() {
                       <button
                         type="button"
                         onClick={clearFilters}
-                        className="border border-white/15 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#D1FAE5] hover:border-[#10B981]/40 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                        className="border border-white/15 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#CFD8D4] hover:border-[#7DA88B]/40 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                       >
                         Clear filters
                       </button>
@@ -730,7 +730,7 @@ export default function CommandCenterPage() {
                 }
               />
               {activeFilters.length > 0 && (
-                <p className="mt-2 font-mono text-[9px] text-[#FCD34D]">
+                <p className="mt-2 font-mono text-[9px] text-[#E0C08A]">
                   Active filters: {activeFilters.join(" · ")}
                 </p>
               )}
@@ -793,7 +793,7 @@ export default function CommandCenterPage() {
                         <button
                           type="button"
                           onClick={clearFilters}
-                          className="portal-btn-secondary mt-1 text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                          className="portal-btn-secondary mt-1 text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                         >
                           Clear filters
                         </button>
@@ -842,12 +842,12 @@ export default function CommandCenterPage() {
                     return (
                       <li
                         key={item.key}
-                        className="border border-white/[0.08] bg-[#050A08]/80 p-3"
+                        className="border border-white/[0.08] bg-[#161D21]/80 p-3"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="break-all font-mono text-[11px] font-bold text-[#F0FDF4]">
+                              <span className="break-all font-mono text-[11px] font-bold text-[#E6EAE8]">
                                 {previewId}
                               </span>
                               <StatusBadge tone={isAlert ? statusTone(item.alert.status) : "warn"}>
@@ -863,7 +863,7 @@ export default function CommandCenterPage() {
                                 {quadrant} {meta.shortLabel}
                               </span>
                             </div>
-                            <p className="mt-1 font-mono text-[9px] text-[#64748B]">
+                            <p className="mt-1 font-mono text-[9px] text-[#6C7974]">
                               {item.sectorLabel
                                 ? `Sector ${item.sectorLabel}`
                                 : "No sector label"}{" "}
@@ -877,45 +877,45 @@ export default function CommandCenterPage() {
 
                         <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-white/[0.06] pt-2.5 font-mono text-[9px] sm:grid-cols-3">
                           <div>
-                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                               Coordinates (lat, lon)
                             </dt>
-                            <dd className="mt-0.5 text-[#D1FAE5]">{coords}</dd>
+                            <dd className="mt-0.5 text-[#CFD8D4]">{coords}</dd>
                           </div>
                           <div>
-                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                               Classification
                             </dt>
-                            <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                            <dd className="mt-0.5 break-words text-[#CFD8D4]">
                               {detection}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                               Confidence
                             </dt>
-                            <dd className="mt-0.5 text-[#D1FAE5]">{confidence}</dd>
+                            <dd className="mt-0.5 text-[#CFD8D4]">{confidence}</dd>
                           </div>
                           <div>
-                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                               NDVI delta
                             </dt>
-                            <dd className="mt-0.5 text-[#FCD34D]">{ndvi}</dd>
+                            <dd className="mt-0.5 text-[#E0C08A]">{ndvi}</dd>
                           </div>
                           <div className="col-span-2">
-                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                            <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                               Hansen GFC status
                             </dt>
-                            <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                            <dd className="mt-0.5 break-words text-[#CFD8D4]">
                               {hansen}
                             </dd>
                           </div>
                           {isAlert && (
                             <div className="col-span-2 sm:col-span-3">
-                              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                                 Dispatch
                               </dt>
-                              <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                              <dd className="mt-0.5 break-words text-[#CFD8D4]">
                                 {item.alert.assignedOfficer} ·{" "}
                                 {formatUtcDateTime(item.alert.timestamp)}
                                 {item.alert.analystVerdict
@@ -936,7 +936,7 @@ export default function CommandCenterPage() {
                               );
                             }}
                             title="Switches demo session to Remote Sensing Analyst to inspect this tile in the Lab"
-                            className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                            className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                           >
                             Demo switch → Analyst Lab
                             <ArrowUpRight className="h-3 w-3" />
@@ -945,7 +945,7 @@ export default function CommandCenterPage() {
                             type="button"
                             onClick={() => openDispatch(item)}
                             disabled={!isAlert && !canUpdateAlertStatus}
-                            className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                            className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                           >
                             {isAlert
                               ? "View dispatch"
@@ -982,7 +982,7 @@ export default function CommandCenterPage() {
                   t2Year={gap.aoi.t2_year}
                 />
               </div>
-              <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[9px] leading-relaxed text-[#64748B]">
+              <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[9px] leading-relaxed text-[#6C7974]">
                 Single-year records are not present in the artifact. Selecting a
                 year shows an explicit unavailable state instead of an invented
                 annual value.
@@ -1023,13 +1023,13 @@ export default function CommandCenterPage() {
                   >
                     <time
                       dateTime={entry.timestamp}
-                      className="text-[#64748B]"
+                      className="text-[#6C7974]"
                     >
                       {formatUtcDateTime(entry.timestamp)}
                     </time>
                     <div className="min-w-0">
-                      <p className="font-bold text-[#D1FAE5]">{entry.title}</p>
-                      <p className="mt-0.5 break-words leading-relaxed text-[#64748B]">
+                      <p className="font-bold text-[#CFD8D4]">{entry.title}</p>
+                      <p className="mt-0.5 break-words leading-relaxed text-[#6C7974]">
                         {entry.detail}
                       </p>
                     </div>
@@ -1063,7 +1063,7 @@ export default function CommandCenterPage() {
               <button
                 type="button"
                 onClick={closeDispatch}
-                className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
               >
                 Close
               </button>
@@ -1075,7 +1075,7 @@ export default function CommandCenterPage() {
                     `/portal/ranger?alert=${encodeURIComponent(dispatchTarget.alert.id)}`
                   );
                 }}
-                className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
               >
                 Demo switch → Field Verification
                 <ArrowUpRight className="h-3 w-3" />
@@ -1083,21 +1083,21 @@ export default function CommandCenterPage() {
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[8px] leading-relaxed text-[#64748B]">
+              <p className="font-mono text-[8px] leading-relaxed text-[#6C7974]">
                 Dispatch writes to shared browser state. A duplicate ID is blocked.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={closeDispatch}
-                  className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="portal-btn-secondary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmDispatch}
-                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                 >
                   Confirm dispatch
                   <Send className="h-3 w-3" />
@@ -1113,7 +1113,7 @@ export default function CommandCenterPage() {
               <>
                 <div className="border border-white/[0.08] bg-black/25 p-3 font-mono text-[10px]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="break-all font-bold text-[#F0FDF4]">
+                    <span className="break-all font-bold text-[#E6EAE8]">
                       {dispatchTarget.alert.id}
                     </span>
                     <StatusBadge
@@ -1123,7 +1123,7 @@ export default function CommandCenterPage() {
                     </StatusBadge>
                     <StatusBadge tone="demo">Local demo state</StatusBadge>
                   </div>
-                  <p className="mt-2 leading-relaxed text-[#A7F3D0]">
+                  <p className="mt-2 leading-relaxed text-[#C2D5C9]">
                     This alert is already dispatched. Duplicate dispatch is
                     blocked by its stable ID. Open Field Verification to inspect
                     the evidence or record a ground-truth verdict.
@@ -1131,52 +1131,52 @@ export default function CommandCenterPage() {
                 </div>
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 font-mono text-[10px] sm:grid-cols-3">
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Tile ID
                     </dt>
-                    <dd className="mt-0.5 break-all text-[#F0FDF4]">
+                    <dd className="mt-0.5 break-all text-[#E6EAE8]">
                       {dispatchTarget.alert.tileId}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Quadrant
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {dispatchTarget.alert.quadrant} ·{" "}
                       {QUADRANT_META[dispatchTarget.alert.quadrant].shortLabel}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Assigned officer
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {dispatchTarget.alert.assignedOfficer}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       T1 → T2
                     </dt>
-                    <dd className="mt-0.5 break-words text-[#F0FDF4]">
+                    <dd className="mt-0.5 break-words text-[#E6EAE8]">
                       {dispatchTarget.alert.t1Class} →{" "}
                       {dispatchTarget.alert.t2Class}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Dispatched
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {formatUtcDateTime(dispatchTarget.alert.timestamp)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Coordinates
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {dispatchTarget.alert.lat !== null &&
                       dispatchTarget.alert.lon !== null
                         ? `${dispatchTarget.alert.lat.toFixed(4)}, ${dispatchTarget.alert.lon.toFixed(4)}`
@@ -1184,18 +1184,18 @@ export default function CommandCenterPage() {
                     </dd>
                   </div>
                   <div className="col-span-2 sm:col-span-3">
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Dispatch notes
                     </dt>
-                    <dd className="mt-0.5 leading-relaxed text-[#A7F3D0]">
+                    <dd className="mt-0.5 leading-relaxed text-[#C2D5C9]">
                       {dispatchTarget.alert.dispatchNotes || "No notes."}
                     </dd>
                   </div>
                   <div className="col-span-2 sm:col-span-3">
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Analyst evidence
                     </dt>
-                    <dd className="mt-0.5 leading-relaxed text-[#A7F3D0]">
+                    <dd className="mt-0.5 leading-relaxed text-[#C2D5C9]">
                       {dispatchTarget.alert.technicalNotes || "No technical notes."}
                     </dd>
                   </div>
@@ -1205,7 +1205,7 @@ export default function CommandCenterPage() {
               <>
                 <div className="border border-white/[0.08] bg-black/25 p-3 font-mono text-[10px]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="break-all font-bold text-[#F0FDF4]">
+                    <span className="break-all font-bold text-[#E6EAE8]">
                       {makeAlertId(
                         dispatchTarget.tileId,
                         dispatchTarget.feature.properties.gap_quadrant
@@ -1218,7 +1218,7 @@ export default function CommandCenterPage() {
                     </StatusBadge>
                     <StatusBadge tone="static">Gap artifact</StatusBadge>
                   </div>
-                  <p className="mt-2 leading-relaxed text-[#A7F3D0]">
+                  <p className="mt-2 leading-relaxed text-[#C2D5C9]">
                     Tile {dispatchTarget.tileId} ·{" "}
                     {
                       QUADRANT_META[
@@ -1232,27 +1232,27 @@ export default function CommandCenterPage() {
 
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 font-mono text-[10px] sm:grid-cols-3">
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Coordinates (lat, lon)
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {dispatchTarget.feature.properties.center[1].toFixed(4)},{" "}
                       {dispatchTarget.feature.properties.center[0].toFixed(4)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Sector
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {dispatchTarget.sectorLabel ?? "No sector label"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       T2 confidence
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       {(
                         dispatchTarget.feature.properties.conf_T2 * 100
                       ).toFixed(1)}
@@ -1260,10 +1260,10 @@ export default function CommandCenterPage() {
                     </dd>
                   </div>
                   <div className="col-span-2 sm:col-span-3">
-                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#64748B]">
+                    <dt className="text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
                       Hansen GFC status
                     </dt>
-                    <dd className="mt-0.5 text-[#F0FDF4]">
+                    <dd className="mt-0.5 text-[#E6EAE8]">
                       Loss fraction{" "}
                       {(
                         dispatchTarget.feature.properties.gfw_loss_frac * 100
@@ -1314,7 +1314,7 @@ export default function CommandCenterPage() {
                 {dispatchError && (
                   <div
                     role="alert"
-                    className="border border-[#F43F5E]/40 bg-[#F43F5E]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
+                    className="border border-[#D46A4C]/40 bg-[#D46A4C]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#EBB8A8]"
                   >
                     {dispatchError}
                   </div>

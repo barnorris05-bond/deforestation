@@ -40,13 +40,13 @@ export default function ReliabilityDiagram({
           label: "Uncalibrated ResNet50",
           ece: eceBefore,
           nll: nllBefore,
-          color: "#F59E0B",
+          color: "#D4A359",
         }
       : {
           label: "Temperature-scaled ResNet50",
           ece: eceAfter,
           nll: nllAfter,
-          color: "#10B981",
+          color: "#7DA88B",
         };
 
   const maxEce = Math.max(0.1, eceBefore, eceAfter);
@@ -55,13 +55,13 @@ export default function ReliabilityDiagram({
       key: "before" as const,
       label: "Uncalibrated",
       value: eceBefore,
-      color: "#F59E0B",
+      color: "#D4A359",
     },
     {
       key: "after" as const,
       label: "Temperature-scaled",
       value: eceAfter,
-      color: "#10B981",
+      color: "#7DA88B",
     },
   ];
 
@@ -107,7 +107,7 @@ export default function ReliabilityDiagram({
                 x={x(tick)}
                 y={CHART.top + CHART.plot + 16}
                 textAnchor="middle"
-                className="fill-[#64748B] font-mono text-[8px]"
+                className="fill-[#6C7974] font-mono text-[8px]"
               >
                 {tick.toFixed(1)}
               </text>
@@ -115,7 +115,7 @@ export default function ReliabilityDiagram({
                 x={CHART.left - 8}
                 y={y(tick) + 2.5}
                 textAnchor="end"
-                className="fill-[#64748B] font-mono text-[8px]"
+                className="fill-[#6C7974] font-mono text-[8px]"
               >
                 {tick.toFixed(1)}
               </text>
@@ -127,7 +127,7 @@ export default function ReliabilityDiagram({
             y1={y(0)}
             x2={x(1)}
             y2={y(1)}
-            stroke="#F0FDF4"
+            stroke="#E6EAE8"
             strokeOpacity="0.7"
             strokeWidth="1.2"
             strokeDasharray="5 4"
@@ -137,7 +137,7 @@ export default function ReliabilityDiagram({
             y={y(0.78)}
             textAnchor="middle"
             transform={`rotate(-45 ${x(0.72)} ${y(0.78)})`}
-            className="fill-[#B7C1BC] font-mono text-[8px] uppercase tracking-[0.08em]"
+            className="fill-[#9AA6A1] font-mono text-[8px] uppercase tracking-[0.08em]"
           >
             Ideal y = x
           </text>
@@ -147,15 +147,15 @@ export default function ReliabilityDiagram({
             y={CHART.top + 62}
             width={CHART.plot - 36}
             height="74"
-            fill="rgba(3,6,5,0.82)"
-            stroke="rgba(255,176,32,0.35)"
+            fill="rgba(15,20,23,0.82)"
+            stroke="rgba(212,163,89,0.35)"
             strokeWidth="0.8"
           />
           <text
             x={x(0.5)}
             y={CHART.top + 86}
             textAnchor="middle"
-            className="fill-[#FCD34D] font-mono text-[9px] font-bold uppercase tracking-[0.1em]"
+            className="fill-[#E0C08A] font-mono text-[9px] font-bold uppercase tracking-[0.1em]"
           >
             Bin curves unavailable
           </text>
@@ -163,7 +163,7 @@ export default function ReliabilityDiagram({
             x={x(0.5)}
             y={CHART.top + 102}
             textAnchor="middle"
-            className="fill-[#A7F3D0] font-mono text-[7.5px]"
+            className="fill-[#C2D5C9] font-mono text-[7.5px]"
           >
             The payload has ECE and T, not reliability bins.
           </text>
@@ -171,7 +171,7 @@ export default function ReliabilityDiagram({
             x={x(0.5)}
             y={CHART.top + 116}
             textAnchor="middle"
-            className="fill-[#A7F3D0] font-mono text-[7.5px]"
+            className="fill-[#C2D5C9] font-mono text-[7.5px]"
           >
             No curve coordinates are invented.
           </text>
@@ -180,7 +180,7 @@ export default function ReliabilityDiagram({
             x={CHART.left + CHART.plot / 2}
             y={CHART.height - 8}
             textAnchor="middle"
-            className="fill-[#64748B] font-mono text-[8px] uppercase tracking-[0.12em]"
+            className="fill-[#6C7974] font-mono text-[8px] uppercase tracking-[0.12em]"
           >
             PREDICTED CONFIDENCE
           </text>
@@ -189,12 +189,12 @@ export default function ReliabilityDiagram({
             y={CHART.top + CHART.plot / 2}
             textAnchor="middle"
             transform={`rotate(-90 12 ${CHART.top + CHART.plot / 2})`}
-            className="fill-[#64748B] font-mono text-[8px] uppercase tracking-[0.12em]"
+            className="fill-[#6C7974] font-mono text-[8px] uppercase tracking-[0.12em]"
           >
             OBSERVED ACCURACY
           </text>
         </svg>
-        <p className="mt-1 max-w-[520px] font-mono text-[9px] leading-relaxed text-[#64748B]">
+        <p className="mt-1 max-w-[520px] font-mono text-[9px] leading-relaxed text-[#6C7974]">
           The diagram frame and ideal reference are shown. The API provides{" "}
           {nBins} calibration bins as a count only; it does not expose per-bin
           confidence or accuracy coordinates, so no calibrated or uncalibrated
@@ -204,7 +204,7 @@ export default function ReliabilityDiagram({
 
       <div className="flex min-w-0 flex-col gap-3">
         <div>
-          <p className="telemetry-kicker mb-2 text-[#64748B]">
+          <p className="telemetry-kicker mb-2 text-[#6C7974]">
             VERIFIED ECE COMPARISON
           </p>
           <div className="space-y-1.5" role="group" aria-label="Select calibration series">
@@ -216,7 +216,7 @@ export default function ReliabilityDiagram({
                   type="button"
                   onClick={() => setSeries(row.key)}
                   aria-pressed={active}
-                  className={`flex w-full items-center justify-between gap-3 border px-2.5 py-2 text-left font-mono text-[10px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
+                  className={`flex w-full items-center justify-between gap-3 border px-2.5 py-2 text-left font-mono text-[10px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
                     active
                       ? "border-white/35 bg-white/[0.06]"
                       : "border-white/[0.08] bg-white/[0.02] hover:border-white/20"
@@ -228,9 +228,9 @@ export default function ReliabilityDiagram({
                       className="h-2 w-2"
                       style={{ backgroundColor: row.color }}
                     />
-                    <span className="text-[#D1FAE5]">{row.label}</span>
+                    <span className="text-[#CFD8D4]">{row.label}</span>
                   </span>
-                  <span className="font-bold tabular-nums text-[#F0FDF4]">
+                  <span className="font-bold tabular-nums text-[#E6EAE8]">
                     {row.value.toFixed(4)}
                   </span>
                 </button>
@@ -241,7 +241,7 @@ export default function ReliabilityDiagram({
           <div className="mt-3 space-y-2">
             {eceRows.map((row) => (
               <div key={`bar-${row.key}`}>
-                <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                   <span>{row.label}</span>
                   <span>{row.value.toFixed(4)}</span>
                 </div>
@@ -260,7 +260,7 @@ export default function ReliabilityDiagram({
         </div>
 
         <div className="border border-white/[0.08] bg-black/25 p-3 font-mono text-[10px]">
-          <p className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#64748B]">
+          <p className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#6C7974]">
             SELECTED SERIES
           </p>
           <p className="mt-1 font-bold" style={{ color: selected.color }}>
@@ -268,33 +268,33 @@ export default function ReliabilityDiagram({
           </p>
           <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
             <div>
-              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                 ECE
               </dt>
-              <dd className="font-bold text-[#F0FDF4]">{selected.ece.toFixed(4)}</dd>
+              <dd className="font-bold text-[#E6EAE8]">{selected.ece.toFixed(4)}</dd>
             </div>
             <div>
-              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                 NLL
               </dt>
-              <dd className="font-bold text-[#F0FDF4]">{selected.nll.toFixed(4)}</dd>
+              <dd className="font-bold text-[#E6EAE8]">{selected.nll.toFixed(4)}</dd>
             </div>
             <div>
-              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                 Temperature
               </dt>
-              <dd className="font-bold text-[#F0FDF4]">
+              <dd className="font-bold text-[#E6EAE8]">
                 {rowTemperature(selected.label, temperature)}
               </dd>
             </div>
             <div>
-              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+              <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                 Bins
               </dt>
-              <dd className="font-bold text-[#F0FDF4]">{nBins}</dd>
+              <dd className="font-bold text-[#E6EAE8]">{nBins}</dd>
             </div>
           </dl>
-          <p className="mt-2 text-[9px] leading-relaxed text-[#64748B]">
+          <p className="mt-2 text-[9px] leading-relaxed text-[#6C7974]">
             Dataset-level test-split values. These are not recalculated from a
             single uploaded image.
           </p>

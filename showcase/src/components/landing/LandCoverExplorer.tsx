@@ -15,10 +15,10 @@ interface LandCoverExplorerProps {
 }
 
 const GROUP_COLORS: Record<string, string> = {
-  emerald: "#10B981",
-  amber: "#F59E0B",
-  crimson: "#F43F5E",
-  cyan: "#38BDF8",
+  emerald: "#7DA88B",
+  amber: "#D4A359",
+  crimson: "#D46A4C",
+  cyan: "#8FA3AD",
 };
 
 const CLASS_META = new Map(
@@ -26,7 +26,7 @@ const CLASS_META = new Map(
     item.className,
     {
       category: item.category,
-      color: GROUP_COLORS[item.spectralGroup] ?? "#10B981",
+      color: GROUP_COLORS[item.spectralGroup] ?? "#7DA88B",
     },
   ])
 );
@@ -56,7 +56,7 @@ export default function LandCoverExplorer({
     metrics?.per_class[0] ??
     null;
   const meta = selected ? CLASS_META.get(selected.class_name) : undefined;
-  const color = meta?.color ?? "#10B981";
+  const color = meta?.color ?? "#7DA88B";
 
   const metricRows = selected
     ? [
@@ -74,12 +74,12 @@ export default function LandCoverExplorer({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="telemetry-kicker text-[9px] text-[#F59E0B]">
+          <p className="telemetry-kicker text-[9px] text-[#D4A359]">
             LAND-COVER EXPLORER
           </p>
           <h3
             id="land-cover-explorer-heading"
-            className="mt-0.5 font-mono text-[11px] font-bold text-[#F0FDF4]"
+            className="mt-0.5 font-mono text-[11px] font-bold text-[#E6EAE8]"
           >
             EuroSAT 10-class live per-class benchmark
           </h3>
@@ -110,7 +110,7 @@ export default function LandCoverExplorer({
             >
               {metrics.per_class.map((item) => {
                 const itemMeta = CLASS_META.get(item.class_name);
-                const itemColor = itemMeta?.color ?? "#10B981";
+                const itemColor = itemMeta?.color ?? "#7DA88B";
                 const active = selected.class_name === item.class_name;
                 return (
                   <button
@@ -118,7 +118,7 @@ export default function LandCoverExplorer({
                     type="button"
                     onClick={() => setSelectedClass(item.class_name)}
                     aria-pressed={active}
-                    className="border px-2 py-1 font-mono text-[8px] font-bold tracking-[0.02em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                    className="border px-2 py-1 font-mono text-[8px] font-bold tracking-[0.02em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                     style={
                       active
                         ? {
@@ -128,7 +128,7 @@ export default function LandCoverExplorer({
                           }
                         : {
                             borderColor: "rgba(255,255,255,0.12)",
-                            color: "#64748B",
+                            color: "#6C7974",
                           }
                     }
                   >
@@ -146,14 +146,14 @@ export default function LandCoverExplorer({
                     className="inline-block h-2 w-2 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="font-mono text-[11px] font-bold text-[#F0FDF4]">
+                  <span className="font-mono text-[11px] font-bold text-[#E6EAE8]">
                     {selected.class_name}
                   </span>
-                  <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                     {meta?.category ?? "EuroSAT class"}
                   </span>
                 </div>
-                <span className="font-mono text-[8px] text-[#64748B]">
+                <span className="font-mono text-[8px] text-[#6C7974]">
                   support {selected.support} tiles
                 </span>
               </div>
@@ -162,10 +162,10 @@ export default function LandCoverExplorer({
                 {metricRows.map((row) => (
                   <div key={row.label}>
                     <div className="flex items-baseline justify-between gap-2 font-mono text-[8px]">
-                      <span className="uppercase tracking-[0.07em] text-[#64748B]">
+                      <span className="uppercase tracking-[0.07em] text-[#6C7974]">
                         {row.label}
                       </span>
-                      <span className="font-bold tabular-nums text-[#F0FDF4]">
+                      <span className="font-bold tabular-nums text-[#E6EAE8]">
                         {row.value.toFixed(4)}
                       </span>
                     </div>
@@ -186,15 +186,15 @@ export default function LandCoverExplorer({
               </div>
             </div>
 
-            <p className="mt-2 font-mono text-[7.5px] leading-relaxed text-[#64748B]">
+            <p className="mt-2 font-mono text-[7.5px] leading-relaxed text-[#6C7974]">
               Live values from{" "}
-              <code className="text-[#A7F3D0]">/api/v1/metrics</code> per_class
+              <code className="text-[#C2D5C9]">/api/v1/metrics</code> per_class
               on the test split. Category labels and colors come from the
               static research taxonomy; no metric is estimated.
             </p>
           </>
         ) : (
-          <p className="font-mono text-[9px] leading-relaxed text-[#64748B]">
+          <p className="font-mono text-[9px] leading-relaxed text-[#6C7974]">
             The metrics payload has no per-class rows. No class values are
             shown.
           </p>

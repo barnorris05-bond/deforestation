@@ -122,7 +122,7 @@ function VerificationRing({
             cy="48"
             r={radius}
             fill="none"
-            stroke="#10B981"
+            stroke="#7DA88B"
             strokeWidth="7"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
@@ -131,36 +131,36 @@ function VerificationRing({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-[17px] font-bold leading-none text-[#F0FDF4]">
+          <span className="font-mono text-[17px] font-bold leading-none text-[#E6EAE8]">
             {percentLabel}
           </span>
-          <span className="mt-1 font-mono text-[7px] font-bold uppercase tracking-[0.11em] text-[#64748B]">
+          <span className="mt-1 font-mono text-[7px] font-bold uppercase tracking-[0.11em] text-[#6C7974]">
             VERIFIED
           </span>
         </div>
       </div>
       <dl className="grid min-w-0 flex-1 grid-cols-3 gap-2 font-mono">
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Total
           </dt>
-          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#F0FDF4]">
+          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#E6EAE8]">
             {total}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Verified
           </dt>
-          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#6EE7B7]">
+          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#A3C4AE]">
             {verified}
           </dd>
         </div>
         <div>
-          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
             Pending
           </dt>
-          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#FCD34D]">
+          <dd className="mt-0.5 text-[16px] font-bold leading-none text-[#E0C08A]">
             {pending}
           </dd>
         </div>
@@ -435,9 +435,9 @@ export default function RangerWorkspace({
                 rate={gauge.rate}
               />
             </div>
-            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#64748B]">
+            <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#6C7974]">
               The gauge counts records in{" "}
-              <code className="text-[#A7F3D0]">
+              <code className="text-[#C2D5C9]">
                 canopy_portal_operational_v1
               </code>{" "}
               in this browser profile. It is not a national verification rate.
@@ -474,14 +474,14 @@ export default function RangerWorkspace({
                     type="button"
                     onClick={() => setInboxFilter(item.id)}
                     aria-pressed={active}
-                    className={`border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
+                    className={`border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
                       active
-                        ? "border-[#10B981]/55 bg-[#10B981]/[0.08] text-[#6EE7B7]"
-                        : "border-white/10 text-[#64748B] hover:border-white/25 hover:text-[#F0FDF4]"
+                        ? "border-[#7DA88B]/55 bg-[#7DA88B]/[0.08] text-[#A3C4AE]"
+                        : "border-white/10 text-[#6C7974] hover:border-white/25 hover:text-[#E6EAE8]"
                     }`}
                   >
                     {item.label}
-                    <span className="ml-1 text-[8px] text-[#64748B]">
+                    <span className="ml-1 text-[8px] text-[#6C7974]">
                       {item.count}
                     </span>
                   </button>
@@ -498,13 +498,13 @@ export default function RangerWorkspace({
                     <span className="mt-1 flex flex-wrap justify-center gap-2">
                       <Link
                         href="/portal/command"
-                        className="border border-white/15 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#D1FAE5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                        className="border border-white/15 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                       >
                         Open Command Center
                       </Link>
                       <Link
                         href="/portal/analyst"
-                        className="border border-white/15 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#D1FAE5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                        className="border border-white/15 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                       >
                         Open Analyst Lab
                       </Link>
@@ -532,14 +532,14 @@ export default function RangerWorkspace({
                         type="button"
                         onClick={() => selectAlert(alert)}
                         aria-pressed={active}
-                        className={`w-full border p-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] ${
+                        className={`w-full border p-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
                           active
-                            ? "border-[#10B981]/55 bg-[#10B981]/[0.06]"
+                            ? "border-[#7DA88B]/55 bg-[#7DA88B]/[0.06]"
                             : "border-white/[0.08] bg-black/20 hover:border-white/25"
                         }`}
                       >
                         <span className="flex flex-wrap items-start justify-between gap-1.5">
-                          <span className="break-all font-mono text-[9.5px] font-bold text-[#F0FDF4]">
+                          <span className="break-all font-mono text-[9.5px] font-bold text-[#E6EAE8]">
                             {alert.id}
                           </span>
                           <StatusBadge tone={alertTone(alert)} dot>
@@ -559,10 +559,10 @@ export default function RangerWorkspace({
                             {QUADRANT_META[alert.quadrant].shortLabel}
                           </span>
                         </span>
-                        <span className="mt-1.5 block break-words font-mono text-[9px] text-[#A7F3D0]">
+                        <span className="mt-1.5 block break-words font-mono text-[9px] text-[#C2D5C9]">
                           {alert.t1Class} → {alert.t2Class}
                         </span>
-                        <span className="mt-1 block break-words font-mono text-[8px] text-[#64748B]">
+                        <span className="mt-1 block break-words font-mono text-[8px] text-[#6C7974]">
                           {alert.assignedOfficer} · {alert.sourceLabel} ·{" "}
                           {formatUtcDateTime(alert.timestamp)}
                         </span>
@@ -619,7 +619,7 @@ export default function RangerWorkspace({
               )}
             </div>
             {alerts.length > 0 && unplottedCount > 0 && (
-              <p className="mt-3 border-l-2 border-[#F59E0B]/55 bg-[#F59E0B]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#C9C2B4]">
+              <p className="mt-3 border-l-2 border-[#D4A359]/55 bg-[#D4A359]/[0.04] px-3 py-2 font-mono text-[9px] leading-relaxed text-[#A8B2AC]">
                 {unplottedCount} of {alerts.length} dispatched alerts carry no
                 coordinates from their source (Analyst Lab patches omit
                 coordinates). They are not plotted on the map and remain
@@ -658,8 +658,8 @@ export default function RangerWorkspace({
                 role="status"
                 className={`mt-3 flex items-start justify-between gap-2 border px-3 py-2 font-mono text-[9px] leading-relaxed ${
                   queryNotice.tone === "warn"
-                    ? "border-[#F59E0B]/35 bg-[#F59E0B]/[0.05] text-[#FCD34D]"
-                    : "border-[#38BDF8]/30 bg-[#38BDF8]/[0.05] text-[#A8DDF8]"
+                    ? "border-[#D4A359]/35 bg-[#D4A359]/[0.05] text-[#E0C08A]"
+                    : "border-[#8FA3AD]/30 bg-[#8FA3AD]/[0.05] text-[#BCCAC4]"
                 }`}
               >
                 <span>{queryNotice.text}</span>
@@ -667,7 +667,7 @@ export default function RangerWorkspace({
                   type="button"
                   onClick={() => setQueryNotice(null)}
                   aria-label="Dismiss alert notice"
-                  className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="shrink-0 text-[#6C7974] hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -701,67 +701,67 @@ export default function RangerWorkspace({
                         : "Command escalation"}
                     </StatusBadge>
                   </div>
-                  <p className="telemetry-kicker mb-2 text-[#64748B]">
+                  <p className="telemetry-kicker mb-2 text-[#6C7974]">
                     ALERT RECORD
                   </p>
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 font-mono text-[10px]">
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Alert ID
                       </dt>
-                      <dd className="mt-0.5 break-all font-bold text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-all font-bold text-[#E6EAE8]">
                         {selectedAlert.id}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Tile / evidence key
                       </dt>
-                      <dd className="mt-0.5 break-all text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-all text-[#CFD8D4]">
                         {selectedAlert.tileId}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         T1 class
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-words text-[#E6EAE8]">
                         {selectedAlert.t1Class}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         T2 class
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-words text-[#E6EAE8]">
                         {selectedAlert.t2Class}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Confidence
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {selectedAlert.confidence !== null
                           ? formatPercent(selectedAlert.confidence)
                           : "Not supplied"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         NDVI delta
                       </dt>
-                      <dd className="mt-0.5 text-[#FCD34D]">
+                      <dd className="mt-0.5 text-[#E0C08A]">
                         {selectedAlert.ndviDelta !== null
                           ? selectedAlert.ndviDelta.toFixed(4)
                           : "Not supplied"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Coordinates (lat, lon)
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-words text-[#CFD8D4]">
                         {hasPlottableCoordinates(selectedAlert) &&
                         selectedAlert.lat !== null &&
                         selectedAlert.lon !== null
@@ -770,18 +770,18 @@ export default function RangerWorkspace({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Assigned officer
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-words text-[#CFD8D4]">
                         {selectedAlert.assignedOfficer}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Analyst verdict
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {selectedAlert.analystVerdict
                           ? `${selectedAlert.analystVerdict} · ${
                               QUADRANT_META[selectedAlert.analystVerdict]
@@ -791,42 +791,42 @@ export default function RangerWorkspace({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Dispatched at
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {formatUtcDateTime(selectedAlert.timestamp)}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Hansen GFC status
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#FCD34D]">
+                      <dd className="mt-0.5 break-words text-[#E0C08A]">
                         {selectedAlert.hansenStatus}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Source
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-words text-[#CFD8D4]">
                         {selectedAlert.sourceLabel}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Technical notes
                       </dt>
-                      <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#A7F3D0]">
+                      <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#C2D5C9]">
                         {selectedAlert.technicalNotes || "No technical notes."}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Dispatch notes
                       </dt>
-                      <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#A7F3D0]">
+                      <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#C2D5C9]">
                         {selectedAlert.dispatchNotes || "No dispatch notes."}
                       </dd>
                     </div>
@@ -836,9 +836,9 @@ export default function RangerWorkspace({
                 <div className="min-w-0">
                   {selectedAlert.status === "VERIFIED" &&
                   selectedAlert.fieldVerification ? (
-                    <div className="border border-[#10B981]/35 bg-[#10B981]/[0.045] p-3">
+                    <div className="border border-[#7DA88B]/35 bg-[#7DA88B]/[0.045] p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="telemetry-kicker text-[#6EE7B7]">
+                        <p className="telemetry-kicker text-[#A3C4AE]">
                           FIELD VERIFICATION RECORD
                         </p>
                         <StatusBadge tone="ok" dot>
@@ -847,10 +847,10 @@ export default function RangerWorkspace({
                       </div>
                       <dl className="mt-3 space-y-2.5 font-mono text-[10px]">
                         <div>
-                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                             Field verdict
                           </dt>
-                          <dd className="mt-0.5 break-words text-[14px] font-bold text-[#F0FDF4]">
+                          <dd className="mt-0.5 break-words text-[14px] font-bold text-[#E6EAE8]">
                             {
                               FIELD_VERDICT_LABELS[
                                 selectedAlert.fieldVerification.verdict
@@ -859,34 +859,34 @@ export default function RangerWorkspace({
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                             Verifying officer
                           </dt>
-                          <dd className="mt-0.5 text-[#D1FAE5]">
+                          <dd className="mt-0.5 text-[#CFD8D4]">
                             {selectedAlert.fieldVerification.officer}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                             Verified at
                           </dt>
-                          <dd className="mt-0.5 text-[#D1FAE5]">
+                          <dd className="mt-0.5 text-[#CFD8D4]">
                             {formatUtcDateTime(
                               selectedAlert.fieldVerification.verifiedAt
                             )}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                          <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                             Field notes
                           </dt>
-                          <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#A7F3D0]">
+                          <dd className="mt-0.5 whitespace-pre-wrap break-words leading-relaxed text-[#C2D5C9]">
                             {selectedAlert.fieldVerification.notes ||
                               "No field notes."}
                           </dd>
                         </div>
                       </dl>
-                      <p className="mt-3 border-t border-white/[0.08] pt-2.5 font-mono text-[9px] leading-relaxed text-[#64748B]">
+                      <p className="mt-3 border-t border-white/[0.08] pt-2.5 font-mono text-[9px] leading-relaxed text-[#6C7974]">
                         This alert is verified. The record is read-only and
                         cannot be submitted again. It stays in this browser
                         profile and syncs across tabs.
@@ -895,7 +895,7 @@ export default function RangerWorkspace({
                   ) : selectedAlert.status === "VERIFIED" ? (
                     <div
                       role="alert"
-                      className="border border-[#F59E0B]/40 bg-[#F59E0B]/[0.06] p-3 font-mono text-[10px] leading-relaxed text-[#FCD34D]"
+                      className="border border-[#D4A359]/40 bg-[#D4A359]/[0.06] p-3 font-mono text-[10px] leading-relaxed text-[#E0C08A]"
                     >
                       This alert is marked VERIFIED, but the stored verification
                       record is missing or malformed. The form is locked to avoid
@@ -907,10 +907,10 @@ export default function RangerWorkspace({
                       noValidate
                       className="border border-white/[0.08] bg-black/20 p-3"
                     >
-                      <p className="telemetry-kicker text-[#F59E0B]">
+                      <p className="telemetry-kicker text-[#D4A359]">
                         RECORD GROUND-TRUTH VERDICT
                       </p>
-                      <p className="mt-1.5 font-mono text-[9px] leading-relaxed text-[#64748B]">
+                      <p className="mt-1.5 font-mono text-[9px] leading-relaxed text-[#6C7974]">
                         This records an operator-entered field observation for
                         this demo alert. It does not read sensors or contact a
                         server.
@@ -941,13 +941,13 @@ export default function RangerWorkspace({
                                     setFieldVerdict(option.code);
                                     setFormError(null);
                                   }}
-                                  className="mt-0.5 accent-[#10B981]"
+                                  className="mt-0.5 accent-[#7DA88B]"
                                 />
                                 <span className="min-w-0">
-                                  <span className="block font-mono text-[10px] font-bold text-[#F0FDF4]">
+                                  <span className="block font-mono text-[10px] font-bold text-[#E6EAE8]">
                                     {option.label}
                                   </span>
-                                  <span className="mt-0.5 block font-mono text-[9px] leading-relaxed text-[#64748B]">
+                                  <span className="mt-0.5 block font-mono text-[9px] leading-relaxed text-[#6C7974]">
                                     {option.description}
                                   </span>
                                 </span>
@@ -998,7 +998,7 @@ export default function RangerWorkspace({
                       {formError && (
                         <div
                           role="alert"
-                          className="mt-3 border border-[#F43F5E]/40 bg-[#F43F5E]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#FFB3BA]"
+                          className="mt-3 border border-[#D46A4C]/40 bg-[#D46A4C]/[0.07] px-3 py-2 font-mono text-[10px] leading-relaxed text-[#EBB8A8]"
                         >
                           {formError}
                         </div>
@@ -1007,12 +1007,12 @@ export default function RangerWorkspace({
                       <button
                         type="submit"
                         disabled={!fieldVerdict}
-                        className="portal-btn-primary mt-3 w-full text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                        className="portal-btn-primary mt-3 w-full text-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                       >
                         <Send className="h-3.5 w-3.5" />
                         Submit field verdict
                       </button>
-                      <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#64748B]">
+                      <p className="mt-2 font-mono text-[8px] leading-relaxed text-[#6C7974]">
                         One verification per alert. The alert becomes VERIFIED
                         immediately in Forest Command and in this inbox, and
                         the record cannot be edited.
@@ -1024,29 +1024,29 @@ export default function RangerWorkspace({
             ) : selectedFeature ? (
               <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 <div className="min-w-0 border border-white/[0.08] bg-black/20 p-3">
-                  <p className="telemetry-kicker mb-2 text-[#64748B]">
+                  <p className="telemetry-kicker mb-2 text-[#6C7974]">
                     TILE FEATURE · STATIC GAP ARTIFACT
                   </p>
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 font-mono text-[10px]">
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Tile key
                       </dt>
-                      <dd className="mt-0.5 break-all font-bold text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-all font-bold text-[#E6EAE8]">
                         tile-{getFeatureKey(selectedFeature)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Grid position
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         row {selectedFeature.properties.row}, col{" "}
                         {selectedFeature.properties.col}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         GFW gap quadrant
                       </dt>
                       <dd
@@ -1067,87 +1067,87 @@ export default function RangerWorkspace({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         T1 class
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-words text-[#E6EAE8]">
                         {selectedFeature.properties.class_T1}{" "}
-                        <span className="text-[#64748B]">
+                        <span className="text-[#6C7974]">
                           ({formatPercent(selectedFeature.properties.conf_T1)})
                         </span>
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         T2 class
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#F0FDF4]">
+                      <dd className="mt-0.5 break-words text-[#E6EAE8]">
                         {selectedFeature.properties.class_T2}{" "}
-                        <span className="text-[#64748B]">
+                        <span className="text-[#6C7974]">
                           ({formatPercent(selectedFeature.properties.conf_T2)})
                         </span>
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         DL change score
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {selectedFeature.properties.dl_defor_score.toFixed(4)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         GFW loss fraction
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {formatPercent(
                           selectedFeature.properties.gfw_loss_frac
                         )}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         DL deforestation flag
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {selectedFeature.properties.dl_deforestation
                           ? "Flagged"
                           : "Not flagged"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         GFW deforestation flag
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {selectedFeature.properties.gfw_deforestation
                           ? "Loss flagged"
                           : "No loss flag"}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Change category
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-words text-[#CFD8D4]">
                         {selectedFeature.properties.change_category}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Tile center (lon, lat)
                       </dt>
-                      <dd className="mt-0.5 break-words text-[#D1FAE5]">
+                      <dd className="mt-0.5 break-words text-[#CFD8D4]">
                         {selectedFeature.properties.center[0].toFixed(5)},{" "}
                         {selectedFeature.properties.center[1].toFixed(5)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#64748B]">
+                      <dt className="text-[8px] uppercase tracking-[0.08em] text-[#6C7974]">
                         Area
                       </dt>
-                      <dd className="mt-0.5 text-[#D1FAE5]">
+                      <dd className="mt-0.5 text-[#CFD8D4]">
                         {formatNumber(
                           selectedFeature.properties.area_hectares,
                           2
@@ -1156,7 +1156,7 @@ export default function RangerWorkspace({
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#64748B]">
+                  <p className="mt-3 border-t border-white/[0.07] pt-2.5 font-mono text-[8px] leading-relaxed text-[#6C7974]">
                     NDVI delta is not present in the gap GeoJSON and is not
                     shown. Feature geometry is from the sample gap artifact, not
                     a live GFW tile.
@@ -1164,10 +1164,10 @@ export default function RangerWorkspace({
                 </div>
 
                 <div className="flex min-h-[200px] flex-col items-center justify-center gap-2 border border-dashed border-white/12 bg-black/20 p-5 text-center">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#D1FAE5]">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#CFD8D4]">
                     No dispatched alert for this tile
                   </p>
-                  <p className="max-w-sm font-mono text-[9px] leading-relaxed text-[#64748B]">
+                  <p className="max-w-sm font-mono text-[9px] leading-relaxed text-[#6C7974]">
                     Field verification is enabled after a tile is escalated to
                     the shared alert queue. Open Forest Command to review the
                     tile and dispatch it, or pick an existing alert in the
@@ -1175,7 +1175,7 @@ export default function RangerWorkspace({
                   </p>
                   <Link
                     href="/portal/command"
-                    className="mt-1 border border-white/15 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#D1FAE5] transition-colors hover:border-[#10B981]/45 hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                    className="mt-1 border border-white/15 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
                   >
                     Open Forest Command
                   </Link>
@@ -1201,19 +1201,19 @@ export default function RangerWorkspace({
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border bg-[#06100B]/95 px-4 py-3 font-mono text-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0 ${
+          className={`fixed bottom-4 left-4 right-4 z-[90] mx-auto flex max-w-md items-start gap-2 border bg-[#161D21]/95 px-4 py-3 font-mono text-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:left-auto sm:right-5 sm:mx-0 ${
             toast.tone === "ok"
-              ? "border-[#10B981]/45 text-[#B9FFDC]"
-              : "border-[#F59E0B]/45 text-[#FFE2A8]"
+              ? "border-[#7DA88B]/45 text-[#C9DDD1]"
+              : "border-[#D4A359]/45 text-[#EAD3AE]"
           }`}
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7DA88B]" />
           <span className="flex-1">{toast.text}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss confirmation"
-            className="shrink-0 text-[#64748B] hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="shrink-0 text-[#6C7974] hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

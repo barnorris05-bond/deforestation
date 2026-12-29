@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-[#040807] font-mono text-[#F0FDF4] antialiased selection:bg-[#10B981]/30 selection:text-[#34D399]">
+      <body className="bg-[#0f1417] font-mono text-[#e6eae8] antialiased selection:bg-[#7da88b]/30 selection:text-[#e6eae8]">
         <PortalAuthProvider>{children}</PortalAuthProvider>
         <TransitionCurtain />
       </body>

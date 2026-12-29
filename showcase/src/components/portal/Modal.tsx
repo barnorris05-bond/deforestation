@@ -109,16 +109,16 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`flex max-h-[92vh] w-full flex-col overflow-hidden border border-white/15 bg-[#060B09] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:max-h-[88vh] ${SIZE_CLASSES[size]}`}
+        className={`flex max-h-[92vh] w-full flex-col overflow-hidden border border-white/15 bg-[#161D21] shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:max-h-[88vh] ${SIZE_CLASSES[size]}`}
       >
         <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
           <div className="min-w-0">
             {kicker && (
-              <p className="telemetry-kicker mb-1 text-[#10B981]">{kicker}</p>
+              <p className="telemetry-kicker mb-1 text-[#7DA88B]">{kicker}</p>
             )}
             <h2
               id={titleId}
-              className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#F0FDF4] sm:text-lg"
+              className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#E6EAE8] sm:text-lg"
             >
               {title}
             </h2>
@@ -127,7 +127,7 @@ export default function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/12 text-[#64748B] transition-colors hover:border-[#F43F5E]/55 hover:text-[#F0FDF4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/12 text-[#6C7974] transition-colors hover:border-[#D46A4C]/55 hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -136,7 +136,7 @@ export default function Modal({
           {children}
         </div>
         {footer && (
-          <div className="border-t border-white/10 bg-[#040807] px-4 py-3 sm:px-5">
+          <div className="border-t border-white/10 bg-[#0F1417] px-4 py-3 sm:px-5">
             {footer}
           </div>
         )}

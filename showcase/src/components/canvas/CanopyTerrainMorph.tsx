@@ -81,17 +81,17 @@ const TERRAIN_FRAGMENT_SHADER = /* glsl */ `
     float clearingMask = clamp(max(max(maskQ2, maskQ1), maskQ3), 0.0, 1.0);
 
     // Base intact forest floor vs. cleared agricultural / soil surface
-    vec3 forestFloor = mix(vec3(0.015, 0.08, 0.055), vec3(0.03, 0.20, 0.13), smoothstep(-0.8, 1.4, vElevation));
-    vec3 riverColor = vec3(0.03, 0.24, 0.38);
+    vec3 forestFloor = mix(vec3(0.035, 0.065, 0.06), vec3(0.10, 0.20, 0.16), smoothstep(-0.8, 1.4, vElevation));
+    vec3 riverColor = vec3(0.16, 0.27, 0.32);
 
     // Agricultural grid lines inside cleared polygons
     float gridX = smoothstep(0.92, 1.0, abs(cos(x * 3.1)));
     float gridZ = smoothstep(0.92, 1.0, abs(cos(z * 3.1)));
     float agGrid = max(gridX, gridZ) * 0.45;
 
-    vec3 clearedSoil = mix(vec3(0.32, 0.14, 0.04), vec3(0.75, 0.36, 0.08), agGrid);
+    vec3 clearedSoil = mix(vec3(0.30, 0.16, 0.07), vec3(0.62, 0.32, 0.15), agGrid);
     if (maskQ2 > 0.35) {
-      clearedSoil = mix(clearedSoil, vec3(0.68, 0.12, 0.22), 0.45);
+      clearedSoil = mix(clearedSoil, vec3(0.72, 0.30, 0.22), 0.45);
     }
 
     float localMorph = smoothstep(0.05, 0.85, uMorphProgress) * clearingMask;
@@ -100,27 +100,27 @@ const TERRAIN_FRAGMENT_SHADER = /* glsl */ `
 
     // Subtle cartographic contour isolines
     float contour = smoothstep(0.94, 1.0, abs(sin(vElevation * 9.0)));
-    baseCol += vec3(0.05, 0.35, 0.24) * contour * 0.18;
+    baseCol += vec3(0.22, 0.38, 0.29) * contour * 0.18;
 
     // Optional quadrant highlight pulse
     if (uFilterMode > 0.5 && uFilterMode < 1.5) {
-      baseCol += vec3(0.85, 0.15, 0.28) * maskQ1 * 0.35;
+      baseCol += vec3(0.83, 0.36, 0.28) * maskQ1 * 0.35;
     } else if (uFilterMode >= 1.5 && uFilterMode < 2.5) {
-      baseCol += vec3(0.95, 0.22, 0.34) * maskQ2 * 0.35;
+      baseCol += vec3(0.90, 0.42, 0.32) * maskQ2 * 0.35;
     } else if (uFilterMode >= 2.5 && uFilterMode < 3.5) {
-      baseCol += vec3(0.85, 0.52, 0.08) * maskQ3 * 0.35;
+      baseCol += vec3(0.83, 0.60, 0.30) * maskQ3 * 0.35;
     }
 
     // Cursor proximity telemetry ring
     if (uPointerActive > 0.5) {
       float pDist = length(vec2(x - uPointerLocal.x, z - uPointerLocal.z));
       float pRing = smoothstep(0.18, 0.0, abs(pDist - 2.6));
-      baseCol += vec3(0.18, 0.75, 0.95) * pRing * 0.45;
+      baseCol += vec3(0.55, 0.75, 0.65) * pRing * 0.45;
     }
 
-    // Soft outer perimeter fade into #040807 void
+    // Soft outer perimeter fade into #0f1417 slate void
     float edgeFade = smoothstep(15.0, 11.2, max(abs(x), abs(z)));
-    vec3 finalCol = mix(vec3(0.0156, 0.0313, 0.0274), baseCol, edgeFade);
+    vec3 finalCol = mix(vec3(0.059, 0.078, 0.090), baseCol, edgeFade);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -135,13 +135,13 @@ const _rayDir = new THREE.Vector3();
 const _cursorWorld = new THREE.Vector3();
 const _localCursor = new THREE.Vector3();
 
-const _canopyA = new THREE.Color(0.06, 0.65, 0.38); // #10B981 Sentinel Emerald
-const _canopyB = new THREE.Color(0.03, 0.52, 0.34); // #059669 Deep Emerald
-const _canopyC = new THREE.Color(0.18, 0.88, 0.58); // #34D399 Chlorophyll Mint
+const _canopyA = new THREE.Color(0.49, 0.66, 0.55); // #7DA88B Lichen Canopy
+const _canopyB = new THREE.Color(0.40, 0.56, 0.45); // #668E74 Deep Lichen
+const _canopyC = new THREE.Color(0.62, 0.75, 0.66); // #9FC0A9 Pale Sage
 
-const _hdrQ1 = new THREE.Color(3.6, 0.32, 0.48); // #F43F5E Consensus Loss
-const _hdrQ2 = new THREE.Color(4.2, 0.26, 0.44); // #F43F5E Unreported Frontier Clearing
-const _hdrQ3 = new THREE.Color(3.4, 1.85, 0.18); // #F59E0B Spectral Amber Early Commission
+const _hdrQ1 = new THREE.Color(3.3, 1.66, 1.19); // #D46A4C Consensus Loss
+const _hdrQ2 = new THREE.Color(3.6, 1.80, 1.25); // #D46A4C Unreported Frontier Clearing
+const _hdrQ3 = new THREE.Color(3.0, 2.25, 0.95); // #D4A359 Dry-Soil Ochre Early Commission
 
 export default function CanopyTerrainMorph({
   isLowPower = false,
@@ -234,7 +234,7 @@ export default function CanopyTerrainMorph({
   const wireMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#10B981",
+        color: "#7DA88B",
         wireframe: true,
         transparent: true,
         opacity: 0.08,
@@ -245,7 +245,7 @@ export default function CanopyTerrainMorph({
   const canopyMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#ffffff",
+        color: "#e6eae8",
         roughness: 0.55,
         metalness: 0.08,
       }),
@@ -255,7 +255,7 @@ export default function CanopyTerrainMorph({
   const beaconMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#ffffff",
+        color: "#e6eae8",
         wireframe: true,
         toneMapped: false,
       }),
