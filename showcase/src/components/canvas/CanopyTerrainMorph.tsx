@@ -118,9 +118,9 @@ const TERRAIN_FRAGMENT_SHADER = /* glsl */ `
       baseCol += vec3(0.55, 0.75, 0.65) * pRing * 0.45;
     }
 
-    // Soft outer perimeter fade into #0f1417 slate void
+    // Soft outer perimeter fade into #11181c Cartographic Slate void
     float edgeFade = smoothstep(15.0, 11.2, max(abs(x), abs(z)));
-    vec3 finalCol = mix(vec3(0.059, 0.078, 0.090), baseCol, edgeFade);
+    vec3 finalCol = mix(vec3(0.067, 0.094, 0.110), baseCol, edgeFade);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -135,9 +135,9 @@ const _rayDir = new THREE.Vector3();
 const _cursorWorld = new THREE.Vector3();
 const _localCursor = new THREE.Vector3();
 
-const _canopyA = new THREE.Color(0.49, 0.66, 0.55); // #7DA88B Lichen Canopy
+const _canopyA = new THREE.Color(0.52, 0.70, 0.58); // #85B294 Lichen Canopy
 const _canopyB = new THREE.Color(0.40, 0.56, 0.45); // #668E74 Deep Lichen
-const _canopyC = new THREE.Color(0.62, 0.75, 0.66); // #9FC0A9 Pale Sage
+const _canopyC = new THREE.Color(0.64, 0.78, 0.69); // #A3C7AF Pale Sage
 
 const _hdrQ1 = new THREE.Color(3.3, 1.66, 1.19); // #D46A4C Consensus Loss
 const _hdrQ2 = new THREE.Color(3.6, 1.80, 1.25); // #D46A4C Unreported Frontier Clearing
@@ -234,7 +234,7 @@ export default function CanopyTerrainMorph({
   const wireMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#7DA88B",
+        color: "#85B294",
         wireframe: true,
         transparent: true,
         opacity: 0.08,
@@ -245,7 +245,7 @@ export default function CanopyTerrainMorph({
   const canopyMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#e6eae8",
+        color: "#eef2f0",
         roughness: 0.55,
         metalness: 0.08,
       }),
@@ -255,7 +255,7 @@ export default function CanopyTerrainMorph({
   const beaconMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#e6eae8",
+        color: "#eef2f0",
         wireframe: true,
         toneMapped: false,
       }),

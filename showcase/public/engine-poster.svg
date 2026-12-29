@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Static canopy engine poster">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0f1417"/>
-      <stop offset="0.55" stop-color="#161d21"/>
-      <stop offset="1" stop-color="#1b262a"/>
+      <stop offset="0" stop-color="#11181c"/>
+      <stop offset="0.55" stop-color="#1a2429"/>
+      <stop offset="1" stop-color="#223036"/>
     </linearGradient>
     <linearGradient id="ridgeA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3c6b52"/>
-      <stop offset="1" stop-color="#1b2a23"/>
+      <stop offset="0" stop-color="#2d5a43"/>
+      <stop offset="1" stop-color="#182b22"/>
     </linearGradient>
     <linearGradient id="ridgeB" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6e9a80"/>
-      <stop offset="1" stop-color="#24402f"/>
+      <stop offset="0" stop-color="#85b294"/>
+      <stop offset="1" stop-color="#244032"/>
     </linearGradient>
   </defs>
   <rect width="640" height="360" fill="url(#sky)"/>
   <circle cx="470" cy="96" r="46" fill="#8fa3ad" opacity="0.16"/>
-  <circle cx="470" cy="96" r="21" fill="#9fc0a9" opacity="0.35"/>
+  <circle cx="470" cy="96" r="21" fill="#85b294" opacity="0.35"/>
   <path d="M0 236 L84 176 L150 212 L232 148 L322 224 L398 170 L486 226 L560 182 L640 232 L640 360 L0 360 Z" fill="url(#ridgeA)" opacity="0.85"/>
   <path d="M0 286 L96 232 L184 268 L268 208 L360 274 L452 226 L540 278 L640 236 L640 360 L0 360 Z" fill="url(#ridgeB)" opacity="0.8"/>
-  <g stroke="#9fc0a9" stroke-opacity="0.14" stroke-width="1">
+  <g stroke="#85b294" stroke-opacity="0.16" stroke-width="1">
     <path d="M0 320 H640"/><path d="M0 340 H640"/><path d="M120 300 V360"/><path d="M240 290 V360"/><path d="M360 300 V360"/><path d="M480 290 V360"/>
   </g>
-  <text x="24" y="34" font-family="monospace" font-size="12" fill="#a3c4ae" fill-opacity="0.85" letter-spacing="2">STATIC POSTER · ENGINE PREVIEW</text>
-  <text x="24" y="54" font-family="monospace" font-size="10" fill="#9aa6a1" letter-spacing="1.5">NO LIVE WEBGL IN THE APP SHELL</text>
+  <text x="24" y="34" font-family="monospace" font-size="12" fill="#85b294" fill-opacity="0.9" letter-spacing="2">STATIC POSTER · ENGINE PREVIEW</text>
+  <text x="24" y="54" font-family="monospace" font-size="10" fill="#a5b2ac" letter-spacing="1.5">NO LIVE WEBGL IN THE APP SHELL</text>
 </svg>

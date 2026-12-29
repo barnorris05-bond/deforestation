@@ -7,8 +7,8 @@ interface ProbabilityBarsProps {
 }
 
 const CLASS_COLORS: Record<string, string> = {
-  Forest: "#7DA88B",
-  HerbaceousVegetation: "#9FC0A9",
+  Forest: "#85B294",
+  HerbaceousVegetation: "#A3C7AF",
   AnnualCrop: "#D4A359",
   Pasture: "#D4A359",
   PermanentCrop: "#E0C08A",
@@ -31,7 +31,7 @@ export default function ProbabilityBars({
         {rows.map((row) => {
           const value = row.probability;
           const pct = value === null ? 0 : Math.max(0, Math.min(1, value)) * 100;
-          const color = CLASS_COLORS[row.className] ?? "#6C7974";
+          const color = CLASS_COLORS[row.className] ?? "#76857F";
           return (
             <li key={row.className}>
               <div className="flex items-baseline justify-between gap-2 font-mono text-[10px]">
@@ -41,13 +41,13 @@ export default function ProbabilityBars({
                     className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="truncate font-medium text-[#CFD8D4]">
+                  <span className="truncate font-medium text-[#A5B2AC]">
                     {row.className}
                   </span>
                 </span>
                 <span
                   className={`shrink-0 font-bold tabular-nums ${
-                    value === null ? "text-[#6C7974]" : "text-[#E6EAE8]"
+                    value === null ? "text-[#76857F]" : "text-[#EEF2F0]"
                   }`}
                 >
                   {value === null ? "not supplied" : `${pct.toFixed(2)}%`}
@@ -77,7 +77,7 @@ export default function ProbabilityBars({
           );
         })}
       </ul>
-      <p className="mt-3 font-mono text-[9px] leading-relaxed text-[#6C7974]">
+      <p className="mt-3 font-mono text-[9px] leading-relaxed text-[#76857F]">
         {normalized
           ? caption ?? "Complete 10-class distribution renormalized to sum to 1.000."
           : hasValues

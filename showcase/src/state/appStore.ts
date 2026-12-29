@@ -23,7 +23,7 @@ export const useAppStore = create<AppState>()(
       sidebarCollapsed: false,
       mobileNavOpen: false,
       paletteOpen: false,
-      theme: "orbital",
+      theme: "editorial",
       badges: { openAlerts: 0, activeRuns: 0, tier1Signals: 0 },
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setMobileNav: (mobileNavOpen) => set({ mobileNavOpen }),
@@ -32,7 +32,7 @@ export const useAppStore = create<AppState>()(
       setBadge: (key, value) => set((s) => ({ badges: { ...s.badges, [key]: value } })),
     }),
     {
-      name: "bp-app-ui",
+      name: "bp-app-ui-v2",
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ sidebarCollapsed: s.sidebarCollapsed, theme: s.theme }),
       skipHydration: true,

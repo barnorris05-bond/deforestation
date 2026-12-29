@@ -41,11 +41,11 @@ const QUADRANT_FILTERS: Array<{
   label: string;
   accent: string;
 }> = [
-  { id: "ALL", label: "ALL QUADRANTS", accent: "#E6EAE8" },
+  { id: "ALL", label: "ALL QUADRANTS", accent: "#EEF2F0" },
   { id: "Q1", label: "Q1 CONFIRMED LOSS", accent: "#D46A4C" },
   { id: "Q2", label: "Q2 OMISSION GAP", accent: "#DE8A70" },
   { id: "Q3", label: "Q3 EARLY COMMISSION", accent: "#D4A359" },
-  { id: "Q4", label: "Q4 INTACT CANOPY", accent: "#7DA88B" },
+  { id: "Q4", label: "Q4 INTACT CANOPY", accent: "#85B294" },
 ];
 
 function CornerBrackets() {
@@ -233,11 +233,11 @@ export default function ScrollSections() {
                 trigger={activeAct === 0}
               />
             </p>
-            <h1 className="display-heading text-3xl font-extrabold text-[#E6EAE8] sm:text-5xl lg:text-[54px]">
+            <h1 className="display-heading text-3xl font-extrabold text-[#EEF2F0] sm:text-5xl lg:text-[54px]">
               MAPPING THE{" "}
               <span className="text-[#D46A4C]">DEFORESTATION</span> GAP
             </h1>
-            <p className="mt-4 max-w-xl font-mono text-[13px] leading-[1.65] text-[#CFD8D4]/70">
+            <p className="mt-4 max-w-xl font-mono text-[13px] leading-[1.65] text-[#A5B2AC]/70">
               High-resolution 10m Copernicus Sentinel-2 MSI acquisition across
               active tropical fronts in Rondônia, Brazil (
               <code className="text-[#8FA3AD]">EPSG:32720</code>), bridging
@@ -249,7 +249,7 @@ export default function ScrollSections() {
               <Link
                 href="/login"
                 onMouseEnter={() => soundEngine.playTick(1460)}
-                className="relative inline-flex items-center gap-2 border border-[#7DA88B]/45 bg-[#7DA88B]/10 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#7DA88B] transition-colors hover:bg-[#7DA88B]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="relative inline-flex items-center gap-2 border border-[#85B294]/45 bg-[#85B294]/10 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#85B294] transition-colors hover:bg-[#85B294]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <CornerBrackets />
                 <span>OPEN PORTAL GATEWAY</span>
@@ -259,7 +259,7 @@ export default function ScrollSections() {
                 type="button"
                 onClick={() => openMetrics("benchmark")}
                 onMouseEnter={() => soundEngine.playTick(1460)}
-                className="relative inline-flex items-center gap-2 border border-white/20 bg-black/30 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#CFD8D4] transition-colors hover:border-white/40 hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="relative inline-flex items-center gap-2 border border-white/20 bg-[#11181c]/30 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#A5B2AC] transition-colors hover:border-white/40 hover:text-[#EEF2F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <Database className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>INSPECT BENCHMARK TELEMETRY</span>
@@ -278,10 +278,10 @@ export default function ScrollSections() {
                   className="hud-glass relative px-3.5 py-2.5"
                 >
                   <CornerBrackets />
-                  <div className="font-mono text-[9px] tracking-[0.16em] text-[#6C7974]">
+                  <div className="font-mono text-[9px] tracking-[0.16em] text-[#76857F]">
                     {badge.label}
                   </div>
-                  <div className="mt-1 font-mono text-xs font-bold tracking-wider text-[#E6EAE8]">
+                  <div className="mt-1 font-mono text-xs font-bold tracking-wider text-[#EEF2F0]">
                     {badge.value}
                   </div>
                 </div>
@@ -311,13 +311,13 @@ export default function ScrollSections() {
                 trigger={activeAct === 1}
               />
             </p>
-            <h2 className="display-heading text-3xl font-extrabold text-[#E6EAE8] sm:text-4xl">
+            <h2 className="display-heading text-3xl font-extrabold text-[#EEF2F0] sm:text-4xl">
               <TextScramble
                 text="RESNET50 SPECTRAL INTELLIGENCE."
                 trigger={activeAct === 1}
               />
             </h2>
-            <p className="mt-3 font-mono text-[12px] leading-[1.65] text-[#CFD8D4]/70">
+            <p className="mt-3 font-mono text-[12px] leading-[1.65] text-[#A5B2AC]/70">
               {metrics ? (
                 <>
                   Two-phase differential transfer learning (
@@ -329,11 +329,11 @@ export default function ScrollSections() {
                     T = {metrics.temperature.toFixed(4)}
                   </span>
                   ) compresses Expected Calibration Error from{" "}
-                  <span className="text-[#E6EAE8]">
+                  <span className="text-[#EEF2F0]">
                     {metrics.ece_before.toFixed(4)}
                   </span>{" "}
                   to{" "}
-                  <span className="text-[#7DA88B]">
+                  <span className="text-[#85B294]">
                     {metrics.ece_after.toFixed(4)}
                   </span>
                   .
@@ -353,23 +353,23 @@ export default function ScrollSections() {
 
             <div className="mt-4 grid grid-cols-3 gap-2.5 border-y border-white/10 py-3">
               <div>
-                <div className="font-mono text-[9px] tracking-[0.14em] text-[#6C7974]">
+                <div className="font-mono text-[9px] tracking-[0.14em] text-[#76857F]">
                   TEST ACCURACY
                 </div>
-                <div className="mt-0.5 font-mono text-lg font-bold text-[#7DA88B]">
+                <div className="mt-0.5 font-mono text-lg font-bold text-[#85B294]">
                   {metrics ? formatPercent(metrics.accuracy) : "—"}
                 </div>
               </div>
               <div>
-                <div className="font-mono text-[9px] tracking-[0.14em] text-[#6C7974]">
+                <div className="font-mono text-[9px] tracking-[0.14em] text-[#76857F]">
                   COHEN&apos;S κ
                 </div>
-                <div className="mt-0.5 font-mono text-lg font-bold text-[#E6EAE8]">
+                <div className="mt-0.5 font-mono text-lg font-bold text-[#EEF2F0]">
                   {metrics ? metrics.cohen_kappa.toFixed(4) : "—"}
                 </div>
               </div>
               <div>
-                <div className="font-mono text-[9px] tracking-[0.14em] text-[#6C7974]">
+                <div className="font-mono text-[9px] tracking-[0.14em] text-[#76857F]">
                   ECE REDUCTION
                 </div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-[#D4A359]">
@@ -392,7 +392,7 @@ export default function ScrollSections() {
                 type="button"
                 onClick={() => openMetrics("benchmark")}
                 onMouseEnter={() => soundEngine.playTick(1460)}
-                className="relative inline-flex items-center gap-2 border border-[#7DA88B]/45 bg-[#7DA88B]/10 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#7DA88B] transition-colors hover:bg-[#7DA88B]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="relative inline-flex items-center gap-2 border border-[#85B294]/45 bg-[#85B294]/10 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#85B294] transition-colors hover:bg-[#85B294]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <CornerBrackets />
                 <span>INSPECT FULL CLASS TELEMETRY &gt;</span>
@@ -423,13 +423,13 @@ export default function ScrollSections() {
                 trigger={activeAct === 2}
               />
             </p>
-            <h2 className="display-heading text-3xl font-extrabold text-[#E6EAE8] sm:text-4xl">
+            <h2 className="display-heading text-3xl font-extrabold text-[#EEF2F0] sm:text-4xl">
               <TextScramble
                 text="BEYOND PIXEL THRESHOLDS."
                 trigger={activeAct === 2}
               />
             </h2>
-            <p className="mt-4 font-mono text-[12px] leading-[1.65] text-[#CFD8D4]/70">
+            <p className="mt-4 font-mono text-[12px] leading-[1.65] text-[#A5B2AC]/70">
               {gap
                 ? `Co-registered bi-temporal CNN transitions (T₁ ${gap.aoi.t1_year} → T₂ ${gap.aoi.t2_year}) cross-referenced against Hansen GFC lossyear isolate `
                 : "Co-registered bi-temporal CNN transitions cross-referenced against Hansen GFC lossyear isolate "}
@@ -468,9 +468,9 @@ export default function ScrollSections() {
                       borderColor: active
                         ? item.accent
                         : "rgba(255,255,255,0.14)",
-                      color: active ? item.accent : "#6C7974",
+                      color: active ? item.accent : "#76857F",
                     }}
-                    className="border bg-black/40 px-2.5 py-1.5 font-mono text-[9px] font-bold tracking-[0.1em] transition-all hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                    className="border bg-[#11181c]/40 px-2.5 py-1.5 font-mono text-[9px] font-bold tracking-[0.1em] transition-all hover:text-[#EEF2F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
                   >
                     {item.label}
                     {count !== null && (
@@ -485,7 +485,7 @@ export default function ScrollSections() {
 
             {activeQuadrantDetail && (
               <div
-                className="mt-4 border-l-2 bg-black/45 p-3 font-mono text-[11px] leading-relaxed text-[#E6EAE8]"
+                className="mt-4 border-l-2 bg-[#11181c]/45 p-3 font-mono text-[11px] leading-relaxed text-[#EEF2F0]"
                 style={{ borderLeftColor: activeQuadrantDetail.color }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
@@ -503,35 +503,35 @@ export default function ScrollSections() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[#CFD8D4]/70">
+                <p className="mt-1 text-[#A5B2AC]/70">
                   {activeQuadrantDetail.description}
                 </p>
               </div>
             )}
 
             {gap && (
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] text-[#6C7974]">
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] text-[#76857F]">
                 <span>
                   AGREEMENT{" "}
-                  <span className="font-bold text-[#E6EAE8]">
+                  <span className="font-bold text-[#EEF2F0]">
                     {formatPercent(gap.metrics.agreement_rate)}
                   </span>
                 </span>
                 <span>
                   MCNEMAR p ={" "}
-                  <span className="font-bold text-[#E6EAE8]">
+                  <span className="font-bold text-[#EEF2F0]">
                     {gap.mcnemar.p_value.toFixed(4)}
                   </span>
                 </span>
                 <span>
                   MORAN&apos;S I{" "}
-                  <span className="font-bold text-[#E6EAE8]">
+                  <span className="font-bold text-[#EEF2F0]">
                     {gap.morans_i ? gap.morans_i.I.toFixed(4) : "not available"}
                   </span>
                 </span>
                 <span>
                   SAMPLE n ={" "}
-                  <span className="font-bold text-[#E6EAE8]">{gap.n_tiles}</span>
+                  <span className="font-bold text-[#EEF2F0]">{gap.n_tiles}</span>
                 </span>
               </div>
             )}
@@ -545,7 +545,7 @@ export default function ScrollSections() {
                 <button
                   type="button"
                   onClick={() => void loadData()}
-                  className="inline-flex items-center gap-1 border border-[#D4A359]/40 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.09em] text-[#E6EAE8] hover:bg-[#D4A359]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                  className="inline-flex items-center gap-1 border border-[#D4A359]/40 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.09em] text-[#EEF2F0] hover:bg-[#D4A359]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
                 >
                   <RotateCw className="h-3 w-3" aria-hidden="true" />
                   Retry
@@ -557,7 +557,7 @@ export default function ScrollSections() {
               type="button"
               onClick={() => openMetrics("taxonomy")}
               onMouseEnter={() => soundEngine.playTick(1460)}
-              className="relative mt-5 inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#E6EAE8] transition-all hover:border-[#D46A4C]/60 hover:text-[#D46A4C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+              className="relative mt-5 inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#EEF2F0] transition-all hover:border-[#D46A4C]/60 hover:text-[#D46A4C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             >
               <CornerBrackets />
               <span>MCNEMAR χ² &amp; MORAN&apos;S I DIAGNOSTICS &gt;</span>
@@ -576,17 +576,17 @@ export default function ScrollSections() {
         >
           <div className="pointer-events-auto max-h-[calc(100vh-176px)] w-full max-w-6xl overflow-y-auto overflow-x-hidden py-1">
             <div className="text-center">
-              <p className="telemetry-kicker mb-1.5 text-[#7DA88B]">
+              <p className="telemetry-kicker mb-1.5 text-[#85B294]">
                 <TextScramble
                   text="// 04 [CANOPY // GFW — PORTAL WORKSPACES & OPEN SCIENCE]"
                   trigger={activeAct === 3}
                 />
               </p>
-              <h2 className="display-heading text-3xl font-extrabold text-[#E6EAE8] sm:text-4xl">
+              <h2 className="display-heading text-3xl font-extrabold text-[#EEF2F0] sm:text-4xl">
                 ONE CANOPY.{" "}
-                <span className="text-[#7DA88B]">FOUR WORKSPACES.</span>
+                <span className="text-[#85B294]">FOUR WORKSPACES.</span>
               </h2>
-              <p className="mx-auto mt-2 max-w-2xl font-mono text-[10.5px] leading-relaxed text-[#CFD8D4]/70">
+              <p className="mx-auto mt-2 max-w-2xl font-mono text-[10.5px] leading-relaxed text-[#A5B2AC]/70">
                 Move from orbital evidence to field verification. Each role
                 enters a dedicated workspace with shared alert state and
                 clearly labelled live, static and demo data.
@@ -604,17 +604,17 @@ export default function ScrollSections() {
 
             <div className="mt-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <p className="telemetry-kicker text-[10px] text-[#7DA88B]">
+                <p className="telemetry-kicker text-[10px] text-[#85B294]">
                   ROLE GATEWAY
                 </p>
-                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
+                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#76857F]">
                   Frontend demo auth · browser-local session and alerts
                 </span>
               </div>
               <PortalRoleGrid />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 font-mono text-[9px] text-[#6C7974]">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 font-mono text-[9px] text-[#76857F]">
               {integrity ? (
                 <span>
                   LOCAL SNAPSHOT: {integrity.workspace_audit.checks_passed}/
@@ -636,7 +636,7 @@ export default function ScrollSections() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={() => soundEngine.playTick(1520)}
-                className="inline-flex items-center gap-1.5 text-[#CFD8D4] transition-colors hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="inline-flex items-center gap-1.5 text-[#A5B2AC] transition-colors hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <GitBranch className="h-3 w-3" aria-hidden="true" />
                 GitHub source &amp; weights
@@ -646,7 +646,7 @@ export default function ScrollSections() {
                 href={DOCUMENTATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#CFD8D4] transition-colors hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="inline-flex items-center gap-1.5 text-[#A5B2AC] transition-colors hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 Documentation
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -656,7 +656,7 @@ export default function ScrollSections() {
                 type="button"
                 onClick={() => openMetrics("benchmark")}
                 onMouseEnter={() => soundEngine.playTick(1460)}
-                className="inline-flex items-center gap-1.5 border border-[#7DA88B]/45 bg-[#7DA88B]/10 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#7DA88B] transition-colors hover:bg-[#7DA88B]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="inline-flex items-center gap-1.5 border border-[#85B294]/45 bg-[#85B294]/10 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#85B294] transition-colors hover:bg-[#85B294]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <Database className="h-3 w-3" aria-hidden="true" />
                 Benchmark telemetry
@@ -666,7 +666,7 @@ export default function ScrollSections() {
                 <button
                   type="button"
                   onClick={() => void loadData()}
-                  className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                  className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#A5B2AC] transition-colors hover:border-[#85B294]/45 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
                 >
                   <RotateCw className="h-3 w-3" aria-hidden="true" />
                   Retry data fetch

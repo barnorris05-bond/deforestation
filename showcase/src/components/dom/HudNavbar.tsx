@@ -101,7 +101,7 @@ export default function HudNavbar() {
       <div className="h-[2px] w-full overflow-hidden bg-white/5">
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-gradient-to-r from-[#7DA88B] via-[#8FA3AD] to-[#D4A359]"
+          className="h-full w-full origin-left bg-gradient-to-r from-[#85B294] via-[#8FA3AD] to-[#D4A359]"
           style={{ transform: "scaleX(0)" }}
         />
       </div>
@@ -112,18 +112,18 @@ export default function HudNavbar() {
           type="button"
           onClick={() => handleJump(0)}
           onMouseEnter={() => soundEngine.playTick(1100)}
-          className="hud-glass pointer-events-auto group flex shrink-0 items-center gap-2.5 rounded-full px-3 py-2 transition-colors hover:border-[#7DA88B]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+          className="hud-glass pointer-events-auto group flex shrink-0 items-center gap-2.5 rounded-full px-3 py-2 transition-colors hover:border-[#85B294]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
           aria-label="CANOPY GFW. Return to Act 01 Orbital Overview"
         >
           <CanopyEmblem
             size={24}
-            className="text-[#7DA88B] transition-transform duration-500 group-hover:rotate-45"
+            className="text-[#85B294] transition-transform duration-500 group-hover:rotate-45"
           />
           <span className="leading-none">
-            <span className="block font-mono text-[10px] font-bold tracking-[0.14em] text-[#E6EAE8] sm:text-[11px] sm:tracking-[0.16em]">
-              CANOPY <span className="text-[#7DA88B]">{"//"}</span> GFW
+            <span className="block font-mono text-[10px] font-bold tracking-[0.14em] text-[#EEF2F0] sm:text-[11px] sm:tracking-[0.16em]">
+              CANOPY <span className="text-[#85B294]">{"//"}</span> GFW
             </span>
-            <span className="mt-1 hidden font-mono text-[7.5px] font-medium tracking-[0.13em] text-[#6C7974] lg:block">
+            <span className="mt-1 hidden font-mono text-[7.5px] font-medium tracking-[0.13em] text-[#76857F] lg:block">
               OPERATIONAL INTELLIGENCE CLOUD
             </span>
           </span>
@@ -144,7 +144,7 @@ export default function HudNavbar() {
               type="button"
               onClick={() => handleJump(item.id)}
               onMouseEnter={() => soundEngine.playTick(1280)}
-              className="whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[9.5px] font-medium tracking-[0.12em] text-[#A3C4AE]/70 transition-all duration-300 hover:text-[#E6EAE8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] data-[active=true]:bg-[#7DA88B]/15 data-[active=true]:text-[#9FC0A9] data-[active=true]:shadow-[0_0_16px_rgba(125,168,139,0.2)]"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[9.5px] font-medium tracking-[0.12em] text-[#A5B2AC]/80 transition-all duration-300 hover:text-[#EEF2F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] data-[active=true]:bg-[#85B294]/15 data-[active=true]:text-[#A3C7AF] data-[active=true]:shadow-[0_0_16px_rgba(133,178,148,0.2)]"
             >
               {item.label}
             </button>
@@ -157,10 +157,10 @@ export default function HudNavbar() {
             type="button"
             onClick={handleToggleAudio}
             aria-label={audioOn ? "Mute orbital audio" : "Enable orbital audio"}
-            className={`hud-glass flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
+            className={`hud-glass flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] ${
               audioOn
-                ? "border-[#7DA88B]/55 text-[#7DA88B]"
-                : "text-[#6C7974] hover:text-[#E6EAE8]"
+                ? "border-[#85B294]/55 text-[#85B294]"
+                : "text-[#76857F] hover:text-[#EEF2F0]"
             }`}
             title={
               audioOn
@@ -179,7 +179,7 @@ export default function HudNavbar() {
             type="button"
             onClick={handleOpenMetrics}
             onMouseEnter={() => soundEngine.playTick(1350)}
-            className="hud-glass hidden h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#E6EAE8] transition-all hover:border-[#8FA3AD]/60 hover:text-[#9FC0A9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] sm:flex"
+            className="hud-glass hidden h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#EEF2F0] transition-all hover:border-[#8FA3AD]/60 hover:text-[#A3C7AF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] sm:flex"
           >
             <BarChart3 className="h-3.5 w-3.5 text-[#8FA3AD]" aria-hidden="true" />
             <span>METRICS</span>
@@ -191,12 +191,12 @@ export default function HudNavbar() {
                 href={activeRole.workspaceHref}
                 title={`${activeRole.user} · ${activeRole.displayName}`}
                 aria-label={`Open ${activeRole.displayName} workspace`}
-                className="hud-glass inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#E6EAE8] transition-all hover:border-[#7DA88B]/50 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="hud-glass inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#EEF2F0] transition-all hover:border-[#85B294]/50 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <span className="hidden sm:inline">{activeRole.shortName}</span>
                 <span className="sm:hidden">PORTAL</span>
                 <ArrowUpRight
-                  className="h-3 w-3 text-[#7DA88B]"
+                  className="h-3 w-3 text-[#85B294]"
                   aria-hidden="true"
                 />
               </Link>
@@ -208,18 +208,18 @@ export default function HudNavbar() {
                 onClick={handleLogout}
                 aria-label={`Sign out ${activeRole.user}`}
                 title="Sign out demo session"
-                className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-[#6C7974] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-[#76857F] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </>
           ) : (
             <EnterWorkspaceLink
-              theme="orbital"
+              theme="editorial"
               ariaLabel="Open workspace"
-              className="hud-glass inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#E6EAE8] transition-all hover:border-[#7DA88B]/50 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+              className="hud-glass inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#EEF2F0] transition-all hover:border-[#85B294]/50 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             >
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#7DA88B]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#85B294]" aria-hidden="true" />
               <span>OPEN WORKSPACE</span>
             </EnterWorkspaceLink>
           )}
@@ -229,7 +229,7 @@ export default function HudNavbar() {
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => soundEngine.playTick(1350)}
-            className="hud-glass hidden h-9 items-center gap-1 rounded-full px-3 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#E6EAE8] transition-all hover:border-[#7DA88B]/50 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] 2xl:flex"
+            className="hud-glass hidden h-9 items-center gap-1 rounded-full px-3 font-mono text-[9.5px] font-bold tracking-[0.12em] text-[#EEF2F0] transition-all hover:border-[#85B294]/50 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] 2xl:flex"
           >
             <span>GITHUB</span>
             <ArrowUpRight
@@ -244,7 +244,7 @@ export default function HudNavbar() {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="landing-mobile-menu"
-            className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] xl:hidden"
+            className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-[#A5B2AC] transition-colors hover:border-[#85B294]/45 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] xl:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -258,7 +258,7 @@ export default function HudNavbar() {
       {mobileOpen && (
         <div
           id="landing-mobile-menu"
-          className="pointer-events-auto border-t border-white/10 bg-[#0F1417]/95 px-4 py-4 backdrop-blur-xl xl:hidden"
+          className="pointer-events-auto border-t border-white/10 bg-[#11181C]/95 px-4 py-4 backdrop-blur-xl xl:hidden"
         >
           <nav
             aria-label="Landing narrative sections mobile"
@@ -269,7 +269,7 @@ export default function HudNavbar() {
                 key={item.id}
                 type="button"
                 onClick={() => handleJump(item.id)}
-                className="border border-white/10 bg-white/[0.02] px-3 py-2 text-left font-mono text-[9.5px] font-bold tracking-[0.1em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="border border-white/10 bg-white/[0.02] px-3 py-2 text-left font-mono text-[9.5px] font-bold tracking-[0.1em] text-[#A5B2AC] transition-colors hover:border-[#85B294]/45 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 {item.label}
               </button>
@@ -282,7 +282,7 @@ export default function HudNavbar() {
                 <Link
                   href={activeRole.workspaceHref}
                   onClick={() => setMobileOpen(false)}
-                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                  className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
                 >
                   Open {activeRole.shortName} workspace
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -291,7 +291,7 @@ export default function HudNavbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#9AA6A1] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                  className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#A5B2AC] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
                 >
                   <LogOut className="h-3 w-3" aria-hidden="true" />
                   Sign out
@@ -299,9 +299,9 @@ export default function HudNavbar() {
               </>
             ) : (
               <EnterWorkspaceLink
-                theme="orbital"
+                theme="editorial"
                 ariaLabel="Open workspace"
-                className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+                className="portal-btn-primary text-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 Open workspace
@@ -310,9 +310,9 @@ export default function HudNavbar() {
             <button
               type="button"
               onClick={handleOpenMetrics}
-              className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+              className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#A5B2AC] transition-colors hover:border-[#85B294]/45 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             >
-              <BarChart3 className="h-3 w-3 text-[#7DA88B]" aria-hidden="true" />
+              <BarChart3 className="h-3 w-3 text-[#85B294]" aria-hidden="true" />
               Benchmark telemetry
             </button>
             <a
@@ -320,7 +320,7 @@ export default function HudNavbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#CFD8D4] transition-colors hover:border-[#7DA88B]/45 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+              className="inline-flex h-8 items-center gap-1.5 border border-white/12 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[#A5B2AC] transition-colors hover:border-[#85B294]/45 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             >
               GitHub
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

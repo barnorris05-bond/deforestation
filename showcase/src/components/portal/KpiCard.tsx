@@ -23,12 +23,12 @@ export default function KpiCard({
   value,
   sublabel,
   detail,
-  accent = "#7DA88B",
+  accent = "#85B294",
   source = "LIVE API",
   icon,
 }: KpiCardProps) {
   return (
-    <article className="relative overflow-hidden border border-white/[0.09] bg-[#161D21]/85 p-4">
+    <article className="relative overflow-hidden border border-white/[0.09] bg-[#1A2429]/85 p-4">
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px opacity-70"
@@ -37,24 +37,24 @@ export default function KpiCard({
         }}
       />
       <div className="flex items-start justify-between gap-2">
-        <p className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#6C7974]">
+        <p className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#76857F]">
           {label}
         </p>
         {icon ?? <StatusBadge tone={SOURCE_TONE[source]}>{source}</StatusBadge>}
       </div>
       <p
-        className="mt-2.5 font-mono text-[26px] font-bold leading-none tracking-tight text-[#E6EAE8]"
+        className="mt-2.5 font-mono text-[26px] font-bold leading-none tracking-tight text-[#EEF2F0]"
         style={{ color: accent }}
       >
         {value}
       </p>
       {sublabel && (
-        <p className="mt-2 font-mono text-[10px] font-medium text-[#CFD8D4]">
+        <p className="mt-2 font-mono text-[10px] font-medium text-[#A5B2AC]">
           {sublabel}
         </p>
       )}
       {detail && (
-        <p className="mt-1 font-mono text-[10px] leading-relaxed text-[#6C7974]">
+        <p className="mt-1 font-mono text-[10px] leading-relaxed text-[#76857F]">
           {detail}
         </p>
       )}

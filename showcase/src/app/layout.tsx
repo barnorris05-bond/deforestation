@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import { PortalAuthProvider } from "@/state/portalAuth";
 import { TransitionCurtain } from "@/components/transition/TransitionCurtain";
 import "./globals.css";
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["700", "800"],
+const syne = localFont({
+  src: [
+    { path: "./fonts/syne-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/syne-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/jetbrains-mono-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
@@ -41,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-[#0f1417] font-mono text-[#e6eae8] antialiased selection:bg-[#7da88b]/30 selection:text-[#e6eae8]">
+      <body className="bg-sw-bg font-mono text-sw-fg antialiased selection:bg-sw-accent/25 selection:text-sw-fg">
         <PortalAuthProvider>{children}</PortalAuthProvider>
         <TransitionCurtain />
       </body>

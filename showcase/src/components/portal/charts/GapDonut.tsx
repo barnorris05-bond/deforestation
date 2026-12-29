@@ -107,7 +107,7 @@ export default function GapDonut({
             x={cx}
             y={cy - 7}
             textAnchor="middle"
-            className="fill-[#E6EAE8] font-mono text-[20px] font-bold"
+            className="fill-[#EEF2F0] font-mono text-[20px] font-bold"
           >
             {activeShare ? activeShare.quadrant : total}
           </text>
@@ -115,7 +115,7 @@ export default function GapDonut({
             x={cx}
             y={cy + 9}
             textAnchor="middle"
-            className="fill-[#6C7974] font-mono text-[8px] uppercase tracking-[0.12em]"
+            className="fill-[#76857F] font-mono text-[8px] uppercase tracking-[0.12em]"
           >
             {activeShare
               ? `${Math.round(activeShare.share * 1000) / 10}% of tiles`
@@ -127,7 +127,7 @@ export default function GapDonut({
             x={cx}
             y={cy + 22}
             textAnchor="middle"
-            className="fill-[#CFD8D4] font-mono text-[7px] uppercase tracking-[0.1em]"
+            className="fill-[#A5B2AC] font-mono text-[7px] uppercase tracking-[0.1em]"
           >
             {activeShare ? activeShare.count : "GAP SAMPLE"}
           </text>
@@ -160,7 +160,7 @@ export default function GapDonut({
               onMouseEnter={() => setHovered(item.quadrant)}
               onMouseLeave={() => setHovered(null)}
               aria-pressed={active}
-              className={`flex items-center justify-between gap-2 border px-2 py-1.5 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
+              className={`flex items-center justify-between gap-2 border px-2 py-1.5 text-left font-mono text-[9px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] ${
                 active
                   ? "border-white/35 bg-white/[0.07]"
                   : "border-white/[0.08] bg-white/[0.02] hover:border-white/20"
@@ -172,11 +172,11 @@ export default function GapDonut({
                   className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ backgroundColor: meta.color }}
                 />
-                <span className="truncate text-[#CFD8D4]">
+                <span className="truncate text-[#A5B2AC]">
                   {item.quadrant} {meta.shortLabel}
                 </span>
               </span>
-              <span className="shrink-0 font-bold text-[#E6EAE8]">{item.count}</span>
+              <span className="shrink-0 font-bold text-[#EEF2F0]">{item.count}</span>
             </button>
           );
         })}

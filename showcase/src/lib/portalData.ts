@@ -39,7 +39,7 @@ export const ROLES: Record<RoleId, RoleProfile> = {
     loginCardSummary:
       "Review calibrated risk, regional loss intensity, gap taxonomy and escalations.",
     ctaLabel: "Enter Forest Command portal →",
-    accent: "#7DA88B",
+    accent: "#85B294",
   },
   analyst: {
     id: "analyst",
@@ -189,7 +189,7 @@ export const QUADRANT_META: Record<QuadrantId, QuadrantMeta> = {
     shortLabel: "Intact Canopy",
     label: "Intact Canopy / Non-Forest",
     description: "Neither source flags loss in this tile.",
-    color: "#7DA88B",
+    color: "#85B294",
     darkText: "#14201A",
   },
 };
@@ -202,7 +202,7 @@ export const STATUS_META: Record<
 > = {
   DETECTED: { label: "DETECTED", color: "#8FA3AD" },
   DISPATCHED: { label: "DISPATCHED", color: "#D4A359" },
-  VERIFIED: { label: "VERIFIED", color: "#7DA88B" },
+  VERIFIED: { label: "VERIFIED", color: "#85B294" },
 };
 
 export const ANALYST_VERDICTS: ReadonlyArray<{

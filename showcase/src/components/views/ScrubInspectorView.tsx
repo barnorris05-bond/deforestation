@@ -173,7 +173,7 @@ function Body() {
               </button>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-md border border-sw-line bg-black">
+            <div className="overflow-hidden rounded-md border border-sw-line bg-[#11181c]">
               <video
                 key={`${selected.id}-${reloadKey}`}
                 ref={videoRef}

@@ -19,16 +19,16 @@ export default function SectionHeader({
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.07] pb-3">
       <div className="min-w-0">
         {kicker && (
-          <p className="telemetry-kicker mb-1.5 text-[#7DA88B]">{kicker}</p>
+          <p className="telemetry-kicker mb-1.5 text-[#85B294]">{kicker}</p>
         )}
         <h2
           id={id}
-          className="font-display text-lg font-bold uppercase tracking-[0.04em] text-[#E6EAE8] sm:text-xl"
+          className="font-display text-lg font-bold uppercase tracking-[0.04em] text-[#EEF2F0] sm:text-xl"
         >
           {title}
         </h2>
         {description && (
-          <p className="mt-1 max-w-3xl text-[11px] leading-relaxed text-[#6C7974]">
+          <p className="mt-1 max-w-3xl text-[11px] leading-relaxed text-[#76857F]">
             {description}
           </p>
         )}

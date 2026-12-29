@@ -9,12 +9,12 @@ interface EmptyStateProps {
 
 export default function EmptyState({ title, message, action }: EmptyStateProps) {
   return (
-    <div className="flex min-h-[150px] flex-col items-center justify-center gap-2 border border-dashed border-white/12 bg-[#161D21]/50 p-6 text-center">
-      <Inbox className="h-5 w-5 text-[#6C7974]" aria-hidden="true" />
+    <div className="flex min-h-[150px] flex-col items-center justify-center gap-2 border border-dashed border-white/12 bg-[#1A2429]/50 p-6 text-center">
+      <Inbox className="h-5 w-5 text-[#76857F]" aria-hidden="true" />
       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#D6DEDA]">
         {title}
       </p>
-      <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#6C7974]">
+      <p className="max-w-md font-mono text-[10px] leading-relaxed text-[#76857F]">
         {message}
       </p>
       {action}

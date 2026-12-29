@@ -35,7 +35,7 @@ function StaticForestBackdrop() {
       className="fixed inset-0 z-0 pointer-events-none"
       style={{
         background:
-          "radial-gradient(ellipse 68% 58% at 62% 45%, rgba(125, 168, 139, 0.08), transparent 68%), radial-gradient(ellipse 46% 42% at 32% 62%, rgba(212, 106, 76, 0.06), transparent 66%), #0f1417",
+          "radial-gradient(ellipse 68% 58% at 62% 45%, rgba(133, 178, 148, 0.09), transparent 68%), radial-gradient(ellipse 46% 42% at 32% 62%, rgba(212, 106, 76, 0.06), transparent 66%), #11181c",
       }}
     />
   );
@@ -129,21 +129,21 @@ export default function SceneCanvas() {
             );
           }}
         >
-          <color attach="background" args={["#0f1417"]} />
-          <fogExp2 attach="fog" args={["#0f1417", 0.026]} />
+          <color attach="background" args={["#11181c"]} />
+          <fogExp2 attach="fog" args={["#11181c", 0.026]} />
 
-          {/* Cartographic Slate lighting: muted lichen key, ochre fill, slate rim */}
+          {/* Cartographic Slate & Lichen lighting */}
           <ambientLight intensity={0.24} color="#2a3a35" />
           <directionalLight
             position={[8, 16, 12]}
             intensity={1.15}
-            color="#dfe7e3"
+            color="#eef2f0"
           />
           <pointLight
             position={[-8, 6, -20]}
             intensity={6.5}
             distance={34}
-            color="#7da88b"
+            color="#85b294"
           />
           <pointLight
             position={[4, 3, -24]}

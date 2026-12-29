@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 export const CARD = "rounded-lg border border-sw-line bg-sw-panel p-4";
 export const INPUT = "h-9 rounded-md border border-sw-line bg-transparent px-3 text-sm";
 export const BTN = "inline-flex items-center gap-1.5 rounded-md border border-sw-line px-3 py-1.5 text-sm hover:border-sw-active disabled:opacity-40";
-export const BTN_PRIMARY = "inline-flex items-center gap-1.5 rounded-md border border-sw-active bg-sw-surface px-3 py-1.5 text-sm font-medium text-sw-accent hover:border-sw-accent disabled:opacity-40";
+export const BTN_PRIMARY = "inline-flex items-center gap-1.5 rounded-md border border-sw-accent bg-sw-accent px-3 py-1.5 text-sm font-medium text-[var(--sw-ink-on-accent)] hover:opacity-90 disabled:opacity-40";
 export const BTN_DANGER = "inline-flex items-center gap-1.5 rounded-md border border-sw-line px-3 py-1.5 text-sm text-sw-alert hover:border-sw-alert disabled:opacity-40";
 export const TABLE_HEAD = "bg-sw-surface text-xs uppercase text-sw-muted";
 export const TH = "px-3 py-2 text-left font-medium";

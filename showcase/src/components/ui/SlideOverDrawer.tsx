@@ -44,7 +44,7 @@ export function SlideOverDrawer({ open, title, onClose, children, footer }: {
 
   return (
     <div className="fixed inset-0 z-40">
-      <button tabIndex={-1} aria-label="Close panel" className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <button tabIndex={-1} aria-label="Close panel" className="absolute inset-0 bg-[#11181c]/50" onClick={onClose} />
       <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId} className="absolute inset-y-0 right-0 flex w-full flex-col border-l border-sw-line bg-sw-panel sm:w-[480px]">
         <header className="flex h-14 shrink-0 items-center justify-between border-b border-sw-line px-4">
           <h2 id={titleId} className="truncate font-medium">{title}</h2>

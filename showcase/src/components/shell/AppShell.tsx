@@ -131,6 +131,12 @@ export function AppShell({ role, workspaceName, children }: { role: Role; worksp
 
   useShellShortcuts(role);
   useEffect(() => { void useAppStore.persist.rehydrate(); }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    return () => {
+      delete document.documentElement.dataset.theme;
+    };
+  }, [theme]);
 
   const iconButton = "inline-flex h-9 w-9 items-center justify-center rounded-md border border-sw-line hover:border-sw-active";
 
@@ -149,7 +155,7 @@ export function AppShell({ role, workspaceName, children }: { role: Role; worksp
 
         {mobileOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            <button aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setMobileNav(false)} />
+            <button aria-label="Close menu" className="absolute inset-0 bg-[#11181c]/60" onClick={() => setMobileNav(false)} />
             <div className="relative h-full w-64 border-r border-sw-line bg-sw-panel">
               <button aria-label="Close menu" className={`${iconButton} m-2`} onClick={() => setMobileNav(false)}>
                 <X className="h-4 w-4" />

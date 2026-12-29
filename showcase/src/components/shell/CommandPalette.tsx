@@ -99,7 +99,7 @@ function PaletteDialog() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[12vh]" onKeyDown={onKeyDown}>
-      <button tabIndex={-1} aria-label="Close command palette" className="absolute inset-0 bg-black/60" onClick={() => setPalette(false)} />
+      <button tabIndex={-1} aria-label="Close command palette" className="absolute inset-0 bg-[#11181c]/60" onClick={() => setPalette(false)} />
       <div role="dialog" aria-modal="true" aria-label="Command palette" className="relative w-full max-w-xl overflow-hidden rounded-lg border border-sw-line bg-sw-panel shadow-2xl">
         <input
           ref={inputRef}

@@ -96,7 +96,7 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float ndl = smoothstep(-0.18, 0.85, dot(n, sunDir));
     surface *= (0.28 + 0.85 * ndl);
 
-    // Atmospheric Fresnel rim (#8FA3AD slate -> #7DA88B lichen canopy)
+    // Atmospheric Fresnel rim (#8FA3AD slate -> #85B294 lichen canopy)
     float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.4);
     vec3 atmosColor = mix(vec3(0.35, 0.75, 0.65), vec3(0.45, 0.90, 1.25), fresnel);
     vec3 finalCol = surface + atmosColor * fresnel * 1.15;

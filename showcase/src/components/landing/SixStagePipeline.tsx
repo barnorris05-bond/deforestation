@@ -22,10 +22,10 @@ interface Stage {
 }
 
 const SOURCE_CLASSES: Record<Stage["source"], string> = {
-  "LIVE API": "text-[#A3C4AE]",
+  "LIVE API": "text-[#A5B2AC]",
   "STATIC SNAPSHOT": "text-[#B4BFBA]",
-  UNAVAILABLE: "text-[#6C7974]",
-  LOADING: "text-[#6C7974]",
+  UNAVAILABLE: "text-[#76857F]",
+  LOADING: "text-[#76857F]",
 };
 
 export default function SixStagePipeline({
@@ -126,11 +126,11 @@ export default function SixStagePipeline({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p
           id="landing-pipeline-heading"
-          className="telemetry-kicker text-[10px] text-[#7DA88B]"
+          className="telemetry-kicker text-[10px] text-[#85B294]"
         >
           SIX-STAGE PIPELINE
         </p>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#76857F]">
           {loading
             ? "Loading live artifacts..."
             : "LIVE API + STATIC INTEGRITY SNAPSHOT"}
@@ -140,14 +140,14 @@ export default function SixStagePipeline({
         {stages.map((stage, index) => (
           <li
             key={stage.id}
-            className="relative flex min-w-0 flex-col border border-white/10 bg-black/35 p-2.5"
+            className="relative flex min-w-0 flex-col border border-white/10 bg-[#11181c]/35 p-2.5"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7DA88B]/50 to-transparent"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#85B294]/50 to-transparent"
             />
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[8px] font-bold text-[#6C7974]">
+              <span className="font-mono text-[8px] font-bold text-[#76857F]">
                 {stage.id}
               </span>
               {index < stages.length - 1 && (
@@ -159,13 +159,13 @@ export default function SixStagePipeline({
                 </span>
               )}
             </div>
-            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#E6EAE8]">
+            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#EEF2F0]">
               {stage.title}
             </h3>
-            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#CFD8D4]">
+            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#A5B2AC]">
               {stage.result}
             </p>
-            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#6C7974]">
+            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#76857F]">
               {stage.detail}
             </p>
             <span

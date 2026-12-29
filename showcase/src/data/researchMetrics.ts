@@ -213,7 +213,7 @@ export const RESEARCH_METRICS = {
       label: "Intact Canopy / Non-Forest",
       dlLabel: "0 (No Loss)",
       gfwLabel: "0 (No Loss)",
-      color: "#7DA88B",
+      color: "#85B294",
       description:
         "Undisturbed primary tropical forest, permanent riparian corridors, or agricultural plots cleared prior to T1 baseline.",
       scientificNote:

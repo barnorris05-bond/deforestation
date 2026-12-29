@@ -68,22 +68,22 @@ export default function PortalHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0F1417]/92 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#11181C]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-3 py-2.5 sm:px-5">
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+          className="group flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
           aria-label="CANOPY GFW operational intelligence cloud. Back to overview."
         >
           <CanopyEmblem
             size={28}
-            className="text-[#7DA88B] transition-transform duration-500 group-hover:rotate-45"
+            className="text-[#85B294] transition-transform duration-500 group-hover:rotate-45"
           />
           <span className="leading-none">
-            <span className="block font-mono text-[11px] font-bold tracking-[0.16em] text-[#E6EAE8]">
-              CANOPY <span className="text-[#7DA88B]">{"//"}</span> GFW
+            <span className="block font-mono text-[11px] font-bold tracking-[0.16em] text-[#EEF2F0]">
+              CANOPY <span className="text-[#85B294]">{"//"}</span> GFW
             </span>
-            <span className="mt-1 hidden font-mono text-[8px] font-medium tracking-[0.14em] text-[#6C7974] lg:block">
+            <span className="mt-1 hidden font-mono text-[8px] font-medium tracking-[0.14em] text-[#76857F] lg:block">
               OPERATIONAL INTELLIGENCE CLOUD
             </span>
           </span>
@@ -100,10 +100,10 @@ export default function PortalHeader({
                 key={item.id}
                 href={item.id}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] ${
+                className={`whitespace-nowrap border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] ${
                   active
-                    ? "border-[#7DA88B]/45 bg-[#7DA88B]/[0.09] text-[#A3C4AE]"
-                    : "border-transparent text-[#6C7974] hover:border-white/12 hover:text-[#E6EAE8]"
+                    ? "border-[#85B294]/45 bg-[#85B294]/[0.09] text-[#A5B2AC]"
+                    : "border-transparent text-[#76857F] hover:border-white/12 hover:text-[#EEF2F0]"
                 }`}
               >
                 {item.label}
@@ -123,11 +123,11 @@ export default function PortalHeader({
             }
             title={`Local alert queue: ${pendingAlerts} pending / ${totalAlerts} dispatched`}
             aria-label={`Alert counter: ${pendingAlerts} pending, ${totalAlerts} total dispatched`}
-            className="hidden h-8 items-center gap-1.5 border border-white/10 bg-white/[0.03] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#9AA6A1] transition-colors hover:border-[#D4A359]/45 hover:text-[#E0C08A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] md:inline-flex"
+            className="hidden h-8 items-center gap-1.5 border border-white/10 bg-white/[0.03] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#A5B2AC] transition-colors hover:border-[#D4A359]/45 hover:text-[#E0C08A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] md:inline-flex"
           >
             <Bell className="h-3 w-3 text-[#D4A359]" aria-hidden="true" />
             <span>{pendingAlerts}</span>
-            <span className="text-[#6C7974]">/ {totalAlerts}</span>
+            <span className="text-[#76857F]">/ {totalAlerts}</span>
           </Link>
 
           <button
@@ -138,7 +138,7 @@ export default function PortalHeader({
                 ? `${healthError} Click to retry.`
                 : "Refresh API health status"
             }
-            className="group inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+            className="group inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             aria-label="Refresh API health status"
           >
             <StatusBadge tone={healthTone} dot>
@@ -146,7 +146,7 @@ export default function PortalHeader({
               <span className="sm:hidden">{health?.status === "ok" ? "LIVE" : "API"}</span>
             </StatusBadge>
             <RefreshCw
-              className={`h-3 w-3 text-[#6C7974] transition-colors group-hover:text-[#E6EAE8] ${
+              className={`h-3 w-3 text-[#76857F] transition-colors group-hover:text-[#EEF2F0] ${
                 healthLoading ? "animate-spin motion-reduce:animate-none" : ""
               }`}
             />
@@ -172,10 +172,10 @@ export default function PortalHeader({
               {initials(session.user)}
             </span>
             <span className="hidden leading-tight md:block">
-              <span className="block font-mono text-[10px] font-bold text-[#E6EAE8]">
+              <span className="block font-mono text-[10px] font-bold text-[#EEF2F0]">
                 {session.user}
               </span>
-              <span className="block font-mono text-[8px] uppercase tracking-[0.1em] text-[#6C7974]">
+              <span className="block font-mono text-[8px] uppercase tracking-[0.1em] text-[#76857F]">
                 {role.shortName}
               </span>
             </span>
@@ -183,7 +183,7 @@ export default function PortalHeader({
 
           <Link
             href="/"
-            className="hidden h-8 items-center gap-1 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#9AA6A1] transition-colors hover:border-[#7DA88B]/40 hover:text-[#7DA88B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B] sm:inline-flex"
+            className="hidden h-8 items-center gap-1 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#A5B2AC] transition-colors hover:border-[#85B294]/40 hover:text-[#85B294] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294] sm:inline-flex"
           >
             Overview
             <ArrowUpRight className="h-3 w-3" />
@@ -192,7 +192,7 @@ export default function PortalHeader({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#9AA6A1] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DA88B]"
+            className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#A5B2AC] transition-colors hover:border-[#D46A4C]/50 hover:text-[#E39A84] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
             aria-label={`Sign out ${session.user}`}
           >
             <LogOut className="h-3 w-3" />
@@ -214,8 +214,8 @@ export default function PortalHeader({
               aria-current={active ? "page" : undefined}
               className={`whitespace-nowrap border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] ${
                 active
-                  ? "border-[#7DA88B]/45 bg-[#7DA88B]/[0.09] text-[#A3C4AE]"
-                  : "border-transparent text-[#6C7974]"
+                  ? "border-[#85B294]/45 bg-[#85B294]/[0.09] text-[#A5B2AC]"
+                  : "border-transparent text-[#76857F]"
               }`}
             >
               {item.label}

@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: "#0F1417",
-        canopySlate: "#161D21",
-        bioCanopy: "#7DA88B",
-        chlorophyllMint: "#9FC0A9",
+        void: "#11181C",
+        canopySlate: "#1A2429",
+        bioCanopy: "#85B294",
+        chlorophyllMint: "#A3C7AF",
         swathCyan: "#8FA3AD",
         calibrationAmber: "#D4A359",
         canopyLoss: "#D46A4C",
-        textPrimary: "#E6EAE8",
-        telemetryMint: "#A3C4AE",
-        telemetryMuted: "#6C7974",
+        textPrimary: "#EEF2F0",
+        telemetryMint: "#A5B2AC",
+        telemetryMuted: "#76857F",
         sw: {
           bg: "var(--sw-bg)",
           panel: "var(--sw-panel)",
@@ -27,6 +27,7 @@ const config: Config = {
           fg: "var(--sw-text-primary)",
           fg2: "var(--sw-text-secondary)",
           muted: "var(--sw-text-muted)",
+          ink: "var(--sw-ink-on-accent)",
         },
       },
       fontFamily: {
