@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-theme="editorial" className={`${syne.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-sw-bg font-mono text-sw-fg antialiased selection:bg-sw-accent/25 selection:text-sw-fg">
         <PortalAuthProvider>{children}</PortalAuthProvider>
         <TransitionCurtain />

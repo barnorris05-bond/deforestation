@@ -68,13 +68,13 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float canopyDetail = fbm(uv * 4.5 + vec2(2.3, -1.7));
     float riverTrace = smoothstep(0.025, 0.0, abs(fbm(uv * 2.2) - 0.52));
 
-    vec3 oceanCol = vec3(0.030, 0.055, 0.065);
-    vec3 forestDeep = vec3(0.04, 0.13, 0.11);
-    vec3 forestCanopy = vec3(0.20, 0.36, 0.29);
+    vec3 oceanCol = vec3(0.22, 0.34, 0.38);
+    vec3 forestDeep = vec3(0.11, 0.25, 0.19);
+    vec3 forestCanopy = vec3(0.24, 0.45, 0.34);
 
     float landMask = smoothstep(0.42, 0.54, continent);
     vec3 landCol = mix(forestDeep, forestCanopy, smoothstep(0.35, 0.78, canopyDetail));
-    landCol = mix(landCol, vec3(0.16, 0.29, 0.34), riverTrace * 0.65);
+    landCol = mix(landCol, vec3(0.30, 0.48, 0.54), riverTrace * 0.65);
 
     vec3 surface = mix(oceanCol, landCol, landMask);
 
@@ -82,24 +82,24 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float gratLon = smoothstep(0.985, 1.0, abs(cos(lon * 18.0)));
     float gratLat = smoothstep(0.985, 1.0, abs(cos(lat * 24.0)));
     float graticule = max(gratLon, gratLat) * 0.16;
-    surface += vec3(0.30, 0.42, 0.38) * graticule;
+    surface += vec3(0.55, 0.68, 0.60) * graticule;
 
     // Sentinel-2 swath scan highlight sweeping across the tropical belt
     float swathDist = abs(lon - uSwathAngle);
     float swathBand = smoothstep(0.38, 0.0, swathDist) * smoothstep(0.45, 0.95, n.y + 0.25);
     float swathEdge = smoothstep(0.045, 0.0, abs(swathDist - 0.01));
-    surface += vec3(0.35, 0.55, 0.48) * swathBand * 0.35;
-    surface += vec3(0.60, 1.10, 1.00) * swathEdge * 0.6;
+    surface += vec3(0.22, 0.42, 0.33) * swathBand * 0.35;
+    surface += vec3(0.66, 0.45, 0.14) * swathEdge * 0.65;
 
     // Day/terminator shading
     vec3 sunDir = normalize(vec3(0.45, 0.82, 0.38));
     float ndl = smoothstep(-0.18, 0.85, dot(n, sunDir));
-    surface *= (0.28 + 0.85 * ndl);
+    surface *= (0.48 + 0.62 * ndl);
 
-    // Atmospheric Fresnel rim (#8FA3AD slate -> #85B294 lichen canopy)
-    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.4);
-    vec3 atmosColor = mix(vec3(0.35, 0.75, 0.65), vec3(0.45, 0.90, 1.25), fresnel);
-    vec3 finalCol = surface + atmosColor * fresnel * 1.15;
+    // Atmospheric Fresnel rim (pine & cartographic teal on #f4f1ea paper)
+    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.2);
+    vec3 atmosColor = mix(vec3(0.18, 0.35, 0.26), vec3(0.36, 0.54, 0.50), fresnel);
+    vec3 finalCol = surface + atmosColor * fresnel * 0.72;
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -121,12 +121,12 @@ const SWATH_FRAGMENT_SHADER = /* glsl */ `
     float edgeFade = smoothstep(0.0, 0.15, vUv.x) * smoothstep(1.0, 0.85, vUv.x);
     float lengthFade = smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
     float scanLine = smoothstep(0.08, 0.0, abs(vUv.x - 0.5));
-    float pulse = 0.7 + 0.3 * sin(uTime * 2.4 - vUv.y * 8.0);
+    float pulse = 0.75 + 0.25 * sin(uTime * 2.4 - vUv.y * 8.0);
 
-    vec3 slateRim = vec3(0.38, 0.85, 0.72);
-    vec3 lichen = vec3(0.30, 0.95, 0.68);
-    vec3 col = mix(lichen, slateRim, vUv.y) * (0.45 + scanLine * 1.45) * pulse;
-    float alpha = edgeFade * lengthFade * (0.14 + scanLine * 0.38);
+    vec3 slateRim = vec3(0.24, 0.43, 0.46);
+    vec3 pine = vec3(0.176, 0.353, 0.263);
+    vec3 col = mix(pine, slateRim, vUv.y) * (0.55 + scanLine * 0.95) * pulse;
+    float alpha = edgeFade * lengthFade * (0.16 + scanLine * 0.35);
     gl_FragColor = vec4(col, alpha);
   }
 `;

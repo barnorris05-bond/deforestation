@@ -24,11 +24,11 @@ export default function PostEffects({ isLowPower = false }: PostEffectsProps) {
       <EffectComposer multisampling={0}>
         <Bloom
           mipmapBlur
-          luminanceThreshold={1.0}
-          luminanceSmoothing={0.28}
-          intensity={0.95}
+          luminanceThreshold={1.18}
+          luminanceSmoothing={0.22}
+          intensity={0.25}
         />
-        <Vignette eskil={false} offset={0.24} darkness={0.76} />
+        <Vignette eskil={false} offset={0.42} darkness={0.14} />
       </EffectComposer>
     );
   }
@@ -37,16 +37,16 @@ export default function PostEffects({ isLowPower = false }: PostEffectsProps) {
     <EffectComposer multisampling={0}>
       <Bloom
         mipmapBlur
-        luminanceThreshold={1.0}
-        luminanceSmoothing={0.28}
-        intensity={1.05}
+        luminanceThreshold={1.18}
+        luminanceSmoothing={0.22}
+        intensity={0.28}
       />
       <ChromaticAberration
         offset={chromaticOffset}
         radialModulation={false}
         modulationOffset={0.15}
       />
-      <Vignette eskil={false} offset={0.24} darkness={0.76} />
+      <Vignette eskil={false} offset={0.42} darkness={0.14} />
     </EffectComposer>
   );
 }

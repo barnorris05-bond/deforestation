@@ -80,47 +80,47 @@ const TERRAIN_FRAGMENT_SHADER = /* glsl */ `
     float maskQ3 = smoothstep(2.8, 1.3, dQ3C);
     float clearingMask = clamp(max(max(maskQ2, maskQ1), maskQ3), 0.0, 1.0);
 
-    // Base intact forest floor vs. cleared agricultural / soil surface
-    vec3 forestFloor = mix(vec3(0.035, 0.065, 0.06), vec3(0.10, 0.20, 0.16), smoothstep(-0.8, 1.4, vElevation));
-    vec3 riverColor = vec3(0.16, 0.27, 0.32);
+    // Base intact forest floor (vellum sage) vs. cleared agricultural / soil surface
+    vec3 forestFloor = mix(vec3(0.79, 0.84, 0.78), vec3(0.62, 0.74, 0.65), smoothstep(-0.8, 1.4, vElevation));
+    vec3 riverColor = vec3(0.35, 0.52, 0.58);
 
     // Agricultural grid lines inside cleared polygons
     float gridX = smoothstep(0.92, 1.0, abs(cos(x * 3.1)));
     float gridZ = smoothstep(0.92, 1.0, abs(cos(z * 3.1)));
     float agGrid = max(gridX, gridZ) * 0.45;
 
-    vec3 clearedSoil = mix(vec3(0.30, 0.16, 0.07), vec3(0.62, 0.32, 0.15), agGrid);
+    vec3 clearedSoil = mix(vec3(0.78, 0.62, 0.40), vec3(0.66, 0.45, 0.14), agGrid);
     if (maskQ2 > 0.35) {
-      clearedSoil = mix(clearedSoil, vec3(0.72, 0.30, 0.22), 0.45);
+      clearedSoil = mix(clearedSoil, vec3(0.69, 0.23, 0.18), 0.55);
     }
 
     float localMorph = smoothstep(0.05, 0.85, uMorphProgress) * clearingMask;
     vec3 baseCol = mix(forestFloor, clearedSoil, localMorph);
-    baseCol = mix(baseCol, riverColor, riverMask * 0.82);
+    baseCol = mix(baseCol, riverColor, riverMask * 0.75);
 
     // Subtle cartographic contour isolines
     float contour = smoothstep(0.94, 1.0, abs(sin(vElevation * 9.0)));
-    baseCol += vec3(0.22, 0.38, 0.29) * contour * 0.18;
+    baseCol = mix(baseCol, vec3(0.18, 0.35, 0.26), contour * 0.32);
 
     // Optional quadrant highlight pulse
     if (uFilterMode > 0.5 && uFilterMode < 1.5) {
-      baseCol += vec3(0.83, 0.36, 0.28) * maskQ1 * 0.35;
+      baseCol = mix(baseCol, vec3(0.69, 0.23, 0.18), maskQ1 * 0.45);
     } else if (uFilterMode >= 1.5 && uFilterMode < 2.5) {
-      baseCol += vec3(0.90, 0.42, 0.32) * maskQ2 * 0.35;
+      baseCol = mix(baseCol, vec3(0.74, 0.26, 0.21), maskQ2 * 0.48);
     } else if (uFilterMode >= 2.5 && uFilterMode < 3.5) {
-      baseCol += vec3(0.83, 0.60, 0.30) * maskQ3 * 0.35;
+      baseCol = mix(baseCol, vec3(0.66, 0.45, 0.14), maskQ3 * 0.45);
     }
 
     // Cursor proximity telemetry ring
     if (uPointerActive > 0.5) {
       float pDist = length(vec2(x - uPointerLocal.x, z - uPointerLocal.z));
       float pRing = smoothstep(0.18, 0.0, abs(pDist - 2.6));
-      baseCol += vec3(0.55, 0.75, 0.65) * pRing * 0.45;
+      baseCol = mix(baseCol, vec3(0.18, 0.35, 0.26), pRing * 0.55);
     }
 
-    // Soft outer perimeter fade into #11181c Cartographic Slate void
+    // Soft outer perimeter fade into #f4f1ea Topographic Paper
     float edgeFade = smoothstep(15.0, 11.2, max(abs(x), abs(z)));
-    vec3 finalCol = mix(vec3(0.067, 0.094, 0.110), baseCol, edgeFade);
+    vec3 finalCol = mix(vec3(0.957, 0.945, 0.918), baseCol, edgeFade);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -135,13 +135,13 @@ const _rayDir = new THREE.Vector3();
 const _cursorWorld = new THREE.Vector3();
 const _localCursor = new THREE.Vector3();
 
-const _canopyA = new THREE.Color(0.52, 0.70, 0.58); // #85B294 Lichen Canopy
-const _canopyB = new THREE.Color(0.40, 0.56, 0.45); // #668E74 Deep Lichen
-const _canopyC = new THREE.Color(0.64, 0.78, 0.69); // #A3C7AF Pale Sage
+const _canopyA = new THREE.Color("#2D5A43"); // Forest Pine
+const _canopyB = new THREE.Color("#1E4230"); // Deep Boreal Pine
+const _canopyC = new THREE.Color("#45765B"); // Sage Canopy
 
-const _hdrQ1 = new THREE.Color(3.3, 1.66, 1.19); // #D46A4C Consensus Loss
-const _hdrQ2 = new THREE.Color(3.6, 1.80, 1.25); // #D46A4C Unreported Frontier Clearing
-const _hdrQ3 = new THREE.Color(3.0, 2.25, 0.95); // #D4A359 Dry-Soil Ochre Early Commission
+const _hdrQ1 = new THREE.Color("#B03A2E"); // Vermilion Consensus Loss
+const _hdrQ2 = new THREE.Color("#C24638"); // Vermilion Unreported Clearing
+const _hdrQ3 = new THREE.Color("#A87424"); // Amber Ochre Early Commission
 
 export default function CanopyTerrainMorph({
   isLowPower = false,
@@ -234,10 +234,10 @@ export default function CanopyTerrainMorph({
   const wireMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#85B294",
+        color: "#2D5A43",
         wireframe: true,
         transparent: true,
-        opacity: 0.08,
+        opacity: 0.12,
       }),
     []
   );
@@ -245,9 +245,9 @@ export default function CanopyTerrainMorph({
   const canopyMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#eef2f0",
-        roughness: 0.55,
-        metalness: 0.08,
+        color: "#fbfaf7",
+        roughness: 0.62,
+        metalness: 0.04,
       }),
     []
   );
@@ -255,7 +255,7 @@ export default function CanopyTerrainMorph({
   const beaconMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: "#eef2f0",
+        color: "#fbfaf7",
         wireframe: true,
         toneMapped: false,
       }),

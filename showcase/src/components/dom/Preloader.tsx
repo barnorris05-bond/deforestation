@@ -70,27 +70,27 @@ export default function Preloader() {
   return (
     <div
       aria-live="polite"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#11181C] px-6 transition-opacity duration-400 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f4f1ea] px-6 transition-opacity duration-400 ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="w-full max-w-md border border-white/15 bg-[#1A2429]/90 p-6">
-        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#76857F]">
+      <div className="w-full max-w-md border border-[rgba(28,38,33,0.16)] bg-[#fbfaf7] p-6 shadow-sm">
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#6f7d76]">
           <span>CANOPY // GFW BOOT</span>
-          <span ref={pctRef} className="font-bold text-[#85B294]">
+          <span ref={pctRef} className="font-bold text-[#2d5a43]">
             00%
           </span>
         </div>
 
-        <div className="mt-3 h-[2px] w-full overflow-hidden bg-white/10">
+        <div className="mt-3 h-[2px] w-full overflow-hidden bg-[rgba(28,38,33,0.1)]">
           <div
             ref={barRef}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#85B294] via-[#8FA3AD] to-[#D4A359]"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#2d5a43] via-[#4a707a] to-[#a87424]"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
 
-        <div className="mt-4 space-y-1.5 font-mono text-[11px] tracking-wider text-[#EEF2F0]">
+        <div className="mt-4 space-y-1.5 font-mono text-[11px] tracking-wider text-[#1a221e]">
           {SUBSYSTEM_CHECKS.map((item, idx) => (
             <div
               key={item.label}
@@ -100,7 +100,7 @@ export default function Preloader() {
               style={{ opacity: 0.22 }}
               className="transition-opacity duration-200"
             >
-              <span className="text-[#85B294]">{item.label.slice(0, 4)}</span>
+              <span className="text-[#2d5a43]">{item.label.slice(0, 4)}</span>
               <span>{item.label.slice(4)}</span>
             </div>
           ))}

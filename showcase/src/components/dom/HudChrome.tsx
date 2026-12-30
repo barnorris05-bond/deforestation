@@ -100,13 +100,13 @@ export default function HudChrome() {
               scrollToProgress(getActTargetProgress(idx));
             }}
             aria-label={`Jump to Act ${stop.id} ${stop.label}`}
-            className="group relative flex items-center gap-2 py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85B294]"
+            className="group relative flex items-center gap-2 py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D5A43]"
           >
-            <span className="font-mono text-[8.5px] font-bold tracking-[0.14em] text-[#76857F] opacity-0 transition-all duration-200 group-hover:opacity-100 group-data-[active=true]:text-[#A3C7AF] group-data-[active=true]:opacity-100">
+            <span className="font-mono text-[8.5px] font-bold tracking-[0.14em] text-[#6F7D76] opacity-0 transition-all duration-200 group-hover:opacity-100 group-data-[active=true]:text-[#2D5A43] group-data-[active=true]:opacity-100">
               {stop.id} {stop.label}
             </span>
             <span className="flex h-4 w-4 items-center justify-center">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#A5B2AC]/30 transition-all duration-300 group-hover:bg-[#8FA3AD] group-data-[active=true]:h-2.5 group-data-[active=true]:w-2.5 group-data-[active=true]:bg-[#85B294] group-data-[active=true]:shadow-[0_0_10px_#85B294]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4A5751]/30 transition-all duration-300 group-hover:bg-[#2D5A43] group-data-[active=true]:h-2.5 group-data-[active=true]:w-2.5 group-data-[active=true]:bg-[#2D5A43] group-data-[active=true]:shadow-[0_0_10px_#2D5A43]" />
             </span>
           </button>
         ))}
@@ -116,12 +116,12 @@ export default function HudChrome() {
       <footer className="pointer-events-none fixed bottom-0 left-0 right-0 z-30">
         <div className="mx-auto flex max-w-[1480px] items-end justify-between gap-4 px-4 py-4 sm:px-8 sm:py-5">
           {/* Left Satellite Telemetry */}
-          <div className="flex flex-col gap-1 font-mono text-[10px] tracking-[0.14em] text-[#76857F]">
+          <div className="flex flex-col gap-1 font-mono text-[10px] tracking-[0.14em] text-[#6F7D76]">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#85B294] shadow-[0_0_8px_#85B294]" />
-              <span className="text-[#EEF2F0]">AOI: RONDÔNIA // EPSG:32720</span>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#2D5A43] shadow-[0_0_8px_#2D5A43]" />
+              <span className="text-[#1A221E]">AOI: RONDÔNIA // EPSG:32720</span>
             </div>
-            <div className="text-[#A5B2AC]/75">
+            <div className="text-[#4A5751]/75">
               RES: 10.0m GSD (640m TILE • 40.96 ha)
             </div>
           </div>
@@ -132,28 +132,28 @@ export default function HudChrome() {
               ref={descendHintRef}
               className="flex flex-col items-center gap-1.5"
             >
-              <span className="telemetry-kicker text-[9.5px] text-[#8FA3AD]">
+              <span className="telemetry-kicker text-[9.5px] text-[#2D5A43]">
                 SCROLL TO DESCEND
               </span>
-              <div className="relative h-6 w-[1px] overflow-hidden bg-white/15">
-                <div className="animate-scroll-line absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-transparent via-[#8FA3AD] to-[#85B294]" />
+              <div className="relative h-6 w-[1px] overflow-hidden bg-[#1a221e]/[0.12]">
+                <div className="animate-scroll-line absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-transparent via-[#2D5A43] to-[#2D5A43]" />
               </div>
             </div>
 
             <div className="hud-glass flex items-center gap-3 rounded-full px-3.5 py-1.5 font-mono text-[9px] tracking-[0.12em]">
-              <span className="text-[#8FA3AD]">EPOCH: T1 (2017) → T2 (2024)</span>
-              <span className="h-2.5 w-px bg-white/15" aria-hidden="true" />
-              <span ref={morphStatusRef} className="text-[#A5B2AC]/75">
+              <span className="text-[#2D5A43]">EPOCH: T1 (2017) → T2 (2024)</span>
+              <span className="h-2.5 w-px bg-[#1a221e]/[0.12]" aria-hidden="true" />
+              <span ref={morphStatusRef} className="text-[#4A5751]/75">
                 T1 BASELINE CANOPY
               </span>
-              <div className="h-1 w-16 overflow-hidden rounded-full bg-white/10">
+              <div className="h-1 w-16 overflow-hidden rounded-full bg-[#1a221e]/[0.08]">
                 <div
                   ref={morphBarRef}
-                  className="h-full w-full origin-left bg-gradient-to-r from-[#85B294] via-[#D4A359] to-[#D46A4C]"
+                  className="h-full w-full origin-left bg-gradient-to-r from-[#2D5A43] via-[#A87424] to-[#B03A2E]"
                   style={{ transform: "scaleX(0)" }}
                 />
               </div>
-              <span ref={morphPctRef} className="font-bold text-[#A3C7AF]">
+              <span ref={morphPctRef} className="font-bold text-[#2D5A43]">
                 00%
               </span>
             </div>
@@ -163,11 +163,11 @@ export default function HudChrome() {
           <div className="flex items-baseline gap-1.5 font-mono">
             <span
               ref={actCounterRef}
-              className="text-[28px] font-bold leading-none tracking-tight text-[#EEF2F0]"
+              className="text-[28px] font-bold leading-none tracking-tight text-[#1A221E]"
             >
               01
             </span>
-            <span className="text-[14px] font-medium text-[#76857F]">/ 04</span>
+            <span className="text-[14px] font-medium text-[#6F7D76]">/ 04</span>
           </div>
         </div>
       </footer>

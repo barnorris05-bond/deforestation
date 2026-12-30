@@ -22,10 +22,10 @@ interface Stage {
 }
 
 const SOURCE_CLASSES: Record<Stage["source"], string> = {
-  "LIVE API": "text-[#A5B2AC]",
-  "STATIC SNAPSHOT": "text-[#B4BFBA]",
-  UNAVAILABLE: "text-[#76857F]",
-  LOADING: "text-[#76857F]",
+  "LIVE API": "text-[#4A5751]",
+  "STATIC SNAPSHOT": "text-[#4A5751]",
+  UNAVAILABLE: "text-[#6F7D76]",
+  LOADING: "text-[#6F7D76]",
 };
 
 export default function SixStagePipeline({
@@ -126,11 +126,11 @@ export default function SixStagePipeline({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <p
           id="landing-pipeline-heading"
-          className="telemetry-kicker text-[10px] text-[#85B294]"
+          className="telemetry-kicker text-[10px] text-[#2D5A43]"
         >
           SIX-STAGE PIPELINE
         </p>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#76857F]">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[#6F7D76]">
           {loading
             ? "Loading live artifacts..."
             : "LIVE API + STATIC INTEGRITY SNAPSHOT"}
@@ -140,32 +140,32 @@ export default function SixStagePipeline({
         {stages.map((stage, index) => (
           <li
             key={stage.id}
-            className="relative flex min-w-0 flex-col border border-white/10 bg-[#11181c]/35 p-2.5"
+            className="relative flex min-w-0 flex-col border border-[rgba(28,38,33,0.14)] bg-[#fbfaf7]/85 p-2.5"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#85B294]/50 to-transparent"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2D5A43]/50 to-transparent"
             />
             <div className="flex items-center justify-between gap-1">
-              <span className="font-mono text-[8px] font-bold text-[#76857F]">
+              <span className="font-mono text-[8px] font-bold text-[#6F7D76]">
                 {stage.id}
               </span>
               {index < stages.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="hidden font-mono text-[8px] text-[#3C4742] lg:inline"
+                  className="hidden font-mono text-[8px] text-[#6F7D76] lg:inline"
                 >
                   →
                 </span>
               )}
             </div>
-            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#EEF2F0]">
+            <h3 className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#1A221E]">
               {stage.title}
             </h3>
-            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#A5B2AC]">
+            <p className="mt-1 break-words font-mono text-[8.5px] font-bold leading-snug text-[#4A5751]">
               {stage.result}
             </p>
-            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#76857F]">
+            <p className="mt-1 break-words font-mono text-[7.5px] leading-snug text-[#6F7D76]">
               {stage.detail}
             </p>
             <span

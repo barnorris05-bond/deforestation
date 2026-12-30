@@ -177,7 +177,7 @@ export const RESEARCH_METRICS = {
       label: "Confirmed Loss Agreement",
       dlLabel: "1 (Loss)",
       gfwLabel: "1 (Loss)",
-      color: "#D46A4C",
+      color: "#B03A2E",
       description:
         "Large-scale canopy clearing confirmed by both scene-level ResNet50 transitions and 30m Hansen/GFW lossyear, enriched with proximate driver attribution (Pasture vs. AnnualCrop vs. Highway).",
       scientificNote:
@@ -189,7 +189,7 @@ export const RESEARCH_METRICS = {
       label: "Model Omission Gap (GFW-Only)",
       dlLabel: "0 (Intact)",
       gfwLabel: "1 (Loss)",
-      color: "#DE8A70",
+      color: "#B03A2E",
       description:
         "Sub-patch selective logging (<25% of 40.96 ha tile cleared) or under-canopy fire degradation where macro-scale crown texture remains dominant at 640m resolution.",
       scientificNote:
@@ -201,7 +201,7 @@ export const RESEARCH_METRICS = {
       label: "DL Early-Detection Commission Gap",
       dlLabel: "1 (Loss)",
       gfwLabel: "0 (No Loss)",
-      color: "#D4A359",
+      color: "#A87424",
       description:
         "Narrow 'fishbone' logging roads, smallholder clearings missed by coarse 30m Landsat annual composites, or transitional secondary scrubland.",
       scientificNote:
@@ -213,7 +213,7 @@ export const RESEARCH_METRICS = {
       label: "Intact Canopy / Non-Forest",
       dlLabel: "0 (No Loss)",
       gfwLabel: "0 (No Loss)",
-      color: "#85B294",
+      color: "#2D5A43",
       description:
         "Undisturbed primary tropical forest, permanent riparian corridors, or agricultural plots cleared prior to T1 baseline.",
       scientificNote:
